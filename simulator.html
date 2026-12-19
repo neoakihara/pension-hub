@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="L&amp;V Portfolio" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#008485" />
+  <title>The Intelligent Asset Allocator · L&amp;V Portfolio</title>
+  <style>
+    :root {
+      --primary: #008485;
+      --primary-dark: #006869;
+      --primary-light: #00b2b3;
+      --tag-bg: #e6f4f4;
+      --bg: #eef2f5;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --mid-bg: #eff6ff;
+      --mid-text: #1d4ed8;
+      --chg-bg: #fef2f2;
+      --chg-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    .mobile-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 660px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      touch-action: pan-y;
+    }
+
+    .top-bar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+    }
+
+    .dept-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 11.11%;
+      background: var(--primary-light);
+      transition: width 0.35s ease;
+    }
+
+    .body-area {
+      position: relative;
+      padding: 14px 20px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .admin-mini-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 15;
+    }
+
+    .admin-mini-btn:hover {
+      color: var(--primary-dark);
+      background: var(--tag-bg);
+    }
+
+    .ci-header {
+      padding-top: 6px;
+      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ci-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ci-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #262626;
+      letter-spacing: -0.5px;
+    }
+
+    .page-tag {
+      background: var(--tag-bg);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .page-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: pageFade 0.32s ease;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-main-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin: 10px 0 8px;
+      letter-spacing: -0.4px;
+      word-break: keep-all;
+    }
+
+    .app-main-title span {
+      color: var(--primary);
+      display: block;
+      font-size: 25px;
+      margin-top: 2px;
+    }
+
+    .hero-visual-box {
+      margin: 8px auto 12px;
+      width: 100%;
+      background: linear-gradient(155deg, #f6fbfb, #e6f4f4);
+      border: 1.5px solid #bfe4e4;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .hero-graphic {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    /* ==================== 1장 동적 SVG 애니메이션 ==================== */
+    .hero-dash-ring {
+      transform-origin: 160px 88px;
+      animation: dashSpin 18s linear infinite;
+    }
+    @keyframes dashSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-pulse-bg {
+      transform-origin: 160px 88px;
+      animation: haloPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .hero-compass-needle {
+      transform-origin: 160px 88px;
+      animation: needleSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes needleSweep {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    .hero-bar-1 {
+      animation: barGrow1 2.8s ease-in-out infinite;
+    }
+    .hero-bar-2 {
+      animation: barGrow2 2.8s ease-in-out infinite;
+    }
+    .hero-bar-3 {
+      animation: barGrow3 2.8s ease-in-out infinite;
+    }
+    @keyframes barGrow1 {
+      0%, 100% { y: 112; height: 30; }
+      50% { y: 102; height: 40; }
+    }
+    @keyframes barGrow2 {
+      0%, 100% { y: 86; height: 56; }
+      50% { y: 76; height: 66; }
+    }
+    @keyframes barGrow3 {
+      0%, 100% { y: 64; height: 78; }
+      50% { y: 56; height: 86; }
+    }
+
+    .hero-trend-line {
+      stroke-dasharray: 115;
+      animation: trendDraw 3.2s ease-in-out infinite;
+    }
+    @keyframes trendDraw {
+      0% { stroke-dashoffset: 115; opacity: 0.4; }
+      45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.75; }
+    }
+
+    .hero-trend-dot {
+      transform-origin: 292px 78px;
+      animation: dotPing 1.6s ease-in-out infinite;
+    }
+    @keyframes dotPing {
+      0%, 100% { transform: scale(0.9); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .seq-line {
+      opacity: 0;
+      transform: translateY(14px);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--text-main);
+      word-break: keep-all;
+      margin-bottom: 14px;
+    }
+
+    .seq-line.show {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+      word-break: keep-all;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .info-card.show {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .guide-only-box {
+      background: var(--tag-bg);
+      border: 1.5px solid #a7dada;
+      border-radius: 16px;
+      padding: 24px 18px;
+      margin: 16px 0;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.62;
+      color: #0f172a;
+      word-break: keep-all;
+      animation: softPop 0.45s ease;
+    }
+
+    @keyframes softPop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ==================== 3장 입력·자동계산 동적 SVG 스타일 ==================== */
+    .step3-anim-card {
+      background: linear-gradient(155deg, #f6fbfb 0%, #e8f5f5 100%);
+      border: 1.5px solid #bfe4e4;
+      border-radius: 16px;
+      padding: 10px 10px 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .step3-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .step3-anim-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: -0.35px;
+      word-break: keep-all;
+      line-height: 1.4;
+    }
+
+    .s3-type-bar-1 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: s3GrowX 3.2s ease-in-out infinite;
+    }
+    .s3-type-bar-2 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: s3GrowX 3.2s ease-in-out 0.25s infinite;
+    }
+    .s3-type-bar-3 {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: s3GrowX 3.2s ease-in-out 0.5s infinite;
+    }
+    @keyframes s3GrowX {
+      0%, 15% { transform: scaleX(0.25); opacity: 0.45; }
+      45%, 85% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(0.25); opacity: 0.45; }
+    }
+
+    .s3-amt-1, .s3-amt-2, .s3-amt-3 {
+      animation: s3AmtFade 3.2s ease-in-out infinite;
+    }
+    @keyframes s3AmtFade {
+      0%, 20% { opacity: 0.35; }
+      50%, 85% { opacity: 1; }
+      100% { opacity: 0.35; }
+    }
+
+    .s3-arrow-move {
+      animation: s3ArrowSlide 1.6s ease-in-out infinite;
+    }
+    @keyframes s3ArrowSlide {
+      0%, 100% { transform: translateX(-2px); }
+      50% { transform: translateX(3px); }
+    }
+
+    .s3-arrow-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: s3PulseRing 1.6s ease-in-out infinite;
+    }
+    @keyframes s3PulseRing {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .s3-donut-1, .s3-donut-2, .s3-donut-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: s3DonutPop 3.2s ease-in-out infinite;
+    }
+    @keyframes s3DonutPop {
+      0%, 22% { transform: rotate(-90deg) scale(0.75); opacity: 0.3; }
+      52%, 85% { transform: rotate(-90deg) scale(1); opacity: 1; }
+      100% { transform: rotate(-90deg) scale(0.75); opacity: 0.3; }
+    }
+
+    .s3-bar-eq, .s3-bar-bd, .s3-bar-ca {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: s3GrowX 3.2s ease-in-out 0.35s infinite;
+    }
+
+    .step-heading {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .entry-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .entry-filter-row {
+      display: grid;
+      grid-template-columns: 1fr 34px;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .entry-amt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .entry-amt-row span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: var(--text-main);
+      background: #ffffff;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: linear-gradient(45deg, transparent 50%, #64748b 50%), linear-gradient(135deg, #64748b 50%, transparent 50%);
+      background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 26px;
+    }
+
+    select.sub-filter-sel {
+      background-color: #f0f9f9;
+      border-color: #99d6d6;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-remove {
+      width: 34px;
+      height: 36px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-add-entry {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px dashed var(--primary);
+      background: var(--tag-bg);
+      color: var(--primary);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-summary {
+      margin-top: 10px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .regime-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .regime-big-btn {
+      min-height: 98px;
+      padding: 14px 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      word-break: keep-all;
+    }
+
+    .regime-big-btn .r-ico {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .regime-big-btn .r-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .regime-big-btn.active {
+      border-color: var(--primary);
+      background: var(--tag-bg);
+      box-shadow: 0 4px 12px rgba(0, 132, 133, 0.16);
+    }
+
+    .regime-detail-panel {
+      background: #f8fafc;
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .bar-score-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .bar-score-card.tone-fit {
+      border-color: #6ee7b7;
+      background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+    }
+    .bar-score-card.tone-good {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    }
+    .bar-score-card.tone-change {
+      border-color: #fca5a5;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    }
+
+    .score-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .grade-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .grade-fit {
+      background: #059669;
+      color: #ffffff;
+      border: 1.5px solid #047857;
+    }
+    .grade-good {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1.5px solid #1d4ed8;
+    }
+    .grade-change {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1.5px solid #b91c1c;
+    }
+
+    .gauge-stage {
+      position: relative;
+      padding-top: 24px;
+      padding-bottom: 6px;
+    }
+
+    .my-marker {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+
+    .my-marker-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .my-marker-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3.5px solid #0f172a;
+      margin-top: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .horiz-seg-bar {
+      display: flex;
+      height: 18px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .seg-change { width: 60%; background: #fca5a5; }
+    .seg-good { width: 20%; background: #93c5fd; }
+    .seg-fit { width: 20%; background: #5eead4; }
+
+    .seg-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 7px;
+    }
+
+    .diag-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .diag-style-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #99d6d6;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+
+    .diag-style-banner.warn {
+      border-color: #fca5a5;
+      border-left-color: #dc2626;
+      background: #fffafa;
+    }
+
+    .diag-style-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .diag-style-value {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .diag-style-banner.warn .diag-style-value {
+      color: #b91c1c;
+    }
+
+    .diag-bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .diag-bucket-chip {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 3px;
+      text-align: center;
+    }
+
+    .diag-bucket-chip.active {
+      background: #e6f4f4;
+      border-color: #008485;
+    }
+
+    .diag-bucket-chip small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+    }
+
+    .diag-bucket-chip.active small {
+      color: var(--primary-dark);
+    }
+
+    .diag-bucket-chip strong {
+      font-size: 12px;
+      font-weight: 900;
+      color: #94a3b8;
+    }
+
+    .diag-bucket-chip.active strong {
+      color: #0f172a;
+    }
+
+    .btn-rec-detail {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--primary);
+      background: var(--tag-bg);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-rec-detail:hover {
+      background: #d3eded;
+    }
+
+    .result-block {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .result-block h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metric-cell {
+      background: #ffffff;
+      border: 1.5px solid #99d6d6;
+      border-radius: 11px;
+      padding: 9px 7px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 132, 133, 0.06);
+    }
+
+    .metric-cell.vol-cell {
+      border-color: #6ee7b7;
+      background: #f4fdf9;
+    }
+
+    .metric-cell small {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .metric-cell strong {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .metric-cell.vol-cell strong {
+      color: #047857;
+    }
+
+    .regime-desc-callout {
+      background: linear-gradient(90deg, #e6f4f4 0%, #f4fbfb 100%);
+      border: 1.5px solid #99d6d6;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.52;
+    }
+
+    .action-row-line {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-row-line:last-child {
+      border-bottom: none;
+    }
+
+    /* ==================== 8장 오각형 레이더 비교 차트 스타일 ==================== */
+    .radar-card {
+      background: linear-gradient(180deg, #f8fcfc 0%, #ffffff 100%);
+      border: 1.5px solid #bfe4e4;
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+      margin-bottom: 10px;
+    }
+
+    .radar-legend-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-line-asis {
+      width: 18px;
+      height: 0;
+      border-top: 2.5px dashed #94a3b8;
+    }
+
+    .legend-line-tobe {
+      width: 18px;
+      height: 10px;
+      border-radius: 3px;
+      background: rgba(0, 132, 133, 0.25);
+      border: 2px solid #008485;
+    }
+
+    .radar-svg-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .radar-poly-tobe {
+      transform-box: fill-box;
+      transform-origin: 170px 138px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .radar-metric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .radar-metric-table th {
+      background: #eef6f6;
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 1px solid #d5eaea;
+    }
+
+    .radar-metric-table td {
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 1px dashed #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .radar-metric-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .delta-up {
+      color: #008485;
+      font-weight: 800;
+    }
+
+    .delta-keep {
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .radar-insight-note {
+      margin-top: 8px;
+      background: var(--tag-bg);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* ==================== 9장 별돌이·별송이 감성 캐릭터 애니메이션 (하트 제외) ==================== */
+    .char-dol {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: dolBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes dolBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+
+    .char-song {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: songBounce 2.8s ease-in-out 0.35s infinite;
+    }
+    @keyframes songBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+
+    .char-wave-hand {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: waveGreeting 1.5s ease-in-out infinite;
+    }
+    @keyframes waveGreeting {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-24deg); }
+    }
+
+    .char-sparkle-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 2.2s ease-in-out infinite;
+    }
+    .char-sparkle-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleTwinkle 2.2s ease-in-out 0.8s infinite;
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(0.8); opacity: 0.45; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .thank-anim-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+
+    .float-svg {
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+
+    .pulse-ring {
+      transform-origin: center;
+      animation: ringPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
+    .bottom-nav {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .small-nav-btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-nav-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .swipe-hint {
+      font-size: 11px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: #fafbfc;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .adm-group {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+
+    .adm-prod-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .rec-item-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+
+    .rec-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .rec-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rec-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .adm-rec-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .adm-rec-bottom {
+      display: grid;
+      grid-template-columns: 1fr 78px 30px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .adm-sum-line {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #eef2f5;
+      color: #334155;
+    }
+
+    .adm-sum-line.ok {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .adm-sum-line.warn {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .adm-rec-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 30px;
+      gap: 5px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="mobile-frame" id="mobileFrame">
+  <div class="top-bar">
+    <div class="top-brand" data-click="goPage(1)">L&amp;V Portfolio</div>
+    <div class="dept-badge">직원용</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="body-area" id="bodyArea">
+    <button class="admin-mini-btn" id="adminMiniBtn" data-click="openAdmin()">⚙️ 관리자 설정</button>
+
+    <div class="ci-header">
+      <div class="ci-row" aria-label="하나은행">
+        <svg width="18" height="21" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 5.5C38.2 5.5 42.6 9.8 42.6 15.6C42.6 21.4 38 25.6 31.8 25.6C25.8 25.6 21.4 21.3 21.4 15.5C21.4 9.7 26 5.5 32 5.5Z" fill="#DC2626"/>
+          <path d="M8 29.2C8 27.3 9.9 26.2 12.1 26.8C22.4 29.6 41.6 29.6 51.9 26.8C54.1 26.2 56 27.3 56 29.2C56 33.8 48.6 37.4 32 37.4C15.4 37.4 8 33.8 8 29.2Z" fill="#008485"/>
+          <path d="M32 39.5C21.8 39.5 15 45.8 15 54.1C15 60.7 19.6 65.5 25.6 65.5C29.7 65.5 32.6 62.9 32.6 59.4C32.6 56.4 30.4 54.2 27.6 54.2C25.4 54.2 23.8 55.7 23.8 57.6C23.8 58.6 24.3 59.3 25.1 59.7C23.3 59.4 22 57.5 22 55C22 50 26.5 46.4 32 46.4C37.2 46.4 40.3 49.6 40.3 55.1C40.3 61.5 36.7 67.4 31.5 70.7C30.5 71.3 31 72.8 32.2 72.8C42.3 72.8 49.2 64.9 49.2 53.7C49.2 45.1 42 39.5 32 39.5Z" fill="#008485"/>
+        </svg>
+        <span class="ci-name">하나은행</span>
+      </div>
+      <div class="page-tag" id="pageTag">1 / 9 · 시작</div>
+    </div>
+
+    <!-- ==================== 1장 ==================== -->
+    <div class="page-pane" id="page-1">
+      <div>
+        <h1 class="app-main-title">
+          The Intelligent
+          <span>Asset Allocator</span>
+        </h1>
+        <div class="hero-visual-box">
+          <svg class="hero-graphic hero-anim-svg" viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="동적 자산배분 나침반 및 포트폴리오 그래픽">
+            <defs>
+              <radialGradient id="compassGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00b2b3" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#008485" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 나침반 배경 글로우 및 링 -->
+            <circle cx="160" cy="88" r="72" fill="url(#compassGlow)" class="hero-pulse-bg"/>
+            <circle cx="160" cy="88" r="68" fill="#FFFFFF" stroke="#BFE4E4" stroke-width="2"/>
+            <g class="hero-dash-ring">
+              <circle cx="160" cy="88" r="53" stroke="#99D6D6" stroke-width="1.6" stroke-dasharray="5 5"/>
+            </g>
+
+            <!-- 자산배분 도넛 세그먼트 (부드러운 호흡 스케일) -->
+            <g class="hero-arc-group">
+              <path d="M160 20A68 68 0 0 1 224 66L205 73A48 48 0 0 0 160 40Z" fill="#008485"/>
+              <path d="M224 66A68 68 0 0 1 214 134L198 121A48 48 0 0 0 205 73Z" fill="#4DB6B6"/>
+              <path d="M214 134A68 68 0 0 1 182 154L174 134A48 48 0 0 0 198 121Z" fill="#E05A47"/>
+            </g>
+
+            <!-- 좌측 바 차트 (순차 높이 리듬 애니메이션) -->
+            <rect class="hero-bar hero-bar-1" x="34" y="142" width="16" height="0" rx="4" fill="#99D6D6"/>
+            <rect class="hero-bar hero-bar-2" x="56" y="142" width="16" height="0" rx="4" fill="#008485"/>
+            <rect class="hero-bar hero-bar-3" x="78" y="142" width="16" height="0" rx="4" fill="#006869"/>
+
+            <!-- 우측 상승 트렌드 라인 & 포인트 -->
+            <path class="hero-trend-line" d="M228 122L252 104L270 112L292 78" stroke="#008485" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110" stroke-dashoffset="0"/>
+            <path class="hero-trend-arrow" d="M283 78H293V88" stroke="#008485" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="hero-trend-dot" cx="292" cy="78" r="4.2" fill="#E05A47"/>
+
+            <!-- 중앙 나침반 바늘 (좌우 스윙 탐색 애니메이션) -->
+            <g class="hero-compass-needle">
+              <polygon points="160,47 168,88 152,88" fill="#E05A47"/>
+              <polygon points="160,129 152,88 168,88" fill="#008485"/>
+            </g>
+            <circle cx="160" cy="88" r="8" fill="#FFFFFF" stroke="#006869" stroke-width="3"/>
+            <circle cx="160" cy="88" r="2.6" fill="#008485"/>
+          </svg>
+          <p class="hero-sub">
+            보유 자산과 4가지 시장 국면을 바탕으로<br>
+            포트폴리오 적합도와 조정 방향을 확인해 보세요.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <span></span>
+          <button class="small-nav-btn primary" data-click="goPage(2)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 2장 ==================== -->
+    <div class="page-pane hidden" id="page-2">
+      <div>
+        <p class="seq-line" id="seq-1">
+          본 자산배분 시뮬레이터는 손님의 이해를 돕기 위해 제작된 참고용 자료입니다.
+        </p>
+        <p class="seq-line" id="seq-2">
+          보유 자산과 4가지 시장 국면을 바탕으로 포트폴리오 점검 흐름을 확인해 보세요.
+        </p>
+
+        <div class="info-card" id="seq-3">
+          <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">📌 상담 및 가입 시 필수 안내사항</div>
+          실제 금융상품 가입 및 상담 시에는 <strong>표준투자권유준칙</strong>에 따라 <strong>투자설명서를 반드시 확인하신 후 진행</strong>해 주시기 바랍니다.
+        </div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(1)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(3)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 3장 ==================== -->
+    <div class="page-pane hidden" id="page-3">
+      <div>
+        <div class="guide-only-box" style="margin-top:4px; margin-bottom:12px; padding:19px 14px; font-size:17.5px; line-height:1.58;">
+          보유하신 종목명과 평가금액(만 원)을 입력해 주세요.<br>
+          자산군별 비중이 자동 계산됩니다.
+        </div>
+
+        <div class="step3-anim-card">
+          <svg class="step3-svg" viewBox="0 0 320 188" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="종목 및 평가금액 입력 후 자산군 비중 자동 계산 애니메이션">
+            <rect x="10" y="8" width="300" height="172" rx="14" fill="#FFFFFF" stroke="#CBE6E6" stroke-width="1.5"/>
+
+            <!-- 좌측: 종목 입력 카드 & 타이핑/금액 채움 -->
+            <rect x="22" y="24" width="136" height="140" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="32" y="42" font-size="10.5" font-weight="800" fill="#006869">보유 종목 · 평가금액</text>
+
+            <!-- 행 1: 주식형 -->
+            <rect x="30" y="51" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#99D6D6" stroke-width="1.2"/>
+            <rect class="s3-type-bar-1" x="37" y="61" width="54" height="7" rx="3.5" fill="#008485"/>
+            <text x="142" y="68" text-anchor="end" font-size="9.5" font-weight="800" fill="#0F172A" class="s3-amt-1">5,500만</text>
+
+            <!-- 행 2: 채권형 -->
+            <rect x="30" y="86" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+            <rect class="s3-type-bar-2" x="37" y="96" width="42" height="7" rx="3.5" fill="#4DB6B6"/>
+            <text x="142" y="103" text-anchor="end" font-size="9.5" font-weight="800" fill="#0F172A" class="s3-amt-2">2,500만</text>
+
+            <!-- 행 3: 현금성 -->
+            <rect x="30" y="121" width="120" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+            <rect class="s3-type-bar-3" x="37" y="131" width="34" height="7" rx="3.5" fill="#E05A47"/>
+            <text x="142" y="138" text-anchor="end" font-size="9.5" font-weight="800" fill="#0F172A" class="s3-amt-3">2,000만</text>
+
+            <!-- 중앙: 자동 계산 흐름 화살표 & 펄스 링 -->
+            <circle cx="177" cy="94" r="14" fill="#E6F4F4" class="s3-arrow-pulse"/>
+            <path d="M170 94H183M179 89L184 94L179 99" stroke="#008485" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="s3-arrow-move"/>
+
+            <!-- 우측: 자산군별 비중 자동 계산 도넛 & 퍼센트 바 -->
+            <rect x="198" y="24" width="100" height="140" rx="11" fill="#F6FBFB" stroke="#BFE4E4" stroke-width="1.2"/>
+            <text x="248" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#006869">자산군 비중 자동계산</text>
+
+            <g transform="translate(248, 84)">
+              <circle cx="0" cy="0" r="25" fill="none" stroke="#E2E8F0" stroke-width="7"/>
+              <!-- 주식 55% -->
+              <circle cx="0" cy="0" r="25" fill="none" stroke="#008485" stroke-width="7"
+                stroke-dasharray="86.4 157.1" stroke-dashoffset="39.3" transform="rotate(-90)" class="s3-donut-1"/>
+              <!-- 채권 25% -->
+              <circle cx="0" cy="0" r="25" fill="none" stroke="#4DB6B6" stroke-width="7"
+                stroke-dasharray="39.3 157.1" stroke-dashoffset="-47.1" transform="rotate(-90)" class="s3-donut-2"/>
+              <!-- 현금성 20% -->
+              <circle cx="0" cy="0" r="25" fill="none" stroke="#E05A47" stroke-width="7"
+                stroke-dasharray="31.4 157.1" stroke-dashoffset="-86.4" transform="rotate(-90)" class="s3-donut-3"/>
+              <text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0F172A">100%</text>
+            </g>
+
+            <!-- 하단 미니 비중 바 범례 -->
+            <text x="206" y="127" font-size="8.5" font-weight="700" fill="#334155">주식 55%</text>
+            <rect x="244" y="121" width="46" height="5" rx="2.5" fill="#E2E8F0"/>
+            <rect x="244" y="121" width="26" height="5" rx="2.5" fill="#008485" class="s3-bar-eq"/>
+
+            <text x="206" y="140" font-size="8.5" font-weight="700" fill="#334155">채권 25%</text>
+            <rect x="244" y="134" width="46" height="5" rx="2.5" fill="#E2E8F0"/>
+            <rect x="244" y="134" width="13" height="5" rx="2.5" fill="#4DB6B6" class="s3-bar-bd"/>
+
+            <text x="206" y="153" font-size="8.5" font-weight="700" fill="#334155">현금 20%</text>
+            <rect x="244" y="147" width="46" height="5" rx="2.5" fill="#E2E8F0"/>
+            <rect x="244" y="147" width="10" height="5" rx="2.5" fill="#E05A47" class="s3-bar-ca"/>
+          </svg>
+          <div class="step3-anim-caption">종목과 금액을 입력하면 우측처럼 자산군 비중이 즉시 집계됩니다.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(2)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(4)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하여 입력 화면으로 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 4장: 세부자산군 필터 드롭다운 + 보유 종목/금액 입력 ==================== -->
+    <div class="page-pane hidden" id="page-4">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h2 class="step-heading" style="margin:0; font-size:15px; letter-spacing:-0.4px; word-break:keep-all;">보유하신 종목과 금액을 입력해 주세요.</h2>
+          <button class="small-nav-btn" style="padding:6px 10px; font-size:11.5px; white-space:nowrap; flex-shrink:0;" data-click="fillSampleEntries()">예시</button>
+        </div>
+
+        <div id="entriesContainer"></div>
+        <button class="btn-add-entry" data-click="addEntry()">+ 종목 추가</button>
+
+        <div class="calc-summary" id="entriesSummary"></div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(3)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage5Check()">다음 →</button>
+        </div>
+        <div class="swipe-hint">입력창 외 여백 스와이프 또는 버튼으로 이동</div>
+      </div>
+    </div>
+
+    <!-- ==================== 5장 ==================== -->
+    <div class="page-pane hidden" id="page-5">
+      <div>
+        <h2 class="step-heading">시장 국면을 선택해 주세요</h2>
+        <div class="regime-2x2" id="regime2x2Grid"></div>
+        <div class="regime-detail-panel" id="regimeDetailBox"></div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(4)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(6)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 6장 ==================== -->
+    <div class="page-pane hidden" id="page-6">
+      <div>
+        <h2 class="step-heading">현재 포트폴리오 진단</h2>
+
+        <div class="bar-score-card" id="barScoreCard">
+          <div class="score-top-line">
+            <div>
+              <span style="font-size:12px; font-weight:700; color:var(--text-sub); margin-right:6px;">국면 적합도</span>
+              <span class="score-big" id="scoreBigText">0점</span>
+            </div>
+            <span class="grade-pill" id="gradePillText">판정</span>
+          </div>
+
+          <div class="gauge-stage">
+            <div class="my-marker" id="myPositionMarker" style="left: 0%;">
+              <div class="my-marker-badge" id="myMarkerBadge">내 위치 · 0점</div>
+              <div class="my-marker-pin"></div>
+            </div>
+            <div class="horiz-seg-bar">
+              <div class="seg-change"></div>
+              <div class="seg-good"></div>
+              <div class="seg-fit"></div>
+            </div>
+            <div class="seg-labels">
+              <span>변경 (0~59)</span>
+              <span>양호 (60~79)</span>
+              <span>적합 (80~100)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-card" id="portfolioDiagBox"></div>
+
+        <button type="button" class="btn-rec-detail" data-click="openRecDetailModal()">
+          📊 추천 포트폴리오 상세보기
+        </button>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(5)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(7)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 7장 ==================== -->
+    <div class="page-pane hidden" id="page-7">
+      <div>
+        <h2 class="step-heading" id="step7Title">실행 방향</h2>
+        <div id="step7Body"></div>
+
+        <button type="button" class="btn-rec-detail" data-click="openRecDetailModal()">
+          📊 추천 포트폴리오 상세보기
+        </button>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(6)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(8)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 8장 (신설): 오각형 비교표 (Before vs After Radar) ==================== -->
+    <div class="page-pane hidden" id="page-8">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+          <h2 class="step-heading" style="margin:0; font-size:15.5px; letter-spacing:-0.4px; white-space:nowrap;">포트폴리오 변화 한눈에 보기</h2>
+          <span class="page-tag" id="radarRegimeTag" style="font-size:10.5px; padding:3px 9px; white-space:nowrap; flex-shrink:0;">경기확장기</span>
+        </div>
+
+        <div class="radar-card">
+          <div class="radar-legend-row">
+            <span class="legend-chip" style="color:#64748b;">
+              <span class="legend-line-asis"></span>현재 보유
+            </span>
+            <span class="legend-chip" style="color:#006869;">
+              <span class="legend-line-tobe"></span>추천 배분 (To-Be)
+            </span>
+          </div>
+          <div class="radar-svg-wrap" id="radarSvgWrap"></div>
+        </div>
+
+        <table class="radar-metric-table" id="radarMetricTable"></table>
+        <div class="radar-insight-note" id="radarInsightNote"></div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(7)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(9)">다음 →</button>
+        </div>
+        <div class="swipe-hint">좌우로 스와이프하거나 버튼을 눌러 이동하세요</div>
+      </div>
+    </div>
+
+    <!-- ==================== 9장 (기존 8장): 이용 감사 ==================== -->
+    <div class="page-pane hidden" id="page-9">
+      <div>
+        <div class="thank-anim-wrap">
+          <svg class="float-svg char-bye-svg" width="146" height="106" viewBox="0 0 156 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="별돌이·별송이 감성 캐릭터 인사 일러스트">
+            <defs>
+              <radialGradient id="charAura" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#00b2b3" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#008485" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 배경 펄스 오라 & 별 반짝임 (하트 제거) -->
+            <ellipse class="pulse-ring" cx="78" cy="64" rx="58" ry="38" fill="#E6F4F4"/>
+            <circle cx="78" cy="62" r="46" fill="url(#charAura)"/>
+
+            <g class="char-sparkle-1">
+              <polygon points="24,24 26.2,29.5 32,31.7 26.2,33.9 24,39.5 21.8,33.9 16,31.7 21.8,29.5" fill="#008485"/>
+            </g>
+            <g class="char-sparkle-2">
+              <polygon points="134,20 135.8,24.5 140.5,26.3 135.8,28.1 134,32.5 132.2,28.1 127.5,26.3 132.2,24.5" fill="#DC2626"/>
+            </g>
+
+            <!-- 왼쪽 캐릭터: 별돌이 (하나그린·민트 스타 캐릭터) -->
+            <g class="char-dol">
+              <!-- 별 뿔 포인트 -->
+              <path d="M54 22L59 34L72 36L62 45L65 58L54 51L43 58L46 45L36 36L49 34Z" fill="#008485"/>
+              <path d="M54 26L58 35L68 37L60 44L62 54L54 48L46 54L48 44L40 37L50 35Z" fill="#26A6A6"/>
+              <!-- 몸통/얼굴 원형 라운드 -->
+              <circle cx="54" cy="62" r="21" fill="#008485"/>
+              <circle cx="54" cy="63" r="17.5" fill="#E6F7F7"/>
+              <!-- 눈 & 미소 -->
+              <circle cx="48.5" cy="60.5" r="2.2" fill="#0F172A"/>
+              <circle cx="59.5" cy="60.5" r="2.2" fill="#0F172A"/>
+              <circle cx="47.8" cy="59.8" r="0.8" fill="#FFFFFF"/>
+              <circle cx="58.8" cy="59.8" r="0.8" fill="#FFFFFF"/>
+              <path d="M49.5 66.5C51.5 69.5 56.5 69.5 58.5 66.5" stroke="#006869" stroke-width="2.1" stroke-linecap="round"/>
+              <!-- 양손 -->
+              <circle cx="32" cy="65" r="4.5" fill="#008485"/>
+              <circle cx="75" cy="65" r="4.5" fill="#008485"/>
+              <!-- 발 -->
+              <ellipse cx="46" cy="85" rx="6" ry="3.5" fill="#006869"/>
+              <ellipse cx="62" cy="85" rx="6" ry="3.5" fill="#006869"/>
+            </g>
+
+            <!-- 오른쪽 캐릭터: 별송이 (코랄·레드 포인트 스타 캐릭터, 인사 손 흔듦) -->
+            <g class="char-song">
+              <path d="M104 28L108.5 39L120 41L111 49L113.5 61L104 54.5L94.5 61L97 49L88 41L99.5 39Z" fill="#E05A47"/>
+              <path d="M104 31.5L107.5 40L117 41.5L110 48L112 57.5L104 52L96 57.5L98 48L91 41.5L100.5 40Z" fill="#F27A68"/>
+              <circle cx="104" cy="66" r="19.5" fill="#E05A47"/>
+              <circle cx="104" cy="67" r="16" fill="#FFF7F5"/>
+              <circle cx="99" cy="65" r="2" fill="#0F172A"/>
+              <circle cx="109" cy="65" r="2" fill="#0F172A"/>
+              <path d="M100 70.5C101.8 73 106.2 73 108 70.5" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+              <!-- 인사하는 오른손 애니메이션 -->
+              <g class="char-wave-hand">
+                <circle cx="126" cy="54" r="4.5" fill="#E05A47"/>
+                <path d="M127 49L131 44" stroke="#E05A47" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <circle cx="83" cy="69" r="4.2" fill="#E05A47"/>
+              <ellipse cx="97" cy="87" rx="5.5" ry="3.2" fill="#B91C1C"/>
+              <ellipse cx="111" cy="87" rx="5.5" ry="3.2" fill="#B91C1C"/>
+            </g>
+
+            <!-- 바닥 그림자 -->
+            <ellipse cx="78" cy="96" rx="46" ry="5" fill="#CBD5E1" opacity="0.55"/>
+          </svg>
+        </div>
+
+        <h2 class="step-heading" style="text-align:center; font-size:20px;">
+          이용해 주셔서 감사합니다
+        </h2>
+        <p style="text-align:center; font-size:13.5px; color:var(--text-sub); line-height:1.58; margin-bottom:14px; word-break:keep-all;">
+          손님의 소중한 자산 관리에 도움이 되었기를 바랍니다.<br>
+          언제든 컨설턴트와 함께 포트폴리오를 점검해 보세요.
+        </p>
+
+        <div class="info-card show">
+          <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">📌 최종 확인 안내</div>
+          본 시뮬레이션은 손님의 이해를 돕기 위해 제작된 참고용 자료입니다.<br>
+          실제 금융상품 가입 전에는 반드시 <strong>직원의 설명</strong>과 <strong>투자설명서 등</strong>을 확인하신 후 진행해 주시기 바랍니다.
+        </div>
+      </div>
+
+      <div>
+        <div class="bottom-nav">
+          <button class="small-nav-btn" data-click="goPage(8)">← 이전</button>
+          <button class="small-nav-btn primary" data-click="goPage(1)">처음으로 ↺</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    하나은행 퇴직연금관리부
+  </div>
+</div>
+
+<!-- 추천 포트폴리오 상세보기 모달 -->
+<div class="modal-bg" id="recDetailModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div>
+        <div class="page-tag" style="margin-bottom:3px;" id="recModalBadge">국면 추천</div>
+        <h3 style="font-size:16px; font-weight:800;" id="recModalTitle">추천 포트폴리오 상세</h3>
+      </div>
+      <button class="small-nav-btn" data-click="closeRecDetailModal()">닫기 ✕</button>
+    </div>
+    <div id="recModalBody"></div>
+    <div class="bottom-nav" style="margin-top:14px;">
+      <span></span>
+      <button class="small-nav-btn primary" data-click="closeRecDetailModal()">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 관리자 설정 모달 -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div>
+        <div class="page-tag" style="margin-bottom:3px;">관리자 설정</div>
+        <h3 style="font-size:16px; font-weight:800;">국면별 추천 포트폴리오 &amp; 판매상품</h3>
+      </div>
+      <button class="small-nav-btn" data-click="closeAdmin()">닫기 ✕</button>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div style="font-size:13.5px; font-weight:800; margin-bottom:6px;">1. 4가지 국면별 추천 포트폴리오 (상품명·비중 합계 100%)</div>
+      <div id="adminRegimeBox"></div>
+    </div>
+
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:13.5px; font-weight:800;">2. 보유 입력용 판매상품 리스트 (1,076종 연동)</span>
+        <button class="small-nav-btn primary" style="padding:5px 10px; font-size:11.5px;" data-click="addAdminProduct()">+ 상품 추가</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:8px;">
+        판매상품라인업(1,076종) 및 35개 세부 자산군별 국면 기대수익률·변동성이 반영되어 있습니다.
+      </div>
+      <div id="adminProductBox"></div>
+    </div>
+
+    <div class="bottom-nav" style="margin-top:16px;">
+      <button class="small-nav-btn" data-click="resetAdmin()">기본값 복원</button>
+      <button class="small-nav-btn primary" data-click="saveAdmin()">저장하기 ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CATS = [
+    { key: 'equity', label: '주식형', defRet: 8.8, defVol: 16.0 },
+    { key: 'bond', label: '채권형', defRet: 4.3, defVol: 5.5 },
+    { key: 'alt', label: '대체자산', defRet: 6.4, defVol: 11.5 },
+    { key: 'cash', label: '현금성', defRet: 3.1, defVol: 1.2 }
+  ];
+
+  const SUB_META = [{"sub":"해외주식 (AI·기술성장)","core":"equity","baseRet":11.5,"baseVol":22.0,"r":[[14.0,20.9],[8.3,26.0],[6.3,27.5],[12.9,23.1]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (로봇성장)","core":"equity","baseRet":11.5,"baseVol":22.0,"r":[[14.0,20.9],[8.3,26.0],[6.3,27.5],[12.9,23.1]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (로봇·모빌리티)","core":"equity","baseRet":11.5,"baseVol":22.0,"r":[[14.0,20.9],[8.3,26.0],[6.3,27.5],[12.9,23.1]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (우주항공·방산)","core":"equity","baseRet":11.5,"baseVol":22.0,"r":[[14.0,20.9],[8.3,26.0],[6.3,27.5],[12.9,23.1]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (AI반도체·IT)","core":"equity","baseRet":10.5,"baseVol":20.5,"r":[[12.8,19.5],[7.6,24.2],[5.8,25.6],[11.8,21.5]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (2차전지·친환경)","core":"equity","baseRet":10.5,"baseVol":20.5,"r":[[12.8,19.5],[7.6,24.2],[5.8,25.6],[11.8,21.5]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (바이오·헬스케어)","core":"equity","baseRet":10.5,"baseVol":20.5,"r":[[12.8,19.5],[7.6,24.2],[5.8,25.6],[11.8,21.5]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (헬스케어·바이오)","core":"equity","baseRet":10.5,"baseVol":20.5,"r":[[12.8,19.5],[7.6,24.2],[5.8,25.6],[11.8,21.5]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (국내대표지수)","core":"equity","baseRet":9.0,"baseVol":16.5,"r":[[11.0,15.7],[6.5,19.5],[5.0,20.6],[10.1,17.3]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (미국·선진대표)","core":"equity","baseRet":9.0,"baseVol":16.5,"r":[[11.0,15.7],[6.5,19.5],[5.0,20.6],[10.1,17.3]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (경기민감·산업재)","core":"equity","baseRet":9.0,"baseVol":16.5,"r":[[11.0,15.7],[6.5,19.5],[5.0,20.6],[10.1,17.3]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (신흥국·중국)","core":"equity","baseRet":8.2,"baseVol":18.0,"r":[[10.0,17.1],[5.9,21.2],[4.5,22.5],[9.2,18.9]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (글로벌테마·기타)","core":"equity","baseRet":8.2,"baseVol":18.0,"r":[[10.0,17.1],[5.9,21.2],[4.5,22.5],[9.2,18.9]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (국내일반·테마)","core":"equity","baseRet":8.2,"baseVol":18.0,"r":[[10.0,17.1],[5.9,21.2],[4.5,22.5],[9.2,18.9]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (고배당·금융)","core":"equity","baseRet":7.5,"baseVol":13.0,"r":[[9.2,12.3],[5.4,15.3],[4.1,16.2],[8.4,13.7]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외주식 (배당성장)","core":"equity","baseRet":7.5,"baseVol":13.0,"r":[[9.2,12.3],[5.4,15.3],[4.1,16.2],[8.4,13.7]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내주식 (고배당·가치)","core":"equity","baseRet":7.5,"baseVol":13.0,"r":[[9.2,12.3],[5.4,15.3],[4.1,16.2],[8.4,13.7]],"decomp":{"equity":1.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"대체자산 (원자재·리츠)","core":"alt","baseRet":6.8,"baseVol":12.0,"r":[[8.3,11.4],[4.9,14.2],[3.7,15.0],[7.6,12.6]],"decomp":{"equity":0.0,"bond":0.0,"alt":1.0,"cash":0.0,"gic":0.0}},{"sub":"혼합자산 (국내주식혼합)","core":"equity","baseRet":6.5,"baseVol":10.5,"r":[[7.9,10.0],[4.7,12.4],[3.6,13.1],[7.3,11.0]],"decomp":{"equity":0.65,"bond":0.25,"alt":0.0,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (해외주식혼합)","core":"equity","baseRet":6.5,"baseVol":10.5,"r":[[7.9,10.0],[4.7,12.4],[3.6,13.1],[7.3,11.0]],"decomp":{"equity":0.65,"bond":0.25,"alt":0.0,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (은퇴맞춤 TDF)","core":"bond","baseRet":6.0,"baseVol":8.5,"r":[[5.7,8.4],[6.5,8.7],[6.9,8.8],[6.1,8.6]],"decomp":{"equity":0.55,"bond":0.35,"alt":0.0,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (글로벌자산배분)","core":"bond","baseRet":6.0,"baseVol":8.5,"r":[[5.7,8.4],[6.5,8.7],[6.9,8.8],[6.1,8.6]],"decomp":{"equity":0.5,"bond":0.35,"alt":0.05,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (연기금형 OCIO)","core":"bond","baseRet":6.0,"baseVol":8.5,"r":[[5.7,8.4],[6.5,8.7],[6.9,8.8],[6.1,8.6]],"decomp":{"equity":0.45,"bond":0.4,"alt":0.05,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (국내채권혼합)","core":"bond","baseRet":5.0,"baseVol":6.2,"r":[[4.8,6.2],[5.4,6.4],[5.8,6.4],[5.1,6.2]],"decomp":{"equity":0.3,"bond":0.6,"alt":0.0,"cash":0.1,"gic":0.0}},{"sub":"혼합자산 (해외채권혼합)","core":"bond","baseRet":5.0,"baseVol":6.2,"r":[[4.8,6.2],[5.4,6.4],[5.8,6.4],[5.1,6.2]],"decomp":{"equity":0.3,"bond":0.6,"alt":0.0,"cash":0.1,"gic":0.0}},{"sub":"국내채권 (장기국고채)","core":"bond","baseRet":4.6,"baseVol":8.0,"r":[[4.4,7.9],[5.0,8.2],[5.3,8.3],[4.7,8.1]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외채권 (초장기환헤지)","core":"bond","baseRet":4.6,"baseVol":8.0,"r":[[4.4,7.9],[5.0,8.2],[5.3,8.3],[4.7,8.1]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내채권 (우량종합채)","core":"bond","baseRet":4.2,"baseVol":4.5,"r":[[4.0,4.5],[4.5,4.6],[4.8,4.7],[4.3,4.5]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"국내채권 (우량회사채)","core":"bond","baseRet":4.2,"baseVol":4.5,"r":[[4.0,4.5],[4.5,4.6],[4.8,4.7],[4.3,4.5]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외채권 (달러환노출)","core":"bond","baseRet":4.2,"baseVol":4.5,"r":[[4.0,4.5],[4.5,4.6],[4.8,4.7],[4.3,4.5]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외채권 (환헤지)","core":"bond","baseRet":4.2,"baseVol":4.5,"r":[[4.0,4.5],[4.5,4.6],[4.8,4.7],[4.3,4.5]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"해외채권 (우량회사채)","core":"bond","baseRet":4.2,"baseVol":4.5,"r":[[4.0,4.5],[4.5,4.6],[4.8,4.7],[4.3,4.5]],"decomp":{"equity":0.0,"bond":1.0,"alt":0.0,"cash":0.0,"gic":0.0}},{"sub":"원리금보장형 (확정금리)","core":"cash","baseRet":3.2,"baseVol":0.5,"r":[[3.2,0.5],[3.2,0.5],[3.2,0.5],[3.2,0.5]],"decomp":{"equity":0.0,"bond":0.0,"alt":0.0,"cash":0.0,"gic":1.0}},{"sub":"국내채권 (초단기금리)","core":"cash","baseRet":3.4,"baseVol":1.5,"r":[[3.2,1.5],[3.7,1.5],[3.9,1.6],[3.5,1.5]],"decomp":{"equity":0.0,"bond":0.0,"alt":0.0,"cash":1.0,"gic":0.0}},{"sub":"유동성자산 (초단기현금)","core":"cash","baseRet":3.0,"baseVol":1.0,"r":[[2.8,1.0],[3.2,1.0],[3.4,1.0],[3.1,1.0]],"decomp":{"equity":0.0,"bond":0.0,"alt":0.0,"cash":1.0,"gic":0.0}}];
+
+  const RAW_CATALOG = [["GIC, 예금 1년 (확정금리 3.0%)",32],["GIC, 예금 1년 (확정금리 3.5%)",32],["GIC, 예금 1년 (확정금리 4.0%)",32],["GIC, 예금 1년 (확정금리 4.5%)",32],["GIC, 예금 1년 (확정금리 5.0%)",32],["GIC, 예금 2년 (확정금리 3.0%)",32],["GIC, 예금 2년 (확정금리 3.5%)",32],["GIC, 예금 2년 (확정금리 4.0%)",32],["GIC, 예금 2년 (확정금리 4.5%)",32],["GIC, 예금 2년 (확정금리 5.0%)",32],["GIC, 예금 3년 (확정금리 3.0%)",32],["GIC, 예금 3년 (확정금리 3.5%)",32],["GIC, 예금 3년 (확정금리 4.0%)",32],["GIC, 예금 3년 (확정금리 4.5%)",32],["GIC, 예금 3년 (확정금리 5.0%)",32],["GIC, 예금 3년 (확정금리 5.5%)",32],["GIC, 예금 5년 (확정금리 3.0%)",32],["GIC, 예금 5년 (확정금리 3.5%)",32],["GIC, 예금 5년 (확정금리 4.0%)",32],["GIC, 예금 5년 (확정금리 4.5%)",32],["GIC, 예금 5년 (확정금리 5.0%)",32],["GIC, 예금 5년 (확정금리 5.5%)",32],["GIC, 예금 5년 (확정금리 6.0%)",32],["현금성 자산 (퇴직연금 MMF / RP, 연 3.0%)",34],["1Q 200액티브",8],["KODEX 200",8],["KODEX 200TR",8],["KIWOOM 200TR",8],["PLUS 200",8],["KODEX 코스닥150",8],["KODEX 코스피",8],["KODEX 코스피100",8],["RISE 코스닥150",8],["TIGER 200",8],["TIGER 코스닥150",8],["ACE 코스닥150",8],["TIME 코스닥액티브",8],["TIME 코스피액티브",8],["KoAct 코스닥액티브",8],["KoAct 코스피액티브",8],["1Q 코리아밸류업",8],["ACE 라이프자산주주가치액티브",8],["KODEX 코리아밸류업",8],["KODEX Top5PlusTR",8],["TIGER 코리아밸류업",8],["KoAct K수출핵심기업TOP30액티브",8],["TIGER 코리아TOP10",8],["TIGER 코리아테크액티브",4],["RISE 코리아전략산업액티브",8],["SOL 코리아메가테크액티브",4],["HANARO Fn K-반도체",4],["1Q K소버린AI",4],["1Q K반도체TOP2+",4],["KODEX IT",4],["KODEX 반도체",4],["KODEX AI반도체TOP2플러스",4],["KODEX AI반도체핵심장비",4],["RISE IT플러스",4],["RISE 비메모리반도체액티브",4],["SOL AI반도체소부장",4],["SOL AI반도체TOP2플러스",4],["TIGER 200 IT",4],["TIGER 반도체",4],["TIGER 반도체TOP10",4],["WON 반도체밸류체인액티브",4],["KODEX 자동차",10],["KODEX 경기소비재",10],["TIGER 여행레저",10],["TIGER 중국소비테마",11],["TIGER 화장품",10],["KODEX 에너지화학",10],["KODEX 철강",10],["KODEX 건설",10],["KODEX 기계장비",10],["KODEX AI전력핵심설비",4],["RISE AI전력인프라",4],["TIGER 코리아AI전력기기TOP3플러스",10],["KoAct 수소전력ESS인프라액티브",5],["KODEX 운송",10],["TIGER 200 중공업",10],["TIGER 조선TOP10",10],["KODEX 조선TOP10",10],["SOL 조선TOP3플러스",10],["KODEX 바이오",6],["KODEX 헬스케어",6],["TIGER 헬스케어",6],["TIGER 기술이전바이오액티브",6],["KoAct 바이오헬스케어액티브",6],["KODEX 은행",14],["KODEX 증권",14],["SOL 금융지주플러스고배당",16],["TIGER 은행고배당플러스TOP10",16],["WON 초대형IB&금융지주",8],["KODEX 삼성그룹",8],["TIGER 현대차그룹플러스",8],["ACE 포스코그룹포커스",8],["TIGER 지주회사",8],["TIGER LG그룹플러스",8],["PLUS 한화그룹주",8],["KIWOOM 삼성SK그룹TOP4+",8],["KODEX 배당가치",16],["KODEX 고배당주",14],["KODEX 코리아배당성장",16],["TIGER 코리아배당다우존스",16],["PLUS 고배당주",14],["RISE 고배당",14],["RISE 대형고배당10TR",14],["SOL 코리아고배당",16],["TIME Korea플러스배당액티브",14],["KODEX 방산TOP10",10],["PLUS K방산",10],["TIGER K방산&우주",10],["HANARO 원자력iSelect",10],["KODEX 원자력SMR",10],["KODEX K콘텐츠",10],["ACE KPOP포커스",10],["RISE 네트워크인프라",4],["RISE 게임테마",4],["TIGER 미디어컨텐츠",10],["TIGER 소프트웨어",4],["KODEX 게임산업",4],["KODEX 전고체배터리ESS TOP2플러스",5],["KODEX 2차전지산업",5],["KODEX 자율주행액티브",1],["KODEX 2차전지핵심소재10",5],["TIGER 2차전지TOP10",8],["TIGER 2차전지소재Fn",5],["TIGER 2차전지테마",5],["RISE 2차전지액티브",5],["RISE AI&로봇",1],["RISE 현대차고정피지컬AI",4],["KODEX 현대차로보틱스밸류체인TOP3플러스",13],["KODEX 로봇액티브",1],["TIGER 코리아휴머노이드로봇산업",1],["KODEX 신재생에너지액티브",5],["TIGER Fn신재생에너지",5],["RISE 수소경제테마",5],["TIGER 탄소효율그린뉴딜",5],["RISE ESG사회책임투자",5],["TIGER BBIG",4],["TIGER KEDI혁신기업ESG30",5],["PLUS 고배당주채권혼합",23],["KODEX 삼성전자채권혼합",23],["KODEX 200미국채혼합50",24],["1Q 200채권혼합50액티브",23],["1Q 코스닥150채권혼합50액티브",23],["1Q K반도체TOP2채권혼합50",23],["1Q 현대차기아채권혼합50",23],["RISE 삼성전자SK하이닉스채권혼합50",23],["TIGER 삼성전자SK하이닉스미국채혼합50",24],["TIGER 경기방어",10],["TIGER Fn메타버스",0],["TIGER 코스닥150IT",4],["HANARO e커머스",13],["KODEX 메타버스액티브",0],["HANARO Fn K-POP&미디어",10],["RISE 배터리 리사이클링",5],["SOL 조선기자재",10],["ACE 국고채10년",25],["KIWOOM 국고채10년",25],["KIWOOM 국고채30년액티브",25],["KODEX 국고채30년액티브",25],["KODEX 국고채3년",27],["1Q 머니마켓액티브",34],["1Q 단기금융채액티브",33],["1Q 단기특수은행채액티브",33],["1Q 종합채권(AA-이상)액티브",28],["1Q 현대차그룹채권(A+이상)&국고통안",8],["1Q 중단기회사채(A-이상)액티브",33],["KIWOOM 머니마켓액티브",34],["KODEX 머니마켓액티브",34],["KODEX 단기채권",33],["KODEX 단기채권PLUS",33],["KODEX 종합채권(AA-이상)액티브",28],["RISE 머니마켓액티브",34],["SOL 초단기채권액티브",33],["SOL 중단기회사채(A-이상)액티브",33],["TIGER 우량회사채액티브",28],["KODEX 27-12 회사채(AA-이상)액티브",28],["KODEX 33-06 국고채액티브",25],["TIGER 27-04회사채(A+이상)액티브",28],["ACE KRX금현물",17],["TIGER 리츠부동산인프라",17],["TIGER 단기통안채",33],["1Q 미국S&P500",9],["ACE 미국S&P500",9],["KODEX 미국S&P500",9],["KODEX 미국S&P500(H)",9],["KODEX 미국S&P500액티브",9],["RISE 미국S&P500",9],["RISE 미국S&P500(H)",9],["SOL 미국S&P500ESG",9],["TIGER 미국S&P500",9],["TIGER 미국S&P500동일가중",9],["TIME 미국S&P500액티브",9],["KIWOOM 미국S&P500&GOLD",9],["KIWOOM 미국S&P500모멘텀",9],["PLUS 미국S&P500(H)",9],["KODEX 미국나스닥100",9],["KODEX 미국나스닥100(H)",9],["1Q 미국나스닥100",9],["RISE 미국나스닥100",9],["TIGER 미국나스닥100",9],["ACE 미국빅테크TOP7 Plus",0],["TIME 미국나스닥100액티브",9],["KoAct 미국나스닥성장기업액티브",9],["KODEX 미국빅테크10(H)",0],["KODEX 미국테크TOP3플러스",0],["TIGER 글로벌이노베이션액티브",0],["TIGER 미국테크TOP10 INDXX",0],["TIGER 미국테크TOP10 INDXX(H)",0],["KODEX 미국AI전력핵심인프라",0],["KODEX 미국AI광통신네트워크",0],["KODEX 미국반도체",0],["KODEX 미국CPU반도체TOP10",0],["1Q 엔비디아고정미국AI반도체",0],["RISE 미국반도체NYSE(H)",0],["ACE 엔비디아밸류체인액티브",0],["1Q 미국AI테크플랫폼TOP10",0],["SOL 미국AI소프트웨어",0],["SOL 미국AI전력인프라",0],["KODEX 미국휴머노이드로봇",2],["TIGER 미국필라델피아AI반도체나스닥",0],["TIGER 미국AI반도체팹리스",0],["TIGER 미국우주테크",3],["1Q 미국우주항공테크",3],["KODEX 미국우주항공",3],["TIGER 미국방산TOP10",3],["KODEX 미국스마트모빌리티S&P",2],["TIGER 미국나스닥바이오",7],["TIGER 미국필라델피아반도체나스닥",0],["1Q 미국배당TOP30",15],["ACE 미국WideMoat동일가중",15],["ACE 미국배당다우존스",15],["ACE 미국배당퀄리티",15],["SOL 미국배당다우존스",15],["SOL 미국배당다우존스(H)",15],["TIGER 미국배당다우존스",15],["TIGER 미국S&P500배당귀족",15],["TIGER 미국캐시카우100",15],["KODEX 미국S&P500필수소비재",9],["KODEX 미국S&P500헬스케어",9],["KODEX 미국S&P500금융",9],["KODEX 미국S&P500테크놀로지",9],["ACE 미국중심중소형제조업",9],["SOL 미국양자컴퓨팅TOP10",0],["KIWOOM 미국양자컴퓨팅",0],["KIWOOM 미국원유에너지기업",17],["ACE 미국30년국채액티브(H)",26],["KODEX 미국30년국채액티브(H)",26],["KODEX 미국10년국채액티브(H)",30],["ACE 미국10년국채액티브",29],["ACE 미국달러단기채권액티브",29],["KODEX 미국종합채권ESG액티브(H)",30],["TIGER 미국달러단기채권액티브",29],["TIGER 미국초단기(3개월이하)국채",29],["TIGER 미국투자등급회사채액티브(H)",31],["RISE 미국고정배당우선증권",15],["1Q 미국S&P500미국채혼합50액티브",24],["1Q 미국나스닥100미국채혼합50액티브",24],["1Q 엔비디아알파벳미국채혼합50",24],["ACE 글로벌인컴TOP10",21],["ACE 미국S&P500미국채혼합50액티브",24],["ACE 미국나스닥100미국채혼합50액티브",24],["RISE 미국우주&로봇TOP2미국채혼합50",24],["SOL 미국TOP5채권혼합50",24],["SOL 미국배당미국채혼합50",24],["TIGER 미국나스닥100채권혼합50",24],["TIGER 미국테크TOP10채권혼합",24],["TIGER 테슬라채권혼합Fn",24],["TIME 미국나스닥100채권혼합50액티브",24],["PLUS 애플채권혼합",24],["KODEX MSCI선진국",9],["RISE 유로스탁스50(H)",9],["KIWOOM 독일DAX",9],["KODEX 일본TOPIX100",9],["TIGER 일본니케이225",9],["KODEX 차이나CSI300",11],["RISE 중국본토대형주CSI100",11],["RISE 차이나HSCEI(H)",11],["TIGER 차이나CSI300",11],["KODEX 차이나H",11],["KIWOOM 인도Nifty50(합성)",11],["KODEX 인도Nifty50",11],["ACE 인도시장대표BIG5그룹액티브",11],["ACE 베트남VN30(합성)",11],["TIGER 토탈월드스탁액티브",9],["ACE 글로벌반도체TOP4 Plus",0],["SOL 글로벌AI반도체탑픽액티브",0],["PLUS 글로벌HBM반도체",0],["PLUS 글로벌휴머노이드로봇액티브",2],["TIGER 구글밸류체인",0],["TIGER 글로벌4차산업혁신기술(합성 H)",0],["TIGER 글로벌AI사이버보안",0],["TIGER 글로벌AI액티브",0],["TIME 글로벌AI인공지능액티브",0],["KoAct 글로벌AI&로봇액티브",2],["RISE 글로벌AI낸드메모리반도체",0],["SOL 글로벌DRAM반도체플러스",0],["TIGER 글로벌MLCC&기판",0],["KIWOOM 글로벌전력GRID인프라",0],["RISE 글로벌원자력",0],["ACE 글로벌자율주행액티브",2],["TIGER 글로벌자율주행&전기차SOLACTIVE",2],["KODEX 글로벌비만치료제TOP2 Plus",7],["PLUS 일본반도체소부장",0],["KODEX 한국대만IT프리미어",4],["1Q 샤오미밸류체인액티브",0],["TIGER TSMC파운드리밸류체인",0],["TIGER 차이나테크TOP10",0],["TIGER 차이나항셍테크",0],["TIGER 차이나반도체FACTSET",0],["KODEX 차이나AI반도체TOP10",0],["KODEX 차이나항셍테크",0],["TIGER 차이나바이오테크SOLACTIVE",7],["TIGER 차이나휴머노이드로봇",2],["TIGER 차이나전기차SOLACTIVE",2],["KODEX 유럽명품TOP10 STOXX",9],["TIGER 인도빌리언컨슈머",11],["KODEX TDF2030액티브 적격",20],["KODEX TDF2040액티브 적격",20],["KODEX TDF2050액티브 적격",20],["TIGER TDF2045 적격",20],["RISE 글로벌자산배분액티브",21],["1Q 은액티브",17],["ACE 미국주식베스트셀러",9],["KODEX TRF3070",21],["KODEX TRF5050",21],["KODEX TRF7030",21],["TIGER 글로벌멀티에셋TIF액티브",21],["TIME 차이나AI테크액티브",0],["PLUS TDF2060액티브 적격",20],["KIWOOM TDF2030액티브 적격",20],["KIWOOM TDF2040액티브 적격",20],["KIWOOM TDF2050액티브 적격",20],["미래에셋개인전용MMF1호(국공채)C-P2e",34],["미래에셋개인전용MMF1호(국공채)C-P2",34],["미래에셋퇴직플랜증권자투자신탁1호(채권)종류C-P2e",27],["미래에셋퇴직플랜증권자투자신탁1호(채권)종류C",27],["하나라이프플랜퇴직연금장기증권자투자신탁제2호[채권]",25],["NH-Amundi국채10년인덱스증권자투자신탁(채권)C-P2e",25],["NH-Amundi국채10년인덱스증권자투자신탁(채권)C-P2",25],["브이퇴직연금우량채증권자투자신탁1호(채권)",27],["키움파이어니어ESG증권자투자신탁제1호[채권]C-e",27],["키움파이어니어ESG증권자투자신탁제1호[채권]C",27],["교보Tomorrow장기우량증권투자신탁K-1호(채권)Cpe",25],["삼성퇴직연금토탈리턴증권자투자신탁제1호(채권)",27],["교보Tomorrow장기우량증권투자신탁K-1호(채권)CP",25],["삼성퇴직연금Active채권종합증권자투자신탁1호[채권]Ce",27],["삼성퇴직연금Active채권종합증권자투자신탁 1호[채권]C",27],["한국투자퇴직연금증권자투자신탁1호(국공채)(C-e)",14],["한국투자퇴직연금증권자투자신탁1호(국공채)C",14],["한국투자크레딧포커스ESG증권자투자신탁1호(채권)(C-Re)",28],["한국투자크레딧포커스ESG증권자투자신탁1호(채권)(C-R)",28],["미래에셋퇴직플랜글로벌다이나믹50증권자투자신탁1호(채권)C-P2e",29],["미래에셋퇴직플랜글로벌다이나믹50증권자투자신탁1호C(채권)",29],["삼성ESG밸류채권증권투자신탁제1호[채권]Cpe(퇴직연금)",27],["삼성ESG밸류채권증권투자신탁제1호[채권]Cp(퇴직연금)",27],["한국투자중기우량채증권자투자신탁[채권]C-Re",27],["우리하이플러스채권증권자투자신탁1호[채권]C-Pe",27],["한국투자퇴직연금증권자투자신탁1호(채권)(C-e)",27],["우리하이플러스채권증권자투자신탁1호[채권]C-P",27],["유진챔피언중단기채증권자투자신탁(채권)C-Re",33],["한국투자퇴직연금증권자투자신탁1호(채권)",27],["유진챔피언중단기채증권자투자신탁(채권)C-R",33],["한화코리아밸류채권증권자투자신탁(채권)C-RPe(퇴직연금)",34],["하나크레딧플러스증권자투자신탁(채권)C-P2E",28],["한화코리아밸류채권증권자투자신탁(채권)C-RP",34],["하나크레딧플러스증권자투자신탁(채권)C-P2",28],["유진챔피언단기채증권자투자신탁(채권)C-Pe2",33],["유진챔피언단기채증권자투자신탁(채권)C-P2",33],["흥국퇴직연금멀티크레딧증권자투자신탁[채권]C-e",28],["키움더드림단기채증권투자신탁(채권)C-P2e",33],["흥국퇴직연금멀티크레딧증권자투자신탁[채권]C",28],["하나파워e단기채증권자투자신탁(채권)C-P2E",33],["삼성퇴직연금중기국공채증권자투자신탁(채권)Ce",27],["키움더드림단기채증권투자신탁(채권)C-P2",33],["하나파워e단기채증권자투자신탁(채권)C-P2",33],["삼성퇴직연금중기국공채증권자투자신탁(채권)C",27],["하나초단기채증권투자신탁(채권)C-P2E",33],["하나초단기채증권투자신탁(채권)C-P2",33],["키움초단기채증권투자신탁(채권)CP2e(퇴직연금)",33],["키움초단기채증권투자신탁(채권)CP2(퇴직연금)",33],["현대머니마켓플렉스증권자투자신탁1호[채권]C-P2e",34],["미래에셋퇴직플랜글로벌다이나믹증권자투자신탁1(채권)C-P2e",29],["미래에셋퇴직플랜글로벌다이나믹증권자투자신탁1(채권)C",29],["미래에셋글로벌다이나믹플러스증권자투자신탁1호(채권)C-P2e",29],["미래에셋글로벌다이나믹플러스증권자투자신탁1호(채권)C-P2",29],["우리PIMCO글로벌투자등급자투자신탁(채권_재간접형)(H)Pe1",31],["우리PIMCO글로벌투자등급자투자신탁(채권_재간접형)(H)P1",31],["우리PIMCO토탈리턴증권자투자신탁(채권-재간접형)(H)Pe1",27],["우리PIMCO토탈리턴증권자투자신탁(채권-재간접형)(H)P1",27],["우리PIMCO분산투자증권자투자신탁(채권-재간접형)(H)Pe1",27],["우리PIMCO분산투자증권자투자신탁(채권-재간접형)(H)P1",27],["우리PIMCO 글로벌투자등급증권자[채권_재간접형](UH)Pe1",31],["피델리티미달러채권증권자투자신탁UH(채권-재간접형)CP-e",29],["피델리티이머징마켓증권자투자신탁(채권-재간접형)CP-e",29],["우리PIMCO 글로벌투자등급증권자[채권_재간접형](UH)P1",31],["피델리티미달러채권증권자투자신탁UH(채권-재간접형)CP",29],["피델리티이머징마켓증권자투자신탁(채권-재간접형)CP",29],["삼성누버거버먼이머징국공채플러스증권자H[채권-재간접형]Cpe",30],["삼성누버거버먼이머징국공채플러스증권자H[채권-재간접형]Cp",30],["삼성누버거버먼이머징국공채플러스증권자UH[채권-재간접형]Cpe",30],["삼성누버거버먼이머징국공채플러스증권자UH[채권-재간접형]Cp",30],["한화글로벌헬스케어증권자투자신탁(채권혼합)C-RPe(퇴직연금)",34],["한화글로벌헬스케어증권자투자신탁(채권혼합)C-RP(퇴직연금)",34],["한국투자퇴직연금롱텀밸류10증권자투자신탁1호(채권혼합)",23],["하나라이프플랜퇴직연금2015증권자투자신탁[채권혼합]",23],["유리빠른환매미국고배당40증권투자신탁[채권혼합-재간접형]C-P1e",24],["유리빠른환매미국고배당40증권투자신탁[채권혼합-재간접형]C-P1",24],["하나라이프플랜퇴직연금증권자투자신탁(제1호)[채권혼합]",23],["미래에셋단기채알파증권자투자신탁(채권혼합)C-P2e",23],["미래에셋단기채알파증권자투자신탁(채권혼합)C-P2",23],["마이다스단기국공채공모주증권투자신탁제1호(채권혼합)C-Pe2",23],["마이다스단기국공채공모주증권투자신탁제1호(채권혼합)C-P2",23],["하나공모주하이일드증권투자신탁[채권혼합]C-P2E",23],["BNK공모주플러스10증권투자신탁1호(채권혼합)C-P2e",23],["교보안정30증권자투자신탁1호[채권혼합]C-P",23],["BNK공모주플러스10증권투자신탁1호(채권혼합)C-P2",23],["다올블록딜공모주하이일드증권투자신탁[채권혼합]CPe",23],["한국투자퇴직연금롱텀밸류30증권자투자신탁1호(채권혼합)",23],["한국투자퇴직연금LCF2020증권자투자신탁1호(채권혼합)",23],["한국투자퇴직연금LCF20-30증권자투자신탁1호(채권혼합)",23],["흥국코스닥액티브50증권투자신탁[채권혼합]C-p2e",23],["마이다스퇴직연금거북이40증권자투자신탁1호(채권혼합)Ce",23],["마이다스퇴직연금거북이40증권자투자신탁1호(채권혼합)C",23],["미래에셋퇴직플랜글로벌그레이트컨슈머40증권자1호(채혼)C-P2e",24],["삼성퇴직연금OCIO솔루션밸런스증권투자신탁[채권혼합-재간접]C-e",22],["삼성퇴직연금OCIO솔루션밸런스증권투자신탁[채권혼합-재간접형]C",22],["미래에셋퇴직플랜글로벌그레이트컨슈머40증권자1호(채혼)C",24],["미래에셋퇴직플랜선진시장안정형40증권자투자신탁(채혼) C-P2e",23],["미래에셋퇴직플랜선진시장안정형40증권자투자신탁(채혼)종류C-P2",23],["신영퇴직연금채권20증권자투자신탁(채권혼합)",23],["키움퇴직연금코어밸류40증권자투자신탁제1호[채권혼합]C-e",23],["키움퇴직연금코어밸류40증권자투자신탁제1호[채권혼합]C",23],["미래에셋퇴직플랜KRX100인덱스안정형20증권자투자신탁1호(채혼)C",23],["미래에셋퇴직플랜20증권자투자신탁1호(채권혼합)종류C-P2e",23],["삼성퇴직연금코리아중소형채권혼합증권자투자신탁제1호[채혼]Ce",23],["한국투자퇴직연금롱텀밸류40증권자투자신탁1호(채권혼합)(C-e)",23],["미래에셋퇴직플랜20증권자투자신탁1호(채권혼합)종류C",23],["삼성퇴직연금코리아중소형채권혼합증권자투자신탁제1호[채혼]C",23],["한국투자퇴직연금롱텀밸류40증권자투자신탁1호(채권혼합)C",23],["NH-Amundi하나로적격TDF2025증권투자신탁[채혼-재간접형]C-P2e",20],["유리글로벌Top10주식과단기채증권자투자신탁(채권혼합)C-P1e",24],["NH-Amundi하나로적격TDF2025증권투자신탁[채혼-재간접형]C-P2",20],["유리글로벌Top10주식과단기채증권자투자신탁(채권혼합)C-P1",24],["트러스톤다이나믹코리아30퇴직연금증권자투자신탁[채권혼합] Ce",23],["트러스톤다이나믹코리아30퇴직연금증권자투자신탁[채권혼합] C",23],["한국투자퇴직연금베트남그로스40증권자투자신탁(채권혼합)C-e",24],["한국투자퇴직연금베트남그로스40증권자투자신탁(채권혼합)C",24],["미래에셋밸런스TRF안정형증권자투자신탁(채권혼합)종류O",21],["미래에셋밸런스TRF안정형증권자투자신탁(채권혼합) 종류C-P2e",21],["미래에셋밸런스TRF안정형증권자투자신탁(채권혼합)종류C-P2",21],["신한퇴직연금코리아롱숏40증권자투자신탁(채권혼합)(C-e)",23],["신한퇴직연금코리아롱숏40증권자투자신탁(채권혼합)C1",23],["카디안차이나드래곤AShare40증권자투자신탁(H)(채혼)C-PE",24],["카디안차이나드래곤AShare40증권자투자신탁(H)(채혼)C-P",24],["키움퇴직연금20증권자투자신탁제A-1호(국공채혼합)",23],["미래에셋하나1Q퇴직연금증권자투자신탁1호(채권혼합)C-P2e",23],["미래에셋하나1Q퇴직연금증권자투자신탁1호(채권혼합)C",23],["미래에셋퇴직연금스마트롱숏30증권자투자신탁1호(채혼)C-P2e",23],["미래에셋퇴직연금스마트롱숏30증권자투자신탁1호(채권혼합)C",23],["미래에셋퇴직플랜BRICs업종대표40증권자투자신탁1(채혼)C-P2e",23],["삼성퇴직연금CHINA본토포커스40증권자투자신탁제1호(채권혼합)Ce",23],["미래에셋퇴직플랜BRICs업종대표40증권자투자신탁1(채혼)C",23],["삼성퇴직연금CHINA본토포커스40증권자투자신탁제1호(채권혼합)C",23],["삼성글로벌액티브TDF2020증권투자신탁H[채권혼합-재간접형]CPe",20],["하나라이프플랜퇴직연금증권자투자신탁(제2호)[채권혼합]",23],["삼성글로벌액티브TDF2020증권투자신탁H[채권혼합-재간접형]CP",20],["신영퇴직연금배당40증권자투자신탁(채권혼합)C-E",23],["미래에셋퇴직플랜30증권자투자신탁1호(채권혼합)C-P2e",23],["신영퇴직연금배당40증권자투자신탁(채권혼합)",23],["미래에셋퇴직플랜30증권자투자신탁1호(채권혼합)",23],["삼성퇴직연금액티브배당40증권자투자신탁제1호(채권혼합)Ce",23],["미래에셋퇴직연금고배당포커스40증권자투자신탁1호(채혼)C-P2e",23],["삼성글로벌액티브적격TDF2025증권투자신탁H[채혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2025증권투자신탁H[채혼-재간접형]CP",20],["삼성퇴직연금액티브배당40증권자투자신탁제1호(채권혼합)C",23],["미래에셋퇴직연금고배당포커스40증권자투자신탁1호(채권혼합)C",23],["한국투자퇴직연금마이스터40증권자투자신탁1호(채권혼합)(C-e)",23],["다올퇴직연금40증권자투자신탁(채권혼합)C",23],["한국투자퇴직연금마이스터40증권자투자신탁1호(채권혼합)",23],["마이다스퇴직연금배당40증권자투자신탁1호(채권혼합)Ce",23],["마이다스퇴직연금배당40증권자투자신탁1호(채권혼합)",23],["KB온국민TDF2020증권투자신탁(채권혼합-재간접형)C-퇴직e",20],["키움슈로더글로벌타겟리턴증권투자신탁(주식혼합-재간접)C-CPe",21],["KB온국민TDF2020증권투자신탁(채권혼합-재간접형)C-퇴직",20],["KB온국민적격TDF2025증권투자신탁(채권혼합-재간접형)C-퇴직e",20],["HDC퇴직연금좋은지배구조40증권자투자신탁(채권혼합)",23],["KB온국민적격TDF2025증권투자신탁(채권혼합-재간접형)C-퇴직",20],["키움슈로더글로벌타겟리턴증권투자신탁(주식혼합-재간접)C-CP",21],["삼성퇴직연금코리아대표채권혼합증권자투자신탁제1호[채혼]Ce",23],["신한퇴직연금펀더멘탈인덱스40증권자투자신탁[채권혼합]Ce",23],["삼성퇴직연금코리아대표채권혼합증권자투자신탁제1호[채혼]C",23],["NH-Amundi퇴직연금중소형주증권자투자신탁1호(채권혼합)C-P2e",23],["NH-Amundi퇴직연금중소형주증권자투자신탁1호(채권혼합)C-P2",23],["iM에셋퇴직연금40증권자투자신탁1호(채권혼합)",23],["키움퇴직연금40증권자투자신탁제B-1호(채권혼합)C",23],["신한삼성전자알파증권자투자신탁제1호[채권혼합]C-re",23],["신한삼성전자알파증권자투자신탁제1호[채권혼합]C-r",23],["대신퇴직연금40배당주증권자투자신탁(채권혼합)",23],["한국투자퇴직연금한국의힘40증권자투자신탁1(채권혼합)CE",23],["한국투자퇴직연금한국의힘40증권자투자신탁1(채권혼합)C",23],["흥국고배당TOP10증권투자신탁[채권혼합]C-p2",23],["흥국고배당TOP10증권투자신탁[채권혼합]C-p2e",23],["삼성퇴직연금삼성그룹주40증권투자신탁1(채권혼합)Ce",23],["삼성퇴직연금아세안40증권자투자신탁제1호[채권혼합]Ce",24],["삼성퇴직연금삼성그룹주40증권투자신탁1(채권혼합)C",23],["미래에셋퇴직플랜KRX100인덱스안정형40증권자투1호(채혼)C-P2e",23],["미래에셋퇴직플랜KRX100인덱스안정형40증권자투1호(채혼)C-P2",23],["삼성퇴직연금아세안40증권자투자신탁제1호[채권혼합]C",24],["삼성퇴직연금GREATCHINA40증권자투자신탁제1호(채권혼합)Ce",23],["삼성퇴직연금GREATCHINA40증권자투자신탁제1호(채권혼합)C",23],["카디안퇴직연금업종일등40증권자투자신탁(채권혼합)C-E",23],["KB퇴직연금배당40증권자투자신탁(채권혼합)C-E",23],["카디안퇴직연금업종일등40증권자투자신탁(채권혼합)C",23],["KB퇴직연금배당40증권자투자신탁(채권혼합)C",23],["신영퇴직연금가치40증권자투자신탁(채권혼합)C-E",23],["신영퇴직연금가치40증권자투자신탁(채권혼합)",23],["삼성퇴직연금KOSPI200채권혼합증권자투자신탁제1호[채혼]C",23],["미래에셋퇴직연금코어밸류40증권자투자신탁1호(채혼)C-P2e",23],["미래에셋퇴직연금코어밸류40증권자투자신탁1호(채권혼합)C",23],["미래에셋퇴직플랜증권자투자신탁1호(채권혼합)C-P2e",23],["미래에셋퇴직플랜40증권자투자신탁1호(채권혼합)C-P2e",23],["미래에셋퇴직플랜증권자투자신탁1호(채권혼합)",23],["미래에셋퇴직플랜40증권자투자신탁1호(채권혼합)",23],["KCGI코리아퇴직연금증권자투자신탁[채권혼합]C-Pe2",23],["KCGI코리아퇴직연금증권자투자신탁[채권혼합]C",23],["브이퇴직연금라이프싸이클40증권자투자신탁1호(채권혼합)",23],["미래에셋OCIO-DB표준형증권자투자신탁(채권혼합)종류C-P2e",22],["교보AI플랫폼투게더증권투자신탁[채권혼합] C-Re",23],["한국밸류10년투자퇴직연금증권투자신탁1호(채권혼합)C-E",23],["한국밸류10년투자퇴직연금증권투자신탁1호(채권혼합)C",23],["미래에셋퇴직플랜아시아그레이트컨슈머40증권자투자1(채혼)C-P2e",24],["미래에셋퇴직플랜아시아그레이트컨슈머40자투자신탁1호(채혼)C",24],["미래에셋퇴직플랜아시아퍼시픽40증권자투자신탁1호(채혼)C-P2e",24],["삼성더알아서투자해주는EMP증권투자신탁[채권혼합-재간접형]Cpe",21],["미래에셋퇴직플랜아시아퍼시픽40증권자투자신탁1호(채혼)C-P2",24],["미래에셋배당과인컴증권자투자신탁(채권혼합)C-P2e",23],["유리삼전닉스전성시대증권투자신탁[채권혼합] C-P1e(퇴직)",23],["유리삼전닉스전성시대증권투자신탁[채권혼합] C-P1(퇴직)",23],["미래에셋배당과인컴증권자투자신탁[채권혼합]C-P2",23],["교보삼성전자투게더증권투자신탁[채권혼합]C-Re",23],["하나리레이팅코리아50증권투자신탁[채권혼합-재간접형]C-P2E",23],["대신퇴직연금40대표기업증권자투자신탁(채권혼합)C",23],["유리글로벌거래소증권자투자신탁제1호(주식)C-P1e",12],["유리글로벌거래소증권자투자신탁제1호(주식)C-P1",12],["미래에셋연금인디아업종대표증권자투자신탁1호(주식)종류C-P2e",11],["미래에셋연금인디아업종대표증권자투자신탁1호(주식)종류C-P2",11],["한국투자미국배당귀족증권자투자신탁H(주식)C-Re",15],["한국투자미국배당귀족증권자투자신탁H(주식)C-R",15],["한화글로벌헬스케어증권자투자신탁(주식)RPe",34],["한화글로벌헬스케어증권자투자신탁(주식)RP",34],["하나유럽포커스증권자투자신탁(주식_재간접형)C-P2E",9],["하나글로벌인프라증권자투자신탁(주식)C-P2E",12],["하나유럽포커스증권자투자신탁(주식_재간접형)C-P2",9],["하나글로벌인프라증권자투자신탁(주식)C-P2",12],["한국투자미국배당귀족증권자투자신탁UH(주식)C-Re",15],["한국투자미국배당귀족증권자투자신탁UH(주식)C-R",15],["삼성글로벌배당성장주증권자투자신탁H(주식)Cpe(퇴직연금)",15],["한화유럽대표증권자투자신탁(H)(주식-재간접형)P-E",9],["한화유럽대표증권자투자신탁(H)(주식-재간접형)P",9],["피델리티글로벌금융주증권자투자신탁(주식-재간접)CP-e",12],["피델리티글로벌금융주증권자투자신탁(주식-재간접)CP",12],["미래에셋인도중소형포커스증권자투자신탁1호(주식)C-P2e",11],["미래에셋인도중소형포커스증권자투자신탁1호(주식)C-P2",11],["삼성미국S&P500인덱스자투자신탁H[주식]Cpe",9],["삼성유럽인덱스증권자투자신탁H(주식)Cpe",9],["삼성미국S&P500인덱스자투자신탁H[주식]Cp",9],["미래에셋미국블루칩인덱스증권투자신탁1호(주식)C-P2e",9],["미래에셋미국블루칩인덱스증권투자신탁1호(주식)C-P2",9],["삼성글로벌선진국증권자투자신탁H[주식]Cpe",9],["삼성글로벌선진국증권자투자신탁H[주식]Cp",9],["삼성글로벌배당성장주증권자투자신탁UH(주식)Cpe(퇴직연금)",15],["한국투자연금글로벌브랜드파워증권자투자신탁(주식)C-Re",12],["한국투자연금글로벌브랜드파워증권자투자신탁(주식)C-R",12],["삼성글로벌휴머노이드로봇증권자투자신탁H[주식]_Cpe(퇴직연금)",2],["미래에셋연금글로벌그로스증권자투자신탁1호(주식)C-P2e",12],["삼성글로벌휴머노이드로봇증권자투자신탁H[주식]_Cp(퇴직연금)",2],["미래에셋연금글로벌그로스증권자투자신탁1호(주식)C-P2",12],["한국투자웰링턴글로벌퀄리티증권자투자신탁H(주식)C-Re",15],["한국투자웰링턴글로벌퀄리티증권자투자신탁H(주식)C-R",15],["미래에셋퇴직플랜글로벌그레이트컨슈머증권자투자(주식)C-P2e",12],["삼성미국S&P500인덱스자투자신탁UH[주식]Cpe",9],["삼성미국S&P500인덱스자투자신탁UH[주식]Cp",9],["미래에셋퇴직플랜글로벌그레이트컨슈머증권자투자신탁1호(주식)C",12],["삼성액티브코스닥FOCUS증권투자신탁(주식)Cpe",8],["NH-Amundi글로벌혁신기업증권자투자신탁(H)(주식)C-P2e",0],["NH-Amundi글로벌혁신기업증권자투자신탁(H)(주식)C-P2",0],["NH-Amundi글로벌우주항공증권자투자신탁H(주식)C-P2e(퇴직연금)",3],["NH-Amundi글로벌우주항공증권자투자신탁H(주식)C-P2(퇴직연금)",3],["삼성글로벌클린에너지증권자투자신탁 제1호(주식-재간접형)Cpe",2],["삼성글로벌클린에너지증권자투자신탁 제1호(주식-재간접형)Cp",2],["삼성글로벌휴머노이드로봇증권자투자신탁UH[주식]_Cpe(퇴직연금)",2],["삼성글로벌휴머노이드로봇증권자투자신탁UH[주식]_Cp(퇴직연금)",2],["미래에셋MSCIAC월드인덱스증권자투자신탁(주식)(UH)종류C-P2e",9],["미래에셋연금한국헬스케어증권자투자신탁1호(주식)C-P2e",6],["KB미국대표성장주증권자투자신탁(주식)(H)C-퇴직e",9],["KB스타미국나스닥100인덱스증권자투자신탁(주식-파생)(UH)C퇴직e",9],["미래에셋연금한국헬스케어증권자투자신탁1호(주식)C-P2",6],["KB미국대표성장주증권자투자신탁(주식)(H)C-퇴직",9],["KB스타미국나스닥100인덱스증권자투자신탁(주식-파생)(UH)C-퇴직",9],["교보로보테크증권자투자신탁1호(H)[주식]C-Re",14],["미래에셋친디아컨슈머증권투자신탁1호(주식)C-P2e",11],["교보로보테크증권자투자신탁1호(H)[주식]C-R",14],["미래에셋친디아컨슈머증권투자신탁1호(주식)C-P2",11],["삼성일본인덱스증권자투자신탁H(주식)Cpe",9],["삼성일본인덱스증권자투자신탁H(주식)Cp",9],["NH-Amundi글로벌우주항공증권자투자신탁UH(주식)C-P2e(퇴직연금)",3],["한국투자연금베트남그로스증권자투자신탁(주식)종류C-Re",11],["피델리티재팬증권자투자신탁(주식-재간접)CP-e",9],["NH-Amundi글로벌우주항공증권자투자신탁UH(주식)C-P2(퇴직연금)",3],["한국투자연금베트남그로스증권자투자신탁(주식)종류C-R",11],["트러스톤아시아장기성장주증권자투자신탁(H)[주식]Cp2-E",11],["트러스톤아시아장기성장주증권자투자신탁(H)[주식]Cp2",11],["미래에셋차이나H인덱스증권자투자신탁1호(주식)C-P2e",11],["KB 미국핵심ETF모아드림 EMP증권투자신탁(주식-재간접형)C-퇴직e",21],["신한중국본토인덱스증권자투자신탁제1호(H)[주식]C-re",11],["미래에셋차이나H인덱스증권자투자신탁1호(주식)C-P2",11],["삼성글로벌메타버스증권자투자신탁H(주식)CPe(퇴직연금)",0],["피델리티아시아증권자투자신탁(주식)CP-e",11],["피델리티아시아증권자투자신탁(주식)CP",11],["한국투자퇴직연금삼성그룹증권자투자신탁1호(주식)C-e",8],["한국투자퇴직연금삼성그룹증권자투자신탁1호(주식)C",8],["KB미국대표성장주증권자투자신탁(주식)(UH)C-퇴직e",9],["카디안글로벌리더스증권자투자신탁(주식)C-PE",12],["카디안글로벌리더스증권자투자신탁(주식)C-P",12],["KB스타코스닥150 인덱스증권자투자신탁(주식-파생형)C-퇴직e",8],["유리베트남알파증권자투자신탁[주식]C-P1e",11],["유리베트남알파증권자투자신탁[주식]C-P1",11],["유리빠른환매미국성장주증권투자신탁[주식-재간접형]C-P1e",9],["유리빠른환매미국성장주증권투자신탁[주식-재간접형]C-P1",9],["유리필라델피아반도체인덱스증권자투자신탁H[주식]C-P1e",0],["유리필라델피아반도체인덱스증권자투자신탁H[주식]C-P1",0],["에셋플러스글로벌리치투게더퇴직연금증권자투자신탁1호[주식]CE",12],["한국투자글로벌AI&반도체TOP10증권자투자신탁H(주식)C-Re",0],["에셋플러스글로벌리치투게더퇴직연금증권자투자신탁1호[주식]C",12],["한국투자글로벌AI&반도체TOP10증권자투자신탁H(주식)C-R",0],["삼성글로벌메타버스증권자투자신탁UH(주식)CPe(퇴직연금)",0],["에셋플러스슈퍼아시아리치투게더증권자투자신탁1호(주식)C-P2e",11],["KB글로벌클린에너지수소경제증권자투자신탁(주식)C-퇴직e",2],["에셋플러스슈퍼아시아리치투게더증권자투자신탁1호(주식)C-P2",11],["한국투자월스트리트투자은행증권투자신탁1호(주식)C-Re",14],["하나글로벌AI핵심성장증권자투자신탁[주식]종류C-P2E",0],["하나글로벌AI핵심성장증권자투자신탁[주식]종류C-P2",0],["트러스톤ESG지배구조레벨업증권자투자신탁[주식]Cp2-E",5],["마이다스아시아리더스성장주증권자투자신탁H(주식)C-Pe2",11],["마이다스아시아리더스성장주증권자투자신탁H(주식)C-P2",11],["유리필라델피아반도체인덱스증권자투자신탁UH[주식]C-P1e",0],["유리필라델피아반도체인덱스증권자투자신탁UH[주식]C-P1",0],["하나중국1등주플러스증권자투자신탁[주식]종류C-P2E",11],["한국투자글로벌AI&반도체TOP10증권자투자신탁UH(주식)C-Re",0],["베어링고배당증권자투자신탁(주식)C-P2e",15],["하나중국1등주플러스증권자투자신탁[주식]종류C-P2",11],["베어링고배당증권자투자신탁(주식)C-P2",15],["한국투자글로벌AI&반도체TOP10증권자투자신탁UH(주식)C-R",0],["키움글로벌차세대IT&네트워크증권자투자신탁H[주식]C-P2e",0],["한화그린히어로증권자투자신탁(주식)C-RPe",34],["NH-Amundi성장중소형주증권투자신탁(주식)C-P2e",8],["키움글로벌차세대IT&네트워크증권자투자신탁H[주식]C-P2",0],["한화그린히어로증권자투자신탁(주식)C-RP",34],["NH-Amundi성장중소형주증권투자신탁(주식)C-P2",8],["신영퇴직연금배당주식증권자투자신탁[주식]C-E",14],["다올퇴직연금증권자투자신탁(주식)C",14],["신영퇴직연금배당주식증권자투자신탁[주식]C",14],["다올글로벌빅테크1등주증권투자신탁[주식]종류CPe",0],["다올글로벌빅테크1등주증권투자신탁[주식]종류CP",0],["삼성글로벌반도체증권자투자신탁H[주식]Cpe(퇴직연금)",0],["미래에셋퇴직연금고배당포커스증권자투자신탁1호(주식)C-P2e",14],["삼성글로벌반도체증권자투자신탁H[주식]Cp(퇴직연금)",0],["키움차세대모빌리티증권자투자신탁제1호(주식)C-P2e",14],["미래에셋퇴직연금고배당포커스증권자투자신탁1호(주식)C",14],["마이다스아시아리더스성장주증권자투자신탁UH(주식)C-Pe2",11],["키움차세대모빌리티증권자투자신탁제1호(주식)C-P2",14],["마이다스아시아리더스성장주증권자투자신탁UH(주식)C-P2",11],["한국투자퇴직연금한국의힘증권자투자신탁1(주식)CE",14],["삼성중국본토중소형FOCUS증권자투자신탁H(주식)Cpe(퇴직연금)",11],["교보위대한중소형밸류증권자투자신탁1호(주식)C-Re",8],["한국투자퇴직연금한국의힘증권자투자신탁1(주식)C",14],["삼성중국본토중소형FOCUS증권자투자신탁H(주식)Cp(퇴직연금)",11],["교보위대한중소형밸류증권자투자신탁1호(주식)C-R",8],["KB스타코리아밸류업인덱스증권자투자신탁(주식)C-퇴직e",8],["신한골드증권투자신탁제1호[주식](종류C-re)",17],["IBK골드마이닝증권자투자신탁1호(주식)C-Re",17],["신한골드증권투자신탁제1호[주식](종류C-r)",17],["IBK골드마이닝증권자투자신탁1호(주식)C-R",17],["에셋플러스차이나리치투게더퇴직연금증권자투자신탁1호[주식]CE",11],["에셋플러스코리아리치투게더퇴직연금증권자투자신탁1호[주식]Ce",8],["에셋플러스차이나리치투게더퇴직연금증권자투자신탁1호[주식]C",11],["에셋플러스코리아리치투게더퇴직연금증권자투자신탁1호[주식]C",8],["키움글로벌차세대IT&네트워크증권자투자신탁UH[주식]C-P2e",0],["하나파이팅코리아증권투자신탁[주식]Class C-P2E",8],["키움글로벌차세대IT&네트워크증권자투자신탁UH[주식]C-P2",0],["하나파이팅코리아증권투자신탁[주식]Class C-P2",8],["삼성아세안증권자투자신탁제2호(주식)Cpe(퇴직연금)",11],["한국투자글로벌전기차&자율주행증권투자신탁(주식)C-Re",2],["삼성아세안증권자투자신탁제2호(주식)Cp",11],["한국투자글로벌전기차&자율주행증권투자신탁(주식)C-R",2],["KB퇴직연금배당증권자투자신탁(주식)C-E",14],["KB퇴직연금배당증권자투자신탁(주식)C",14],["한국밸류10년투자100세행복연금증권자투자신탁(주식)C-Re",8],["한국밸류10년투자100세행복연금증권자투자신탁(주식)C-R",8],["삼성글로벌반도체증권자투자신탁UH[주식]Cpe(퇴직연금)",0],["삼성글로벌반도체증권자투자신탁UH[주식]Cp(퇴직연금)",0],["신한스마트KRX300인덱스증권자투자신탁제1호[주식파생형]Cre",14],["신한스마트KRX300인덱스증권자투자신탁제1호[주식-파생형]Cr",14],["삼성퇴직연금액티브증권자투자신탁 제1호[주식]Ce",14],["삼성퇴직연금액티브증권자투자신탁 제1호[주식]_C",14],["삼성퇴직연금KOSPI200증권자투자신탁제1호[주식]Ce",8],["교보파워인덱스증권자투자신탁1호(주식)C-Pe",14],["키움올바른ESG증권투자신탁제1호[주식]C-P2e",5],["삼성퇴직연금KOSPI200증권자투자신탁제1호[주식]C",8],["교보파워인덱스증권자투자신탁1호(주식)CP",14],["마이다스책임투자증권투자신탁(주식)C-Pe2",14],["신영마라톤증권자투자신탁(주식)C-P2e",14],["마이다스책임투자증권투자신탁(주식)C-P2",14],["신영마라톤증권자투자신탁(주식)C-P2",14],["KBESG성장리더스증권자투자신탁(주식)C-퇴직e",5],["트러스톤장기성장퇴직연금증권자투자신탁(주식)Ce",14],["트러스톤장기성장퇴직연금증권자투자신탁(주식)C",14],["KBESG성장리더스증권자투자신탁(주식)C-퇴직",5],["카디안퇴직연금업종일등증권자투자신탁[주식]C-E",14],["카디안퇴직연금업종일등증권자투자신탁[주식]C",14],["한화100세시대퇴직연금코리아레전드자투자(주식)C-e",8],["한화100세시대퇴직연금코리아레전드자투자(주식)C",8],["NH-Amundi필승코리아증권투자신탁[주식]C-P2e",8],["신한패러다임코리아증권자투자신탁[주식]C-re",8],["NH-Amundi필승코리아증권투자신탁[주식]C-P2",8],["신한패러다임코리아증권자투자신탁[주식]C-r",8],["한화K제조핵심PLUS증권자투자신탁(주식) C-RPe",34],["하나 K-ing증권투자신탁[주식]C-P2E",14],["하나 K-ing증권투자신탁[주식]C-P2",14],["하나라이프플랜퇴직연금Balance증권자투자신탁[주식]",14],["다올중국1등주증권자투자신탁[주식]CPe",11],["하나IT코리아증권투자신탁(제1호)(주식)C-P2E",4],["다올중국1등주증권자투자신탁[주식]CP",11],["하나IT코리아증권투자신탁(제1호)(주식)C-P2",4],["KCGI코리아퇴직연금증권자투자신탁(주식)C-Pe2",8],["KCGI코리아퇴직연금증권자투자신탁(주식)C",8],["미래에셋퇴직플랜증권자투자신탁1호(주식)C-P2e",14],["미래에셋퇴직플랜증권자투자신탁1호(주식)",14],["KB차이나AI테크증권자투자신탁(주식)C-퇴직e",0],["KB차이나AI테크증권자투자신탁(주식)C-퇴직",0],["미래에셋코어테크증권자투자신탁(주식)C-P2e",14],["미래에셋코어테크증권자투자신탁(주식)C-P2",14],["디에스Maestro증권자투자신탁[주식]C-P2e",14],["디에스Maestro증권자투자신탁[주식]C-P2",14],["미래에셋퇴직연금코어밸류증권자투자신탁1호(주식)C-P2e",14],["미래에셋퇴직연금코어밸류증권자투자신탁1호(주식)C",14],["KB코리아밸류업액티브증권자투자신탁(주식)C-퇴직e",8],["하나China증권자투자신탁(제1호)(주식)C-P2E",14],["하나China증권자투자신탁(제1호)(주식)C-P2",14],["삼성뉴딜코리아증권투자신탁제1호[주식]Cpe",8],["삼성뉴딜코리아증권투자신탁제1호[주식]Cp",8],["한국밸류10년투자퇴직연금증권자투자신탁1호(주식)C-E",8],["한국밸류10년투자퇴직연금증권자투자신탁1호(주식)A",8],["한국밸류10년투자퇴직연금증권자투자신탁1호[주식]C",8],["유진챔피언공모주증권투자신탁1호(주식혼합)C-Pe2",18],["유진챔피언공모주증권투자신탁1호(주식혼합)C-P2",18],["KB타겟리턴안정형OCIO증권투자신탁(혼합-재간접형)C-퇴직e",22],["KB타겟리턴안정형OCIO증권투자신탁(혼합-재간접형)C-퇴직",22],["신한마음편한적격TDF2025증권투자신탁[채권혼합-재간접형] C-re",20],["신한마음편한적격TDF2025증권투자신탁[채권혼합-재간접형] C-r",20],["우리알리안츠인컴앤그로스증권자투자신탁(주혼-재간)(H)Pe1",19],["우리알리안츠인컴앤그로스증권자투자신탁(주혼-재간)(H)P1",19],["키움키워드림적격TDF2025증권투자신탁제1호[채혼재간접] O",20],["키움키워드림적격TDF2025증권투자신탁제1호[채혼재간접]C-P2e",20],["키움키워드림적격TDF2025증권투자신탁제1호[채혼재간접]C-P2",20],["하나코어셀렉션증권자투자신탁[주식혼합-재간접형]C-P2E",18],["하나코어셀렉션증권자투자신탁[주식혼합-재간접형]C-P2",18],["신한마음편한적격TDF2030증권자투자신탁[주식혼합-재간접형]C-re",20],["신한마음편한적격TDF2030증권자투자신탁[주식혼합-재간접형] C-r",20],["KB타겟리턴성장형OCIO증권투자신탁(혼합-재간접형)C-퇴직e",22],["KB타겟리턴성장형OCIO증권투자신탁(혼합-재간접형)C-퇴직",22],["신한마음편한적격TDF2035증권자투자신탁[주식혼합-재간접형]C-re",20],["신한마음편한적격TDF2035증권자투자신탁[주식혼합-재간접형] C-r",20],["트러스톤다이나믹코리아50퇴직연금증권자투자신탁[주식혼합]Ce",18],["트러스톤다이나믹코리아50퇴직연금증권자투자신탁[주식혼합]C",18],["한화LIFEPLUSTDF2020증권자투자신탁(채권혼합-재간접형)C-RPe",34],["한화LIFEPLUS적격TDF2025증권자투자신탁(채혼-재간접형)C-RPe",34],["한화LIFEPLUSTDF2020증권자투자신탁(채권혼합-재간접형)C-RP",34],["한화LIFEPLUS적격TDF2025증권자투자신탁(채혼-재간접형)C-RP",34],["신한퇴직연금커버드콜인덱스증권자투자신탁[주혼-파생]C-e",18],["삼성글로벌액티브적격TDF2030증권투자신탁H[주혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2030증권투자신탁H[주혼-재간접형]CP",20],["신한퇴직연금커버드콜인덱스증권자투자신탁[주혼-파생]C1",18],["NH-Amundi하나로적격TDF2030증권투자신탁[주혼-재간접형]C-O",20],["NH-Amundi하나로적격TDF2030증권투자신탁[주혼-재간접형]C-P2e",20],["NH-Amundi하나로적격TDF2030증권투자신탁[주혼-재간접형]C-P2",20],["신한마음편한적격TDF2040증권자투자신탁[주식혼합-재간접형]C-re",20],["신한마음편한적격TDF2040증권자투자신탁[주식혼합-재간접형] C-r",20],["삼성퇴직연금KOSPI200채권혼합증권자투자신탁제1호[채혼]Ce",23],["KB온국민적격TDF2030증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["KB온국민적격TDF2030증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["DBOCIO자산배분성장형증권자투자신탁[혼합-재간접형]종류C-P3",22],["DBOCIO자산배분성장형증권자투자신탁[혼합-재간접형]종류C-P2e",22],["삼성글로벌액티브적격TDF2035증권투자신탁H[주혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2035증권투자신탁H[주혼-재간접형]CP",20],["키움키워드림적격TDF2030증권투자신탁제1호[혼합재간접형]C-P2e",20],["키움키워드림적격TDF2030증권투자신탁제1호[혼합재간접형]C-P2",20],["삼성밀당다람쥐글로벌EMP증권자투자신탁(주식혼합-재간접형)O",21],["삼성밀당다람쥐글로벌EMP증권자투자신탁(주식혼합-재간접형)Cpe",21],["삼성밀당다람쥐글로벌EMP증권자투자신탁(주식혼합-재간접형)Cp",21],["미래에셋퇴직연금스마트롱숏50증권자투자신탁1호(주식혼합) C-e",18],["키움키워드림적격TDF2035증권투자신탁제1호[주혼재간접] C-P2e",20],["키움키워드림적격TDF2035증권투자신탁제1호[주혼재간접]C-P2",20],["미래에셋퇴직연금스마트롱숏50증권자투자신탁1호(주식혼합) C",18],["하나더넥스트적격TDF2030증권투자신탁[주식혼합-재간접형]C-O",20],["KB온국민적격TDF2035증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["NH-Amundi하나로적격TDF2035증권투자신탁[주혼-재간접형]C-P2e",20],["KB온국민적격TDF2035증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["한화LIFEPLUS적격TDF2030증권자투자신탁(혼합-재간접형)C-RPe",34],["신한마음편한적격TDF2045증권자투자신탁[주식혼합-재간접형]C-re",20],["NH-Amundi하나로적격TDF2035증권투자신탁[주혼-재간접형]C-P2",20],["한화LIFEPLUS적격TDF2030증권자투자신탁(혼합-재간접형)C-RP",34],["신한마음편한적격TDF2045증권자투자신탁[주식혼합-재간접형] C-r",20],["삼성글로벌액티브적격TDF2040증권투자신탁H[주혼-재간접형]CPe",20],["KB핵심성장자산배분증권자투자신탁(주식혼합)O-퇴직",21],["KB핵심성장자산배분증권자투자신탁(주식혼합)C-퇴직e",21],["KB핵심성장자산배분증권자투자신탁(주식혼합)C-퇴직",21],["삼성글로벌액티브적격TDF2040증권투자신탁H[주혼-재간접형]CP",20],["NH-Amundi하나로적격TDF2045증권투자신탁[주혼-재간접형]C-P2e",20],["NH-Amundi하나로적격TDF2045증권투자신탁[주혼-재간접형]C-P2",20],["NH-Amundi하나로적격TDF2040증권투자신탁[주혼-재간접형]C-P2e",20],["키움키워드림적격TDF2065증권자투자신탁제1호H[주혼재간접]CP2e",20],["NH-Amundi하나로적격TDF2040증권투자신탁[주혼-재간접형]C-P2",20],["키움키워드림적격TDF2060증권자투자신탁제1호H[주혼재간접]CP2e",20],["키움키워드림적격TDF2065증권자투자신탁제1호H[주혼재간접]CP2",20],["KB온국민적격TDF2040증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["KB온국민적격TDF2040증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["키움OCIO타겟리턴안정형증권투자신탁[채권혼합-재간접형]C-P2e",22],["NH-Amundi하나로적격TDF2050증권투자신탁[주혼-재간접형]C-P2e",20],["키움OCIO타겟리턴안정형증권투자신탁[채권혼합-재간접형]C-P2",22],["NH-Amundi하나로적격TDF2050증권투자신탁[주혼-재간접형]C-P2",20],["신한마음편한적격TDF2050증권자투자신탁[주식혼합-재간접형]C-re",20],["키움키워드림적격TDF2040증권투자신탁제1호[주혼재간접]C-P2e",20],["키움키워드림적격TDF2040증권투자신탁제1호[주혼재간접]C-P2",20],["신한마음편한적격TDF2050증권자투자신탁[주식혼합-재간접형]C-r",20],["삼성글로벌액티브적격TDF2045증권투자신탁H[주혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2045증권투자신탁H[주혼-재간접형]CP",20],["키움키워드림적격TDF2045증권투자신탁제1호[주혼재간접]C-P2e",20],["한화LIFEPLUS적격TDF2035증권투자신탁(주혼-재간접형)C-RPe",34],["한화LIFEPLUS적격TDF2035증권투자신탁(주혼-재간접형)C-RP",34],["키움키워드림적격TDF2045증권투자신탁제1호[주혼재간접]C-P2",20],["키움키워드림적격TDF2050증권투자신탁제1호[주혼재간접]C-P2e",20],["신한마음편한적격TDF2055증권자투자신탁[주식혼합-재간접형]C-re",20],["키움키워드림적격TDF2055증권투자신탁제1호[주혼재간접]C-P2e",20],["KB온국민적격TDF2045증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["키움키워드림적격TDF2050증권투자신탁제1호[주혼재간접]C-P2",20],["KB온국민적격TDF2045증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["신한마음편한적격TDF2055증권자투자신탁[주식혼합-재간접형]C-r",20],["키움키워드림적격TDF2055증권투자신탁제1호[주혼재간접]C-P2",20],["삼성글로벌액티브적격TDF2050증권투자신탁H[주혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2055증권투자신탁H[주혼-재간접형]CPe",20],["삼성글로벌액티브적격TDF2050증권투자신탁H[주혼-재간접형]CP",20],["하나더넥스트적격TDF2040증권투자신탁[주식혼합-재간접형]C-O",20],["키움OCIO타겟리턴성장형증권투자신탁[혼합-재간접형]C-P2e",22],["삼성글로벌액티브적격TDF2055증권투자신탁H[주혼-재간접형]CP",20],["키움OCIO타겟리턴성장형증권투자신탁[혼합-재간접형]C-P2",22],["KB온국민적격TDF2050증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["KB온국민적격TDF2050증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["키움키워드림적격TDF2060증권자투자신탁제1호UH[주혼재간접]CP2e",20],["한화LIFEPLUS적격TDF2040증권자투자신탁(주혼-재간접형)C-RPe",34],["키움키워드림적격TDF2065증권자투자신탁제1호UH[주혼재간접]CP2e",20],["한화LIFEPLUS적격TDF2040증권자투자신탁(주혼-재간접형)C-RP",34],["키움키워드림적격TDF2065증권자투자신탁제1호UH[주혼재간접]CP2",20],["한화LIFEPLUS적격TDF2045증권투자신탁(주식혼합-재간접형)O",20],["한화LIFEPLUS적격TDF2045증권투자신탁(주혼-재간접형)C-RPe",34],["한화LIFEPLUS적격TDF2045증권투자신탁(주혼-재간접형)C-RP",34],["한화LIFEPLUS적격TDF2050증권자투자신탁(주혼-재간접형)O",20],["한화LIFEPLUS적격TDF2060증권자투자신탁(주혼-재간접형)C-RPe",34],["미래에셋퇴직플랜KRX100인덱스증권자투자신탁1호(주식혼합)종류C",18],["한화LIFEPLUS적격TDF2050증권자투자신탁(주혼-재간접형)C-RPe",34],["한화LIFEPLUS적격TDF2060증권자투자신탁(주혼-재간접형)C-RP",34],["한화LIFEPLUS적격TDF2050증권자투자신탁(주혼-재간접형)C-RP",34],["미래에셋퇴직플랜증권자투자신탁1호(주식혼합)종류C",18],["키움코스닥150ETF SmartInvestor분할매수[혼합-재간접형]C-P2e",21],["미래에셋퇴직연금솔로몬증권자투자신탁1호(주식혼합)",18],["키움슈로더이머징위너스증권자투자신탁(주식혼합-재간접형)C-CPe",19],["키움슈로더이머징위너스증권자투자신탁(주식혼합-재간접형)C-CP",19],["미래에셋퇴직연금배당커버드콜액티브증권자1호(주식혼합)C-P2e",18],["미래에셋퇴직연금배당커버드콜액티브증권자1호[주식혼합]C",18],["대신퇴직연금60대표기업증권자투자신탁(주식혼합)",18],["키움New스마트인베스터분할매수제1호[혼합-재간접형]C-P2e",21],["피델리티글로벌배당인컴증권자투자신탁(주식-재간접)CP-e",15],["피델리티글로벌배당인컴증권자투자신탁(주식-재간접)CP",15],["피델리티글로벌배당인컴40증권자투자신탁(채권혼합재간접형)CP-e",24],["피델리티글로벌배당인컴40증권자투자신탁(채권혼합-재간접형)Cp",24],["피델리티인디아증권자투자신탁(주식-재간접형)CP-e",11],["피델리티인디아증권자투자신탁(주식-재간접형)CP",11],["우리알리안츠유럽배당증권자투자신탁(주식-재간접형)(H)Pe1",15],["우리알리안츠유럽배당증권자투자신탁(주식-재간접형)(H)P1",15],["하나기금형자산배분증권투자신탁[주식혼합-재간접형]C-P2I",21],["키움슈로더유로증권자투자신탁(주식-재간접형)C-CPe(퇴직연금)",9],["키움슈로더유로증권자투자신탁(주식-재간접형)C-CP(퇴직연금)",9],["삼성평생소득TIF20증권자투자신탁H[채권혼합-재간접형]Cpe",21],["삼성평생소득TIF20증권자투자신탁H[채권혼합-재간접형]Cp",21],["삼성누버거버먼미국리츠부동산자투자신탁H[REITs-재간접형]_Cpe",17],["우리프랭클린멀티전략증권자투자신탁(주식혼합-재간접형)P",19],["AB글로벌고수익증권투자신탁(채권-재간접형)Ce-P2",29],["하나미국대표지수40빨리드림증권투자신탁[채혼-재간접형]C-P2E",24],["AB글로벌고수익증권투자신탁(채권-재간접형)C-P2",29],["삼성퇴직연금글로벌올에셋증권자투자신탁H(채권혼합-재간접형)C",24],["피델리티미국증권자투자신탁(주식-재간접형)CP-e",9],["피델리티미국증권자투자신탁(주식-재간접형)CP",9],["KB온국민평생소득TIF20증권자(채권혼합-재간접형)C-퇴직e",21],["KB온국민평생소득TIF20증권자(채권혼합-재간접형)C-퇴직",21],["AB미국그로스증권투자신탁(주식-재간접형)Ce-P2",9],["AB미국그로스증권투자신탁(주식-재간접형)C-P2",9],["삼성글로벌액티브TDF2015증권투자신탁H[채권혼합-재간접형]CPe",20],["한국투자TIF알아서평생소득증권자(채권혼합-재간접형)C-Re",21],["삼성글로벌액티브TDF2015증권투자신탁H[채권혼합-재간접형]CP",20],["한국투자TIF알아서평생소득증권자(채권혼합-재간접형)C-R",21],["신한퇴직연금명품펀드셀렉션40증권[채혼-재간접]C-e",23],["신한퇴직연금명품펀드셀렉션40증권[채권혼합-재간접]C1",23],["피델리티글로벌테크놀로지증권자투자신탁(주식-재간접형)CP-e",0],["피델리티글로벌테크놀로지증권자투자신탁(주식-재간접형)CP",0],["피델리티글로벌멀티에셋인컴증권자투자신탁(채권혼합-재간접)CPe",21],["삼성글로벌EMPTDF증권자투자신탁[채권혼합-재간접형]_Cpe(퇴직)",20],["피델리티글로벌멀티에셋인컴증권자투자신탁(채권혼합-재간접)CP",21],["삼성글로벌EMPTDF증권자투자신탁[채권혼합-재간접형]_Cp(퇴직)",20],["하나원큐안정형OCIO증권투자신탁[채권혼합-재간접형]C-P2I",22],["하나원큐안정형OCIO증권투자신탁[채권혼합-재간접형]C-P2E",22],["한국투자TDF알아서2020증권자투자신탁(채권혼합-재간접형)C-Re",20],["한국투자TDF알아서2020증권자투자신탁(채권혼합-재간접형)C-R",20],["한국투자적격TDF알아서2025증권투자신탁(채권혼합-재간접형)C-Re",20],["한국투자TDF알아서2015증권투자신탁(채권혼합-재간접형)C-Re",20],["한국투자적격TDF알아서2025증권투자신탁(채권혼합-재간접형)C-R",20],["한국투자TDF알아서2015증권투자신탁(채권혼합-재간접형)C-R",20],["DB자동으로변하는적격TDF2030증권자투자신탁[혼합-재간접]C-P2E",20],["피델리티월드BIG4증권자투자신탁(주식-재간접형)CP-e",12],["피델리티월드BIG4증권자투자신탁(주식-재간접형)CP",12],["KCGI프리덤적격TDF2030증권자투자신탁(채권혼합-재간접형) C-Pe2",20],["우리다같이적격TDF2030증권투자신탁(혼합-재간접형)C-Pe",20],["키움디딤더높이EMP증권투자신탁[채권혼합-재간접형]C-P2e",22],["키움디딤더높이EMP증권투자신탁[채권혼합-재간접형]C-P2",22],["미래에셋퇴직연금베스트펀드컬렉션증권자1호(채혼-재간)종류CP2e",23],["미래에셋퇴직연금베스트펀드컬렉션증권자1호(채혼-재간)종류C",23],["키움슈로더글로벌지속가능성장주증권투자(주식-재간접형)C-CPe",12],["DB자동으로변하는적격TDF2040증권자투자신탁[주혼-재간접]C-P2E",20],["한국투자적격TDF알아서2030증권투자신탁(주식혼합-재간접형)C-Re",20],["키움슈로더글로벌지속가능성장주증권투자(주식-재간접형)C-CP",12],["한국투자적격TDF알아서2030증권투자신탁(주식혼합-재간접형)C-R",20],["삼성평생알아서분할매매EMP증권투자신탁[혼합-재간접형]Cpe",21],["삼성평생알아서분할매매EMP증권투자신탁[혼합-재간접형]O",21],["하나더넥스트적격TDF2030증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2030증권투자신탁[주식혼합-재간접형]C-P2",20],["하나기금형자산배분증권투자신탁[주식혼합-재간접형]C-P2E",21],["한국투자적격TDF알아서2035증권투자신탁(주식혼합-재간접형)C-Re",20],["한국투자적격TDF알아서2035증권투자신탁(주식혼합-재간접형)C-R",20],["미래에셋하나1Q연금증권자투자신탁1호(주식혼합-재간접형)O",18],["미래에셋하나1Q연금증권자투자신탁1호(주식혼합-재간접형)C-P2e",18],["우리다같이적격TDF2035증권투자신탁(혼합-재간접형)C-Pe",20],["미래에셋하나1Q연금증권자투자신탁1호(주식혼합-재간접형)C-P2",18],["하나더넥스트적격TDF2035증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2035증권투자신탁[주식혼합-재간접형]C-P2",20],["NH-Amundi하나로적격TDF2055증권투자신탁[주혼-재간접형]C-P2e",20],["NH-Amundi하나로적격TDF2055증권투자신탁[주혼-재간접형]C-P2",20],["한국투자적격TDF알아서2040증권투자신탁[주식혼합-재간접형]C-Re",20],["한국투자적격TDF알아서2040증권투자신탁[주식혼합-재간접형]C-R",20],["DB자동으로변하는적격TDF2060증권자투자신탁[주혼-재간접]C-P2E",20],["하나원큐성장형OCIO증권투자신탁[혼합-재간접형]C-O",22],["하나원큐성장형OCIO증권투자신탁[혼합-재간접형]C-P2E",22],["우리다같이적격TDF2040증권투자신탁(혼합-재간접형)C-Pe",20],["한국투자적격TDF알아서2045증권투자신탁(주식혼합-재간접형)O",20],["한국투자적격TDF알아서2045증권투자신탁(주식혼합-재간접형)C-Re",20],["한국투자적격TDF알아서2050증권자투자신탁H(주혼-재간접형)C-Re",20],["한국투자적격TDF알아서2045증권투자신탁(주식혼합-재간접형)C-R",20],["한국투자적격TDF알아서2050증권자투자신탁H(주혼-재간접형)C-R",20],["하나더넥스트적격TDF2040증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2040증권투자신탁[주식혼합-재간접형]C-P2",20],["우리다같이적격TDF2045증권투자신탁(혼합-재간접형)C-Pe",20],["KB온국민적격TDF2055증권자투자신탁(주식혼합-재간접형)HC퇴직e",20],["우리다같이적격TDF2050증권투자신탁(혼합-재간접형)C-Pe",20],["KB온국민적격TDF2055증권자투자신탁(주식혼합-재간접형)HC퇴직",20],["하나더넥스트적격TDF2045증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2045증권투자신탁[주식혼합-재간접형]C-P2",20],["우리다같이적격TDF2060증권투자신탁(혼합-재간접형)C-Pe",20],["하나더넥스트적격TDF2050증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2050증권투자신탁[주식혼합-재간접형]C-P2",20],["하나더넥스트적격TDF2055증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2060증권투자신탁[주식혼합-재간접형]C-P2E",20],["하나더넥스트적격TDF2055증권투자신탁[주식혼합-재간접형]C-P2",20],["하나더넥스트적격TDF2060증권투자신탁[주식혼합-재간접형]C-P2",20],["KB온국민적격TDF2055증권자투자신탁(주혼-재간접형)UHC퇴직e",20],["KB온국민적격TDF2055증권자투자신탁(주혼-재간접형)UHC퇴직",20],["KCGI프리덤적격TDF2035증권자투자신탁(주식혼합-재간접형) C-Pe2",20],["카디안차이나드래곤AShare증권자투자신탁(H)(주식)C-PE",11],["카디안차이나드래곤AShare증권자투자신탁(H)(주식)C-P",11],["KCGI프리덤적격TDF2040증권자투자신탁(주식혼합-재간접형)C-Pe2",20],["KCGI프리덤적격TDF2045증권자투자신탁(주식혼합-재간접형)C-Pe2",20],["KCGI프리덤적격TDF2050증권자투자신탁(주식혼합-재간접형)C-Pe2",20],["KCGI프리덤적격TDF2055증권자투자신탁(주식혼합-재간접형)C-Pe2",20],["KCGI프리덤적격TDF2060증권자투자신탁(주식혼합-재간접형)C-Pe2",20],["삼성미국AI인프라증권투자신탁[주식-재간접형]Cpe",0],["삼성미국AI인프라증권투자신탁[주식-재간접형]Cp",0],["키움SmartInvestor분할매수증권자투자신탁1호[주혼-재간접]C-P2e",18],["키움SmartInvestor분할매수증권자투자신탁1호[주혼-재간접]C-P2",18],["키움K-반도체ETFSmartInvestor분할매수[혼합-재간접형]C-P2e",21],["미래에셋글로벌솔루션증권자투자신탁(주식-재간접형)C-P2e",12],["미래에셋글로벌솔루션증권자투자신탁(주식-재간접형)C-P2",12],["미래에셋퇴직플랜아시아그레이트컨슈머증권자투자신탁1(주식)C-e",11],["미래에셋퇴직플랜아시아그레이트컨슈머증권자투자신탁1호(주식)C",11],["신한빅사이클자산배분증권자투자신탁[주식혼합-파생형]C-O",21],["신한빅사이클자산배분증권자투자신탁[주식혼합-파생형]C-re",21],["신한빅사이클자산배분증권자투자신탁[주식혼합-파생형]C-r",21],["KB스타골드특별자산투자신탁(금-파생재간접형)C-퇴직e",17],["한국투자OCIO알아서증권자투자신탁(채권혼합-재간접형)C-R2",22],["한국투자OCIO알아서증권자투자신탁(채권혼합-재간접형)C-R2e",22],["한국투자OCIO알아서증권자투자신탁(채권혼합-재간접형)C-Re",22],["DBOCIO자산배분안정형증권자투자신탁[혼합-재간접형]C-P3",22],["삼성OCIO솔루션안정형증권투자신탁[혼합-재간접형]_O(디폴트)",22],["삼성OCIO솔루션안정형증권투자신탁[혼합-재간접형]_Cpe(퇴직)",22],["삼성OCIO솔루션안정형증권투자신탁[혼합-재간접형]_Cp(퇴직)",22],["하나PIMCO글로벌인컴혼합자산자투자신탁(H)[재간]C-P2E",21],["하나PIMCO글로벌인컴혼합자산자투자신탁(H)[재간]C-P2",21],["삼성타겟리스크OCIO솔루션1안정형증권[혼합-재간접형]_Cpe(퇴직)",22],["삼성타겟리스크OCIO솔루션1안정형증권[혼합-재간접형]_Cp(퇴직)",22],["DB디딤OCIO자산배분중립형증권자투자신탁(혼재)C-P3",22],["다올글로벌멀티에셋인컴EMP증권자투자신탁[혼합-재간접형]CPe",21],["마이다스기본적격TDF2030혼합자산자투자신탁 C-Pe2",20],["마이다스기본적격TDF2030혼합자산자투자신탁 C-P2",20],["미래에셋전략배분적격TDF2025혼합자산자투자신탁O",20],["미래에셋전략배분적격TDF2025혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2025혼합자산자투자신탁C-P2",20],["미래에셋평생소득TIF혼합자산자투자신탁C-P2e",21],["미래에셋평생소득TIF혼합자산자투자신탁C-P2",21],["삼성타겟리스크OCIO솔루션1성장형증권[혼합-재간접형]_Cpe(퇴직)",22],["삼성타겟리스크OCIO솔루션1성장형증권[혼합-재간접형]_Cp(퇴직)",22],["삼성글로벌EMP적격TDF2030증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["삼성글로벌EMP적격TDF2030증권자투자신탁[주혼재간접]Cp(퇴직)",20],["신한TRF안정형OCIO솔루션증권투자신탁[혼합-재간접형](종류C-re)",22],["마이다스기본적격TDF2040혼합자산자투자신탁O",20],["마이다스기본적격TDF2040혼합자산자투자신탁 C-Pe2",20],["마이다스기본적격TDF2040혼합자산자투자신탁 C-P2",20],["삼성글로벌EMP적격TDF2035증권자투자신탁[주혼재간접]O(퇴직)",20],["삼성글로벌EMP적격TDF2035증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["삼성글로벌EMP적격TDF2035증권자투자신탁[주혼재간접]Cp(퇴직)",20],["미래에셋올웨더TRF성장형혼합자산자투자신탁(재간접)C-P2e",21],["NH-Amundi올바른지구OCIO자산배분증권자[혼합-재간접형]C-P2e",22],["NH-Amundi올바른지구OCIO자산배분증권자[혼합-재간접형]C-P2",22],["미래에셋올웨더TRF성장형혼합자산자투자신탁(재간접)C-P2",21],["삼성글로벌EMP적격TDF2040증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["삼성글로벌EMP적격TDF2040증권자투자신탁[주혼재간접]Cp(퇴직)",20],["삼성글로벌EMP적격TDF2045증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["삼성글로벌EMP적격TDF2045증권자투자신탁[주혼재간접]Cp(퇴직)",20],["삼성글로벌EMP적격TDF2050증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["미래에셋전략배분적격TDF2030혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2030혼합자산자투자신탁C-P2",20],["삼성글로벌EMP적격TDF2050증권자투자신탁[주혼재간접]Cp(퇴직)",20],["삼성글로벌EMP적격TDF2055증권자투자신탁[주혼재간접]Cpe(퇴직)",20],["삼성글로벌EMP적격TDF2055증권자투자신탁[주혼재간접]Cp(퇴직)",20],["마이다스기본적격TDF2050혼합자산자투자신탁 C-Pe2",20],["마이다스기본적격TDF2050혼합자산자투자신탁 C-P2",20],["신한디딤TRF성장형OCIO증권투자신탁[혼합-재간접형](종류C-re)",22],["삼성OCIO솔루션성장형증권투자신탁[혼합-재간접형]_Cpi(퇴직)",22],["삼성OCIO솔루션성장형증권투자신탁[혼합-재간접형]_Cpe(퇴직)",22],["삼성OCIO솔루션성장형증권투자신탁[혼합-재간접형]_Cp(퇴직)",22],["미래에셋전략배분적격TDF2035혼합자산자투자신탁O",20],["미래에셋전략배분적격TDF2035혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2035혼합자산자투자신탁C-P2",20],["IBK플레인바닐라EMP증권투자신탁(혼합-재간접형)C-Re",21],["IBK플레인바닐라EMP증권투자신탁(혼합-재간접형)C-R",21],["마이다스기본적격TDF2060혼합자산자투자신탁 C-Pe2",20],["마이다스기본적격TDF2060혼합자산자투자신탁 C-P2",20],["키움불리오글로벌멀티에셋EMP증권자투자신탁H[혼합재간접형]CP2e",21],["미래에셋전략배분적격TDF2040혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2040혼합자산자투자신탁C-P2",20],["미래에셋전략배분적격TDF2045혼합자산자투자신탁O",20],["미래에셋전략배분적격TDF2045혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2045혼합자산자투자신탁C-P2",20],["미래에셋전략배분적격TDF2050혼합자산자투자신탁O",20],["미래에셋전략배분적격TDF2050혼합자산자투자신탁C-P2e",20],["미래에셋전략배분적격TDF2050혼합자산자투자신탁C-P2",20],["키움불리오글로벌멀티에셋EMP증권자투자신탁UH[혼합재간접형]O",21],["키움불리오글로벌멀티에셋EMP증권자투자신탁UH혼합재간접형CP2e",21]];
+
+  const DEFAULT_REGIMES = [
+    {
+      id: 0,
+      ico: '📈',
+      name: '경기확장기',
+      desc: '성장 모멘텀이 살아있는 국면으로 핵심 성장자산 비중을 유지하며 원리금보장·현금성으로 균형을 맞춥니다.',
+      recPortfolio: [
+        { name: 'TIGER 미국S&P500', weight: 40, subIdx: 9 },
+        { name: 'TIGER 미국배당다우존스', weight: 20, subIdx: 15 },
+        { name: 'KODEX 종합채권(AA-이상)액티브', weight: 25, subIdx: 28 },
+        { name: 'ACE KRX금현물', weight: 5, subIdx: 17 },
+        { name: 'KODEX 머니마켓액티브', weight: 5, subIdx: 34 },
+        { name: 'GIC, 예금 1년 (확정금리 3.5%)', weight: 5, subIdx: 32 }
+      ]
+    },
+    {
+      id: 1,
+      ico: '🛡️',
+      name: '정점통과·위축대비',
+      desc: '변동성 확대에 대비해 고변동 편중을 줄이고 채권·원리금보장·현금성 방어력을 높이는 국면입니다.',
+      recPortfolio: [
+        { name: 'TIGER 미국배당다우존스', weight: 25, subIdx: 15 },
+        { name: 'KODEX 종합채권(AA-이상)액티브', weight: 30, subIdx: 28 },
+        { name: 'ACE KRX금현물', weight: 5, subIdx: 17 },
+        { name: 'KODEX 머니마켓액티브', weight: 10, subIdx: 34 },
+        { name: 'GIC, 예금 3년 (확정금리 4.0%)', weight: 30, subIdx: 32 }
+      ]
+    },
+    {
+      id: 2,
+      ico: '📉',
+      name: '금리인하·침체기',
+      desc: '경기 둔화와 금리 인하 환경에 맞춰 우량 채권과 원리금보장·현금성 방어 비중을 확대하는 국면입니다.',
+      recPortfolio: [
+        { name: 'ACE 국고채10년', weight: 50, subIdx: 25 },
+        { name: 'TIGER 미국배당다우존스', weight: 15, subIdx: 15 },
+        { name: 'KODEX 머니마켓액티브', weight: 10, subIdx: 34 },
+        { name: 'GIC, 예금 1년 (확정금리 3.0%)', weight: 25, subIdx: 32 }
+      ]
+    },
+    {
+      id: 3,
+      ico: '🌱',
+      name: '경기회복 초입',
+      desc: '바닥 다지기 이후 회복 초입으로 핵심 우량자산 비중을 복원하면서 원리금보장·현금성을 병행하는 국면입니다.',
+      recPortfolio: [
+        { name: 'TIGER 미국S&P500', weight: 35, subIdx: 9 },
+        { name: 'KODEX 200', weight: 15, subIdx: 8 },
+        { name: 'KODEX 종합채권(AA-이상)액티브', weight: 30, subIdx: 28 },
+        { name: 'ACE KRX금현물', weight: 5, subIdx: 17 },
+        { name: 'KODEX 머니마켓액티브', weight: 8, subIdx: 34 },
+        { name: 'GIC, 예금 1년 (확정금리 3.5%)', weight: 7, subIdx: 32 }
+      ]
+    }
+  ];
+
+  const TOTAL_PAGES = 9;
+
+  function buildInitialProducts() {
+    return RAW_CATALOG.map(item => ({
+      name: item[0],
+      subIdx: item[1]
+    }));
+  }
+
+  function findSubIdxByName(prodName) {
+    const found = state.products.find(p => p.name === prodName);
+    if (found && Number.isFinite(found.subIdx)) return found.subIdx;
+    const t = (prodName || '').toLowerCase();
+    if (t.includes('국고채')) return 25;
+    if (t.includes('채권')) return 28;
+    if (t.includes('금현물') || t.includes('골드') || t.includes('리츠')) return 17;
+    if (t.includes('머니마켓') || t.includes('예금') || t.includes('gic')) return 34;
+    if (t.includes('배당')) return 15;
+    return 9;
+  }
+
+  function getRegimeCatAlloc(regime) {
+    const alloc = { equity: 0, bond: 0, alt: 0, cash: 0 };
+    (regime.recPortfolio || []).forEach(item => {
+      const w = parseFloat(item.weight) || 0;
+      const sIdx = Number.isFinite(item.subIdx) ? item.subIdx : findSubIdxByName(item.name);
+      const coreKey = (SUB_META[sIdx] && SUB_META[sIdx].core) || 'equity';
+      alloc[coreKey] = (alloc[coreKey] || 0) + w;
+    });
+    return alloc;
+  }
+
+  const BUCKETS = [
+    { key: 'equity', label: '주식' },
+    { key: 'bond', label: '채권' },
+    { key: 'alt', label: '대체' },
+    { key: 'cash', label: '현금성' },
+    { key: 'gic', label: '원리금보장' }
+  ];
+
+  function getBucketKeyBySubIdx(sIdx) {
+    if (sIdx === 32) return 'gic';
+    const sm = SUB_META[sIdx];
+    if (!sm) return 'equity';
+    if (sm.core === 'alt') return 'alt';
+    if (sm.core === 'bond') return 'bond';
+    if (sm.core === 'cash') return 'cash';
+    return 'equity';
+  }
+
+  function getSubDecomp(sIdx) {
+    const sm = SUB_META[sIdx];
+    if (sm && sm.decomp) return sm.decomp;
+    const bKey = getBucketKeyBySubIdx(sIdx);
+    return {
+      equity: bKey === 'equity' ? 1 : 0,
+      bond: bKey === 'bond' ? 1 : 0,
+      alt: bKey === 'alt' ? 1 : 0,
+      cash: bKey === 'cash' ? 1 : 0,
+      gic: bKey === 'gic' ? 1 : 0
+    };
+  }
+
+  function getRegimeBucketAlloc(regime) {
+    const alloc = { equity: 0, bond: 0, alt: 0, cash: 0, gic: 0 };
+    (regime.recPortfolio || []).forEach(item => {
+      const w = parseFloat(item.weight) || 0;
+      const sIdx = Number.isFinite(item.subIdx) ? item.subIdx : findSubIdxByName(item.name);
+      const dec = getSubDecomp(sIdx);
+      BUCKETS.forEach(b => {
+        alloc[b.key] = (alloc[b.key] || 0) + w * (dec[b.key] || 0);
+      });
+    });
+    BUCKETS.forEach(b => {
+      alloc[b.key] = Math.round((alloc[b.key] || 0) * 10) / 10;
+    });
+    return alloc;
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, val) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  function safeStorageRemove(key) {
+    try {
+      if (window.localStorage) window.localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  function safeJsonParse(raw) {
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  const state = {
+    page: 1,
+    regimes: safeJsonParse(safeStorageGet('iaa_regimes_v6')) || JSON.parse(JSON.stringify(DEFAULT_REGIMES)),
+    products: safeJsonParse(safeStorageGet('iaa_products_v6')) || buildInitialProducts(),
+    entries: [
+      { subFilter: 9, prodIndex: 0, amount: '' },
+      { subFilter: 27, prodIndex: 0, amount: '' }
+    ],
+    selectedRegimeId: 1
+  };
+
+  (function initEntryDefaults() {
+    const idx1 = state.products.findIndex(p => p.subIdx === 9);
+    const idx2 = state.products.findIndex(p => p.subIdx === 27);
+    if (idx1 >= 0) state.entries[0].prodIndex = idx1;
+    if (idx2 >= 0) state.entries[1].prodIndex = idx2;
+  })();
+
+  function playStep2Sequence() {
+    const l1 = document.getElementById('seq-1');
+    const l2 = document.getElementById('seq-2');
+    const l3 = document.getElementById('seq-3');
+    [l1, l2, l3].forEach(el => el.classList.remove('show'));
+
+    setTimeout(() => l1.classList.add('show'), 80);
+    setTimeout(() => l2.classList.add('show'), 460);
+    setTimeout(() => l3.classList.add('show'), 840);
+  }
+
+  function goPage(p) {
+    state.page = Math.max(1, Math.min(TOTAL_PAGES, p));
+    for (let i = 1; i <= TOTAL_PAGES; i++) {
+      document.getElementById(`page-${i}`).classList.toggle('hidden', i !== state.page);
+    }
+    document.getElementById('adminMiniBtn').classList.toggle('hidden', state.page !== 1);
+    document.getElementById('pageTag').textContent = `${state.page} / ${TOTAL_PAGES} · ${getPageName(state.page)}`;
+    document.getElementById('progressBar').style.width = `${(state.page / TOTAL_PAGES) * 100}%`;
+
+    if (state.page === 2) playStep2Sequence();
+    if (state.page === 4) renderEntries();
+    if (state.page === 5) renderRegime2x2();
+    if (state.page === 6) renderDiagnosis();
+    if (state.page === 7) renderStep7Conclusion();
+    if (state.page === 8) renderRadarComparison();
+  }
+
+  function getPageName(p) {
+    const names = {
+      1: '시작',
+      2: '시뮬레이터 안내',
+      3: '입력 안내',
+      4: '보유 종목 입력',
+      5: '시장 국면 선택',
+      6: '포트폴리오 진단',
+      7: '실행 방향',
+      8: '종합 비교표',
+      9: '이용 감사'
+    };
+    return names[p] || '';
+  }
+
+  function renderEntries() {
+    const wrap = document.getElementById('entriesContainer');
+    if (!state.products.length) {
+      wrap.innerHTML = `<div class="diag-card">등록된 판매상품이 없습니다. 첫 화면 [관리자 설정]에서 판매상품을 등록해 주세요.</div>`;
+      renderEntriesSummary();
+      return;
+    }
+
+    wrap.innerHTML = state.entries.map((e, idx) => {
+      const filtered = state.products
+        .map((p, globalIdx) => ({ ...p, globalIdx }))
+        .filter(p => e.subFilter === -1 || p.subIdx === e.subFilter);
+
+      if (!filtered.some(item => item.globalIdx === e.prodIndex)) {
+        e.prodIndex = filtered.length ? filtered[0].globalIdx : 0;
+      }
+
+      return `
+        <div class="entry-card">
+          <div class="entry-filter-row">
+            <select class="sub-filter-sel" onchange="onSubFilterChange(${idx}, parseInt(this.value, 10))">
+              <option value="-1" ${e.subFilter === -1 ? 'selected' : ''}>전체 자산군 (${state.products.length}종)</option>
+              ${SUB_META.map((sm, sIdx) => {
+                const cnt = state.products.filter(p => p.subIdx === sIdx).length;
+                if (!cnt) return '';
+                return `<option value="${sIdx}" ${e.subFilter === sIdx ? 'selected' : ''}>${sm.sub} (${cnt})</option>`;
+              }).join('')}
+            </select>
+            <button type="button" class="btn-remove" data-click="removeEntry(${idx})" title="삭제">✕</button>
+          </div>
+          <div>
+            <select onchange="state.entries[${idx}].prodIndex=parseInt(this.value,10); renderEntriesSummary();">
+              ${filtered.map(item => `
+                <option value="${item.globalIdx}" ${e.prodIndex === item.globalIdx ? 'selected' : ''}>${item.name}</option>
+              `).join('')}
+            </select>
+          </div>
+          <div class="entry-amt-row">
+            <span>평가금액</span>
+            <input type="number" min="0" placeholder="금액 입력 (만 원)" value="${e.amount}"
+              oninput="state.entries[${idx}].amount=this.value; renderEntriesSummary();" />
+            <span>만 원</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    renderEntriesSummary();
+  }
+
+  function onSubFilterChange(entryIdx, newSubIdx) {
+    state.entries[entryIdx].subFilter = newSubIdx;
+    const firstMatch = state.products.findIndex(p => newSubIdx === -1 || p.subIdx === newSubIdx);
+    state.entries[entryIdx].prodIndex = firstMatch >= 0 ? firstMatch : 0;
+    renderEntries();
+  }
+
+  function addEntry() {
+    const defaultSub = 9;
+    const firstIdx = state.products.findIndex(p => p.subIdx === defaultSub);
+    state.entries.push({ subFilter: defaultSub, prodIndex: firstIdx >= 0 ? firstIdx : 0, amount: '' });
+    renderEntries();
+  }
+
+  function removeEntry(idx) {
+    if (state.entries.length === 1) {
+      state.entries[0].amount = '';
+    } else {
+      state.entries.splice(idx, 1);
+    }
+    renderEntries();
+  }
+
+  function fillSampleEntries() {
+    // 정점통과·위축대비(id: 1) 기준 예시 포트폴리오
+    state.selectedRegimeId = 1;
+    const i1 = state.products.findIndex(p => p.subIdx === 15); // 배당성장
+    const i2 = state.products.findIndex(p => p.subIdx === 28); // 우량종합채
+    const i3 = state.products.findIndex(p => p.subIdx === 32); // 원리금보장(GIC)
+    state.entries = [
+      { subFilter: 15, prodIndex: i1 >= 0 ? i1 : 0, amount: 2500 },
+      { subFilter: 28, prodIndex: i2 >= 0 ? i2 : 0, amount: 3500 },
+      { subFilter: 32, prodIndex: i3 >= 0 ? i3 : 0, amount: 4000 }
+    ];
+    renderEntries();
+  }
+
+  function analyzeUserPortfolio() {
+    const catAmt = { equity: 0, bond: 0, alt: 0, cash: 0 };
+    const bucketAmt = { equity: 0, bond: 0, alt: 0, cash: 0, gic: 0 };
+    let totalAmt = 0;
+    let weightedRet = 0;
+    let weightedVol = 0;
+    const rIdx = state.selectedRegimeId || 0;
+
+    state.entries.forEach(e => {
+      const amt = parseFloat(e.amount) || 0;
+      const prod = state.products[e.prodIndex];
+      if (amt > 0 && prod) {
+        const sm = SUB_META[prod.subIdx] || SUB_META[8];
+        const dec = getSubDecomp(prod.subIdx);
+        const regPair = (sm.r && sm.r[rIdx]) ? sm.r[rIdx] : [sm.baseRet, sm.baseVol];
+        const retVal = regPair[0];
+        const volVal = regPair[1];
+
+        catAmt.equity += amt * (dec.equity || 0);
+        catAmt.bond += amt * (dec.bond || 0);
+        catAmt.alt += amt * (dec.alt || 0);
+        catAmt.cash += amt * ((dec.cash || 0) + (dec.gic || 0));
+
+        BUCKETS.forEach(b => {
+          bucketAmt[b.key] += amt * (dec[b.key] || 0);
+        });
+        totalAmt += amt;
+        weightedRet += amt * retVal;
+        weightedVol += amt * volVal;
+      }
+    });
+
+    const pct = {};
+    CATS.forEach(c => {
+      pct[c.key] = totalAmt > 0 ? Math.round((catAmt[c.key] / totalAmt) * 1000) / 10 : 0;
+    });
+
+    const bucketPct = {};
+    BUCKETS.forEach(b => {
+      bucketPct[b.key] = totalAmt > 0 ? Math.round((bucketAmt[b.key] / totalAmt) * 1000) / 10 : 0;
+    });
+
+    const expReturn = totalAmt > 0 ? (weightedRet / totalAmt).toFixed(1) : '0.0';
+    const expVol = totalAmt > 0 ? ((weightedVol / totalAmt) * 0.88).toFixed(1) : '0.0';
+
+    return { catAmt, bucketAmt, totalAmt, pct, bucketPct, expReturn, expVol };
+  }
+
+  function renderEntriesSummary() {
+    const { totalAmt, bucketPct } = analyzeUserPortfolio();
+    document.getElementById('entriesSummary').innerHTML = `
+      <div><strong>총 평가금액:</strong> ${totalAmt.toLocaleString()}만 원</div>
+      <div>주식 ${bucketPct.equity.toFixed(1)}% · 채권 ${bucketPct.bond.toFixed(1)}% · 대체 ${bucketPct.alt.toFixed(1)}% · 현금성 ${bucketPct.cash.toFixed(1)}% · 원리금보장 ${bucketPct.gic.toFixed(1)}%</div>
+    `;
+  }
+
+  function goPage5Check() {
+    const { totalAmt } = analyzeUserPortfolio();
+    if (totalAmt <= 0) {
+      alert('보유 종목의 평가금액(만 원)을 1개 이상 입력해 주세요. ("예시" 버튼도 활용 가능합니다.)');
+      return;
+    }
+    goPage(5);
+  }
+
+  function renderRegime2x2() {
+    const grid = document.getElementById('regime2x2Grid');
+    grid.innerHTML = state.regimes.map((r, idx) => `
+      <button type="button" class="regime-big-btn ${state.selectedRegimeId === idx ? 'active' : ''}"
+        data-click="selectRegime(${idx})">
+        <span class="r-ico">${r.ico || '📊'}</span>
+        <span class="r-title">${r.name}</span>
+      </button>
+    `).join('');
+
+    const cur = state.regimes[state.selectedRegimeId] || state.regimes[0];
+    const bAlloc = getRegimeBucketAlloc(cur);
+    document.getElementById('regimeDetailBox').innerHTML = `
+      <div style="font-weight:800; color:var(--primary-dark); margin-bottom:4px;">선택 국면 설명 · ${cur.name}</div>
+      <div style="margin-bottom:8px;">${cur.desc}</div>
+      <div style="font-size:12px; font-weight:700; color:#334155;">
+        목표 비중: 주식 ${bAlloc.equity}% · 채권 ${bAlloc.bond}% · 대체 ${bAlloc.alt}% · 현금성 ${bAlloc.cash}% · 원리금보장 ${bAlloc.gic}%
+      </div>
+    `;
+  }
+
+  function selectRegime(idx) {
+    state.selectedRegimeId = idx;
+    renderRegime2x2();
+  }
+
+  function calcFitScoreAndGrade(userPct, recAlloc) {
+    let absDiffSum = 0;
+    CATS.forEach(c => {
+      absDiffSum += Math.abs((userPct[c.key] || 0) - (recAlloc[c.key] || 0));
+    });
+    const score = Math.max(0, Math.min(100, Math.round(100 - absDiffSum / 2)));
+
+    if (score >= 80) return { score, code: 'fit', label: '적합' };
+    if (score >= 60) return { score, code: 'good', label: '양호' };
+    return { score, code: 'change', label: '변경' };
+  }
+
+  function describePortfolioStyle(pct) {
+    const entries = [
+      { label: '주식형 편중형', val: pct.equity },
+      { label: '채권형 중심 방어형', val: pct.bond },
+      { label: '대체자산 활용형', val: pct.alt },
+      { label: '현금성 유동성 중시형', val: pct.cash }
+    ].sort((a, b) => b.val - a.val);
+
+    const top = entries[0];
+    if (top.val >= 55) return `${top.label} (${top.val.toFixed(1)}%)`;
+    return `분산·균형 배분형 (최대 비중 ${top.label.replace('형', '')} ${top.val.toFixed(1)}%)`;
+  }
+
+  function getRecommendedStats(regime, rIdx) {
+    let wRet = 0;
+    let wVol = 0;
+    let totalW = 0;
+    (regime.recPortfolio || []).forEach(item => {
+      const w = parseFloat(item.weight) || 0;
+      const sIdx = Number.isFinite(item.subIdx) ? item.subIdx : findSubIdxByName(item.name);
+      const sm = SUB_META[sIdx] || SUB_META[8];
+      const pair = (sm.r && sm.r[rIdx]) ? sm.r[rIdx] : [sm.baseRet, sm.baseVol];
+      wRet += w * pair[0];
+      wVol += w * pair[1];
+      totalW += w;
+    });
+    if (totalW <= 0) return { recRet: '0.0', recVol: '0.0' };
+    return {
+      recRet: (wRet / totalW).toFixed(1),
+      recVol: ((wVol / totalW) * 0.88).toFixed(1)
+    };
+  }
+
+  function calcBucketFit(userBucketPct, recBucketAlloc) {
+    let absDiffSum = 0;
+    BUCKETS.forEach(b => {
+      absDiffSum += Math.abs((userBucketPct[b.key] || 0) - (recBucketAlloc[b.key] || 0));
+    });
+    const score = Math.max(0, Math.min(100, Math.round(100 - absDiffSum / 2)));
+    if (score >= 80) return { score, code: 'fit', label: '적합' };
+    if (score >= 60) return { score, code: 'good', label: '양호' };
+    return { score, code: 'change', label: '변경' };
+  }
+
+  function renderDiagnosis() {
+    const regime = state.regimes[state.selectedRegimeId] || state.regimes[0];
+    const recBucket = getRegimeBucketAlloc(regime);
+    const user = analyzeUserPortfolio();
+    const fit = calcBucketFit(user.bucketPct, recBucket);
+    const styleText = describePortfolioStyle(user.pct);
+
+    const scoreCard = document.getElementById('barScoreCard');
+    scoreCard.className = 'bar-score-card ' + (
+      fit.code === 'fit' ? 'tone-fit' : (fit.code === 'good' ? 'tone-good' : 'tone-change')
+    );
+
+    document.getElementById('scoreBigText').textContent = `${fit.score}점`;
+    const pill = document.getElementById('gradePillText');
+    const gradeIcon = fit.code === 'fit' ? '✓ ' : (fit.code === 'good' ? '● ' : '⚠ ');
+    pill.textContent = `${gradeIcon}${fit.label}`;
+    pill.className = 'grade-pill ' + (
+      fit.code === 'fit' ? 'grade-fit' : (fit.code === 'good' ? 'grade-good' : 'grade-change')
+    );
+
+    const clampedLeft = Math.max(8, Math.min(92, fit.score));
+    document.getElementById('myPositionMarker').style.left = `${clampedLeft}%`;
+    document.getElementById('myMarkerBadge').textContent = `내 위치 · ${fit.score}점`;
+
+    const isConcentrated = [user.pct.equity, user.pct.bond, user.pct.alt, user.pct.cash].some(v => v >= 55);
+    const bucketChipsHtml = BUCKETS.map(b => {
+      const val = user.bucketPct[b.key] || 0;
+      const isAct = val > 0;
+      return `
+        <div class="diag-bucket-chip ${isAct ? 'active' : ''}">
+          <small>${b.label}</small>
+          <strong>${val.toFixed(1)}%</strong>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('portfolioDiagBox').innerHTML = `
+      <div class="diag-style-banner ${isConcentrated ? 'warn' : ''}">
+        <span class="diag-style-label">📌 보유 특성</span>
+        <span class="diag-style-value">${styleText}</span>
+      </div>
+      <div style="font-size:11.5px; font-weight:800; color:var(--text-sub); margin-bottom:2px;">• 현재 자산군별 비중</div>
+      <div class="diag-bucket-grid">
+        ${bucketChipsHtml}
+      </div>
+    `;
+  }
+
+  function renderStep7Conclusion() {
+    const rIdx = state.selectedRegimeId || 0;
+    const regime = state.regimes[rIdx] || state.regimes[0];
+    const recBucket = getRegimeBucketAlloc(regime);
+    const user = analyzeUserPortfolio();
+    const fit = calcBucketFit(user.bucketPct, recBucket);
+    const rec = getRecommendedStats(regime, rIdx);
+
+    const titleEl = document.getElementById('step7Title');
+    const bodyEl = document.getElementById('step7Body');
+
+    if (fit.code === 'fit' || fit.code === 'good') {
+      titleEl.textContent = fit.code === 'fit' ? '현재 비중 유지 결론' : '부분 미세조정 결론';
+      bodyEl.innerHTML = `
+        <div class="result-block">
+          <h4>실행 가이드 (${regime.name} 기준)</h4>
+          <p>
+            ${fit.code === 'fit'
+              ? '선택 국면의 배분 기준에 부합하므로 급격한 종목 교체 없이 현 포트폴리오를 유지하고, 분기 단위로 국면 변화만 점검해 보세요.'
+              : '전체 틀은 안정적이므로 당장 전면 교체하기보다, 추천 비중과 차이가 큰 자산군만 소폭 다듬는 방향으로 접근해 보세요.'}
+          </p>
+        </div>
+        <div class="result-block">
+          <h4>현 포트폴리오 예상 지표 (${regime.name} 기준)</h4>
+          <div class="metric-pair">
+            <div class="metric-cell"><small>기대수익률(연)</small><strong>약 ${user.expReturn}%</strong></div>
+            <div class="metric-cell"><small>예상 변동성(연)</small><strong>약 ${user.expVol}%</strong></div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    titleEl.textContent = `${regime.name} 리밸런싱 실행안`;
+
+    const actionLines = BUCKETS.map(b => {
+      const curA = user.bucketAmt[b.key];
+      const recP = recBucket[b.key] || 0;
+      const tgtA = Math.round(user.totalAmt * (recP / 100));
+      const diff = tgtA - curA;
+      let actionLabel = '유지';
+      if (diff > 50) actionLabel = `+${diff.toLocaleString()}만 원 확대`;
+      else if (diff < -50) actionLabel = `${diff.toLocaleString()}만 원 축소`;
+      return `<div class="action-row-line"><span><strong>${b.label}</strong> (목표 ${recP}%)</span><strong>${actionLabel}</strong></div>`;
+    }).join('');
+
+    const recListText = (regime.recPortfolio || [])
+      .map(item => `${item.name} ${item.weight}%`)
+      .join(' · ');
+
+    bodyEl.innerHTML = `
+      <div class="result-block">
+        <h4>1. 추천 포트폴리오 및 예상 지표 변화</h4>
+        <div style="font-weight:700; color:#0f172a;">${recListText || '사전 설정 추천 상품'}</div>
+        <div class="metric-pair">
+          <div class="metric-cell">
+            <small>기대수익률 (현재 → 추천)</small>
+            <strong>${user.expReturn}% → ${rec.recRet}%</strong>
+          </div>
+          <div class="metric-cell vol-cell">
+            <small>예상 변동성 (현재 → 추천)</small>
+            <strong>${user.expVol}% → ${rec.recVol}%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-block">
+        <h4>2. 추천 특성 및 자산군별 조정 액션</h4>
+        <div class="regime-desc-callout">${regime.desc}</div>
+        ${actionLines}
+      </div>
+    `;
+  }
+
+  /* ==================== 8장: 오각형 비교표 계산 및 SVG 렌더링 ==================== */
+  function clampScore(v) {
+    return Math.max(15, Math.min(100, Math.round(v)));
+  }
+
+  function computeRadarMetrics(bucketPct, expRetNum, expVolNum, fitScore) {
+    // 1. 기대수익 점수 (연 2.5% -> 25점 ~ 연 12.0% -> 100점)
+    const retScore = clampScore(25 + ((expRetNum - 2.5) / 9.5) * 75);
+
+    // 2. 안정성 점수 (변동성이 낮을수록 높은 점수: 1% -> 97점, 22% -> 20점)
+    const stabScore = clampScore(100 - expVolNum * 3.6);
+
+    // 3. 분산도 점수 (5개 버킷 허핀달 지수 HHI 기반: 1개 쏠림=20점, 균등 분산=100점)
+    let hhi = 0;
+    let activeCount = 0;
+    BUCKETS.forEach(b => {
+      const w = (bucketPct[b.key] || 0) / 100;
+      hhi += w * w;
+      if (w >= 0.03) activeCount += 1;
+    });
+    const evenness = Math.max(0, Math.min(1, (1 - hhi) / 0.8));
+    const divScore = clampScore(20 + evenness * 65 + Math.min(5, activeCount) * 3);
+
+    // 4. 국면 적합도 (0~100점 그대로 반영, 최소 18점 시각화)
+    const regimeScore = Math.max(18, Math.min(100, Math.round(fitScore)));
+
+    // 5. 하방 방어력 (채권 + 현금성 + 원리금보장 + 대체자산 완충 가중치)
+    const bufferRatio =
+      (bucketPct.bond || 0) * 0.95 +
+      (bucketPct.gic || 0) * 1.15 +
+      (bucketPct.cash || 0) * 1.05 +
+      (bucketPct.alt || 0) * 0.65;
+    const defScore = clampScore(18 + bufferRatio * 0.92);
+
+    return {
+      ret: retScore,
+      stab: stabScore,
+      div: divScore,
+      fit: regimeScore,
+      def: defScore
+    };
+  }
+
+  function getPentagonPoint(cx, cy, radius, index, score) {
+    const angle = (-90 + index * 72) * (Math.PI / 180);
+    const r = radius * (score / 100);
+    return {
+      x: +(cx + r * Math.cos(angle)).toFixed(1),
+      y: +(cy + r * Math.sin(angle)).toFixed(1)
+    };
+  }
+
+  function renderRadarComparison() {
+    const rIdx = state.selectedRegimeId || 0;
+    const regime = state.regimes[rIdx] || state.regimes[0];
+    const recBucket = getRegimeBucketAlloc(regime);
+    const user = analyzeUserPortfolio();
+    const fit = calcBucketFit(user.bucketPct, recBucket);
+    const rec = getRecommendedStats(regime, rIdx);
+
+    document.getElementById('radarRegimeTag').textContent = `${regime.ico || '📊'} ${regime.name}`;
+
+    const userRetNum = parseFloat(user.expReturn) || 0;
+    const userVolNum = parseFloat(user.expVol) || 0;
+    const recRetNum = parseFloat(rec.recRet) || 0;
+    const recVolNum = parseFloat(rec.recVol) || 0;
+
+    const asIsScores = computeRadarMetrics(user.bucketPct, userRetNum, userVolNum, fit.score);
+    const toBeScores = computeRadarMetrics(recBucket, recRetNum, recVolNum, 100);
+
+    const axes = [
+      { key: 'ret', label: '기대수익', lx: 170, ly: 18, anchor: 'middle' },
+      { key: 'stab', label: '안정성', lx: 304, ly: 102, anchor: 'start' },
+      { key: 'div', label: '분산도', lx: 256, ly: 255, anchor: 'start' },
+      { key: 'def', label: '하방방어', lx: 84, ly: 255, anchor: 'end' },
+      { key: 'fit', label: '국면적합', lx: 36, ly: 102, anchor: 'end' }
+    ];
+
+    const cx = 170;
+    const cy = 138;
+    const maxR = 96;
+
+    // 배경 동심 오각형 (20, 40, 60, 80, 100)
+    const gridLevels = [20, 40, 60, 80, 100];
+    const gridPolys = gridLevels.map((lvl, idx) => {
+      const pts = axes.map((_, i) => {
+        const p = getPentagonPoint(cx, cy, maxR, i, lvl);
+        return `${p.x},${p.y}`;
+      }).join(' ');
+      const stroke = idx === 4 ? '#94a3b8' : '#cbd5e1';
+      const fill = idx === 4 ? 'rgba(241, 245, 249, 0.55)' : 'none';
+      return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${idx === 4 ? '1.2' : '0.8'}" />`;
+    }).join('');
+
+    // 축 선분
+    const axisLines = axes.map((_, i) => {
+      const p = getPentagonPoint(cx, cy, maxR, i, 100);
+      return `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#cbd5e1" stroke-width="0.9" />`;
+    }).join('');
+
+    // As-Is 폴리곤 & 꼭짓점
+    const asIsPtsArr = axes.map((ax, i) => getPentagonPoint(cx, cy, maxR, i, asIsScores[ax.key]));
+    const asIsPoly = asIsPtsArr.map(p => `${p.x},${p.y}`).join(' ');
+    const asIsDots = asIsPtsArr.map(p =>
+      `<circle cx="${p.x}" cy="${p.y}" r="3.4" fill="#94a3b8" stroke="#ffffff" stroke-width="1.2" />`
+    ).join('');
+
+    // To-Be 폴리곤 & 꼭짓점
+    const toBePtsArr = axes.map((ax, i) => getPentagonPoint(cx, cy, maxR, i, toBeScores[ax.key]));
+    const toBePoly = toBePtsArr.map(p => `${p.x},${p.y}`).join(' ');
+    const toBeDots = toBePtsArr.map(p =>
+      `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#008485" stroke="#ffffff" stroke-width="1.5" />`
+    ).join('');
+
+    // 꼭짓점 라벨 + 점수 표시
+    const axisLabels = axes.map(ax => {
+      const v1 = asIsScores[ax.key];
+      const v2 = toBeScores[ax.key];
+      return `
+        <text x="${ax.lx}" y="${ax.ly}" text-anchor="${ax.anchor}" font-size="11.5" font-weight="800" fill="#1e293b">${ax.label}</text>
+        <text x="${ax.lx}" y="${ax.ly + 13}" text-anchor="${ax.anchor}" font-size="10" font-weight="700" fill="#008485">${v1} → ${v2}점</text>
+      `;
+    }).join('');
+
+    document.getElementById('radarSvgWrap').innerHTML = `
+      <svg class="radar-svg" viewBox="0 0 340 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="포트폴리오 변화 오각형 비교 그래프">
+        ${gridPolys}
+        ${axisLines}
+        <polygon points="${asIsPoly}" fill="rgba(148, 163, 184, 0.16)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+        ${asIsDots}
+        <g class="radar-poly-tobe" id="radarToBeGroup" style="transform: scale(0.15); opacity: 0;">
+          <polygon points="${toBePoly}" fill="rgba(0, 132, 133, 0.24)" stroke="#008485" stroke-width="2.5" stroke-linejoin="round" />
+          ${toBeDots}
+        </g>
+        ${axisLabels}
+      </svg>
+    `;
+
+    // 애니메이션 트리거
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const g = document.getElementById('radarToBeGroup');
+        if (g) {
+          g.style.transform = 'scale(1)';
+          g.style.opacity = '1';
+        }
+      }, 60);
+    });
+
+    // 핵심 수치 비교 요약표
+    const activeBeforeCnt = BUCKETS.filter(b => (user.bucketPct[b.key] || 0) >= 3).length;
+    const activeAfterCnt = BUCKETS.filter(b => (recBucket[b.key] || 0) >= 3).length;
+
+    const rows = [
+      {
+        name: '기대수익률(연)',
+        before: `${user.expReturn}%`,
+        after: `${rec.recRet}%`,
+        diffVal: +(recRetNum - userRetNum).toFixed(1),
+        unit: '%p',
+        higherBetter: true
+      },
+      {
+        name: '예상 변동성(연)',
+        before: `${user.expVol}%`,
+        after: `${rec.recVol}%`,
+        diffVal: +(recVolNum - userVolNum).toFixed(1),
+        unit: '%p',
+        higherBetter: false
+      },
+      {
+        name: '자산군 분산',
+        before: `${activeBeforeCnt}개 자산군`,
+        after: `${activeAfterCnt}개 자산군`,
+        diffVal: activeAfterCnt - activeBeforeCnt,
+        unit: '개',
+        higherBetter: true
+      },
+      {
+        name: '국면 적합도',
+        before: `${fit.score}점`,
+        after: `100점`,
+        diffVal: 100 - fit.score,
+        unit: '점',
+        higherBetter: true
+      }
+    ];
+
+    document.getElementById('radarMetricTable').innerHTML = `
+      <thead>
+        <tr>
+          <th>핵심 비교 지표</th>
+          <th>현재 보유</th>
+          <th>추천 배분</th>
+          <th>변화</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => {
+          let badge = '유지';
+          let cls = 'delta-keep';
+          if (Math.abs(r.diffVal) >= 0.1) {
+            const sign = r.diffVal > 0 ? '+' : '';
+            badge = `${sign}${r.diffVal}${r.unit}`;
+            const isImproved = r.higherBetter ? r.diffVal > 0 : r.diffVal < 0;
+            cls = isImproved ? 'delta-up' : 'delta-keep';
+          }
+          return `
+            <tr>
+              <td style="font-weight:700;">${r.name}</td>
+              <td style="color:#64748b;">${r.before}</td>
+              <td style="font-weight:800; color:#006869;">${r.after}</td>
+              <td class="${cls}">${badge}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    `;
+
+    const noteEl = document.getElementById('radarInsightNote');
+    if (fit.code === 'fit') {
+      noteEl.innerHTML = `✓ 현재 포트폴리오는 <strong>${regime.name}</strong> 국면에 이미 균형 잡힌 오각형 구조를 갖추고 있어 큰 폭의 변경 없이 유지하셔도 좋습니다.`;
+    } else {
+      noteEl.innerHTML = `💡 리밸런싱 실행 시 <strong>국면 적합도(${fit.score}점 → 100점)</strong>와 <strong>자산 분산·하방 방어 면적</strong>이 넓어지며 보다 안정적인 균형 포트폴리오로 전환됩니다.`;
+    }
+  }
+
+  function openRecDetailModal() {
+    const rIdx = state.selectedRegimeId || 0;
+    const regime = state.regimes[rIdx] || state.regimes[0];
+    const items = regime.recPortfolio || [];
+    const totalW = items.reduce((acc, it) => acc + (parseFloat(it.weight) || 0), 0);
+
+    document.getElementById('recModalBadge').textContent = `${regime.ico || '📊'} ${regime.name}`;
+    document.getElementById('recModalTitle').textContent = `${regime.name} 추천 포트폴리오`;
+
+    const itemsHtml = items.length
+      ? items.map(it => {
+          const w = parseFloat(it.weight) || 0;
+          const sIdx = Number.isFinite(it.subIdx) ? it.subIdx : findSubIdxByName(it.name);
+          const sm = SUB_META[sIdx] || SUB_META[8];
+          const pair = (sm.r && sm.r[rIdx]) ? sm.r[rIdx] : [sm.baseRet, sm.baseVol];
+          return `
+            <div class="rec-item-box">
+              <div class="rec-item-top">
+                <span>${it.name || '상품명 미입력'}</span>
+                <span style="color:var(--primary-dark);">${w}%</span>
+              </div>
+              <div style="font-size:11px; color:var(--text-sub); margin-bottom:5px;">
+                ${sm.sub} · 기대수익 ${pair[0]}% / 변동성 ${pair[1]}%
+                ${(sm.decomp && ((sm.decomp.equity > 0 && sm.decomp.equity < 1) || (sm.decomp.bond > 0 && sm.decomp.bond < 1)))
+                  ? `<br><span style="color:var(--primary-dark);">내부 분해: 주식 ${Math.round((sm.decomp.equity||0)*100)}% · 채권 ${Math.round((sm.decomp.bond||0)*100)}% · 대체 ${Math.round((sm.decomp.alt||0)*100)}% · 현금성 ${Math.round((sm.decomp.cash||0)*100)}%</span>`
+                  : ''}
+              </div>
+              <div class="rec-track">
+                <div class="rec-fill" style="width:${Math.min(100, Math.max(0, w))}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : `<div class="diag-card">해당 국면에 설정된 추천 상품이 없습니다. 첫 화면 [관리자 설정]에서 입력해 주세요.</div>`;
+
+    document.getElementById('recModalBody').innerHTML = `
+      <div class="result-block">
+        <h4>국면 운용 방향</h4>
+        <p>${regime.desc}</p>
+      </div>
+      <div class="result-block">
+        <h4>사전 설정 추천 상품 및 비중 (합계 ${totalW}%)</h4>
+        <div style="margin-top:8px;">${itemsHtml}</div>
+      </div>
+    `;
+
+    document.getElementById('recDetailModal').classList.add('open');
+  }
+
+  function closeRecDetailModal() {
+    document.getElementById('recDetailModal').classList.remove('open');
+  }
+
+  function openAdmin() {
+    renderAdminForm();
+    document.getElementById('adminModal').classList.add('open');
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminModal').classList.remove('open');
+  }
+
+  function getAdminRecSumText(regimeIdx) {
+    const r = state.regimes[regimeIdx];
+    if (!r) return '';
+    const sum = (r.recPortfolio || []).reduce((acc, it) => acc + (parseFloat(it.weight) || 0), 0);
+    const rounded = Math.round(sum * 10) / 10;
+    const cls = Math.abs(rounded - 100) < 0.01 ? 'ok' : 'warn';
+    const statusLabel = Math.abs(rounded - 100) < 0.01 ? '✓ 100% 충족' : '100% 필요';
+    return `<div class="adm-sum-line ${cls}" id="ar-sum-${regimeIdx}"><span>비중 합계: ${rounded}%</span><span>${statusLabel}</span></div>`;
+  }
+
+  function updateAdminRegimeSumLive(regimeIdx) {
+    syncAdminRegimesFromDom();
+    const sumEl = document.getElementById(`ar-sum-${regimeIdx}`);
+    if (!sumEl) return;
+    const sum = (state.regimes[regimeIdx].recPortfolio || []).reduce((acc, it) => acc + (parseFloat(it.weight) || 0), 0);
+    const rounded = Math.round(sum * 10) / 10;
+    const isOk = Math.abs(rounded - 100) < 0.01;
+    sumEl.className = `adm-sum-line ${isOk ? 'ok' : 'warn'}`;
+    sumEl.innerHTML = `<span>비중 합계: ${rounded}%</span><span>${isOk ? '✓ 100% 충족' : '100% 필요'}</span>`;
+  }
+
+  function syncAdminRegimesFromDom() {
+    state.regimes.forEach((r, i) => {
+      const nameEl = document.getElementById(`ar-name-${i}`);
+      if (!nameEl) return;
+      r.ico = document.getElementById(`ar-ico-${i}`).value.trim() || '📊';
+      r.name = nameEl.value.trim() || `국면 ${i + 1}`;
+      r.desc = document.getElementById(`ar-desc-${i}`).value.trim();
+
+      const nextList = [];
+      (r.recPortfolio || []).forEach((prevIt, j) => {
+        const subSel = document.getElementById(`arr-sub-${i}-${j}`);
+        const prodSel = document.getElementById(`arr-prod-${i}-${j}`);
+        const pw = document.getElementById(`arr-w-${i}-${j}`);
+        if (prodSel && pw) {
+          const pIdx = parseInt(prodSel.value, 10);
+          const chosenProd = state.products[pIdx];
+          const chosenSub = subSel ? parseInt(subSel.value, 10) : (chosenProd ? chosenProd.subIdx : (prevIt.subIdx ?? 9));
+          nextList.push({
+            name: chosenProd ? chosenProd.name : (prevIt.name || ''),
+            weight: parseFloat(pw.value) || 0,
+            subIdx: chosenProd ? chosenProd.subIdx : chosenSub,
+            subFilter: chosenSub
+          });
+        }
+      });
+      r.recPortfolio = nextList;
+    });
+  }
+
+  function onAdminRecSubChange(regimeIdx, itemIdx, newSubIdx) {
+    syncAdminRegimesFromDom();
+    const it = state.regimes[regimeIdx].recPortfolio[itemIdx];
+    it.subFilter = newSubIdx;
+    const firstMatchIdx = state.products.findIndex(p => newSubIdx === -1 || p.subIdx === newSubIdx);
+    if (firstMatchIdx >= 0) {
+      it.name = state.products[firstMatchIdx].name;
+      it.subIdx = state.products[firstMatchIdx].subIdx;
+    }
+    renderAdminForm();
+  }
+
+  function onAdminRecProdChange(regimeIdx, itemIdx, newProdIdx) {
+    syncAdminRegimesFromDom();
+    const it = state.regimes[regimeIdx].recPortfolio[itemIdx];
+    const p = state.products[newProdIdx];
+    if (p) {
+      it.name = p.name;
+      it.subIdx = p.subIdx;
+    }
+    renderAdminForm();
+  }
+
+  function renderAdminForm() {
+    document.getElementById('adminRegimeBox').innerHTML = state.regimes.map((r, i) => {
+      const list = r.recPortfolio || [];
+      const rowsHtml = list.map((it, j) => {
+        const matchedProdIdx = state.products.findIndex(p => p.name === it.name);
+        const fallbackProdIdx = matchedProdIdx >= 0 ? matchedProdIdx : 0;
+        const prodSub = state.products[fallbackProdIdx] ? state.products[fallbackProdIdx].subIdx : (Number.isFinite(it.subIdx) ? it.subIdx : 9);
+        const curSubFilter = Number.isFinite(it.subFilter) ? it.subFilter : prodSub;
+
+        const filteredProds = state.products
+          .map((p, gIdx) => ({ ...p, gIdx }))
+          .filter(p => curSubFilter === -1 || p.subIdx === curSubFilter);
+
+        const activeProdIdx = filteredProds.some(fp => fp.gIdx === fallbackProdIdx)
+          ? fallbackProdIdx
+          : (filteredProds.length ? filteredProds[0].gIdx : 0);
+
+        return `
+          <div class="adm-rec-card">
+            <select class="sub-filter-sel" id="arr-sub-${i}-${j}" onchange="onAdminRecSubChange(${i},${j},parseInt(this.value,10))">
+              <option value="-1" ${curSubFilter === -1 ? 'selected' : ''}>전체 자산군 (${state.products.length}종)</option>
+              ${SUB_META.map((sm, sIdx) => {
+                const cnt = state.products.filter(p => p.subIdx === sIdx).length;
+                if (!cnt) return '';
+                return `<option value="${sIdx}" ${curSubFilter === sIdx ? 'selected' : ''}>${sm.sub} (${cnt})</option>`;
+              }).join('')}
+            </select>
+            <div class="adm-rec-bottom">
+              <select id="arr-prod-${i}-${j}" onchange="onAdminRecProdChange(${i},${j},parseInt(this.value,10))">
+                ${filteredProds.map(fp => `
+                  <option value="${fp.gIdx}" ${activeProdIdx === fp.gIdx ? 'selected' : ''}>${fp.name}</option>
+                `).join('')}
+              </select>
+              <input type="number" min="0" max="100" id="arr-w-${i}-${j}" value="${it.weight}" placeholder="비중%"
+                oninput="updateAdminRegimeSumLive(${i})" />
+              <button type="button" class="btn-remove" style="width:30px; height:36px;" data-click="removeRecItem(${i},${j})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="adm-group">
+          <div style="display:grid; grid-template-columns: 52px 1fr; gap:6px; margin-bottom:6px;">
+            <input type="text" id="ar-ico-${i}" value="${r.ico || '📊'}" placeholder="아이콘" />
+            <input type="text" id="ar-name-${i}" value="${r.name}" placeholder="국면명" />
+          </div>
+          <input type="text" id="ar-desc-${i}" value="${r.desc}" placeholder="국면 설명" />
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--primary-dark);">추천 포트폴리오 (세부자산군 · 상품 드롭다운 · 비중%)</span>
+            <button type="button" class="small-nav-btn" style="padding:4px 8px; font-size:11px;" data-click="addRecItem(${i})">+ 항목</button>
+          </div>
+          ${rowsHtml}
+          ${getAdminRecSumText(i)}
+        </div>
+      `;
+    }).join('');
+
+    renderAdminProducts();
+  }
+
+  function addRecItem(regimeIdx) {
+    syncAdminRegimesFromDom();
+    const defSub = 9;
+    const firstIdx = state.products.findIndex(p => p.subIdx === defSub);
+    const firstProd = firstIdx >= 0 ? state.products[firstIdx] : state.products[0];
+    state.regimes[regimeIdx].recPortfolio.push({
+      name: firstProd ? firstProd.name : '',
+      weight: 0,
+      subIdx: firstProd ? firstProd.subIdx : defSub,
+      subFilter: defSub
+    });
+    renderAdminForm();
+  }
+
+  function removeRecItem(regimeIdx, itemIdx) {
+    syncAdminRegimesFromDom();
+    state.regimes[regimeIdx].recPortfolio.splice(itemIdx, 1);
+    renderAdminForm();
+  }
+
+  function renderAdminProducts() {
+    const previewList = state.products.slice(0, 30);
+    document.getElementById('adminProductBox').innerHTML = previewList.map((p, i) => `
+      <div class="adm-prod-card">
+        <div class="entry-filter-row" style="margin-bottom:6px;">
+          <input type="text" id="ap-name-${i}" value="${p.name}" placeholder="판매상품명" />
+          <button type="button" class="btn-remove" data-click="removeAdminProduct(${i})">✕</button>
+        </div>
+        <select id="ap-sub-${i}">
+          ${SUB_META.map((sm, sIdx) => `<option value="${sIdx}" ${p.subIdx === sIdx ? 'selected' : ''}>${sm.sub} (기본 ${sm.baseRet}%/${sm.baseVol}%)</option>`).join('')}
+        </select>
+      </div>
+    `).join('') + (state.products.length > 30
+      ? `<div style="font-size:11.5px; color:var(--text-sub); text-align:center; padding:6px;">상위 30개 표시 중 · 전체 ${state.products.length}개 상품이 4장 필터 드롭다운에 연동되어 있습니다.</div>`
+      : '');
+  }
+
+  function syncAdminProducts() {
+    const limit = Math.min(30, state.products.length);
+    for (let i = 0; i < limit; i++) {
+      const el = document.getElementById(`ap-name-${i}`);
+      const sel = document.getElementById(`ap-sub-${i}`);
+      if (el && sel) {
+        state.products[i].name = el.value.trim();
+        state.products[i].subIdx = parseInt(sel.value, 10) || 0;
+      }
+    }
+  }
+
+  function addAdminProduct() {
+    syncAdminProducts();
+    state.products.unshift({ name: '', subIdx: 8 });
+    renderAdminProducts();
+  }
+
+  function removeAdminProduct(idx) {
+    syncAdminProducts();
+    state.products.splice(idx, 1);
+    renderAdminProducts();
+  }
+
+  function saveAdmin() {
+    syncAdminRegimesFromDom();
+    for (let i = 0; i < state.regimes.length; i++) {
+      const r = state.regimes[i];
+      const cleaned = (r.recPortfolio || []).filter(it => it.name.length > 0 && (parseFloat(it.weight) || 0) > 0);
+      const sum = cleaned.reduce((acc, it) => acc + (parseFloat(it.weight) || 0), 0);
+      if (Math.abs(sum - 100) > 0.01) {
+        alert(`"${r.name}" 추천 포트폴리오 비중 합계가 ${sum}%입니다. 합계 100%로 맞춰주세요.`);
+        return;
+      }
+      r.recPortfolio = cleaned;
+    }
+
+    syncAdminProducts();
+    state.products = state.products.filter(p => p.name.length > 0);
+
+    safeStorageSet('iaa_regimes_v6', JSON.stringify(state.regimes));
+    safeStorageSet('iaa_products_v6', JSON.stringify(state.products));
+
+    closeAdmin();
+    alert('설정이 저장되었습니다.');
+  }
+
+  function resetAdmin() {
+    state.regimes = JSON.parse(JSON.stringify(DEFAULT_REGIMES));
+    state.products = buildInitialProducts();
+    state.selectedRegimeId = 1;
+    safeStorageRemove('iaa_regimes_v6');
+    safeStorageRemove('iaa_products_v6');
+    renderAdminForm();
+  }
+
+  (function enableSafeSwipe() {
+    const frame = document.getElementById('mobileFrame');
+    let startX = 0;
+    let startY = 0;
+    let blockedByControl = false;
+
+    frame.addEventListener('touchstart', (e) => {
+      if (
+        document.getElementById('adminModal').classList.contains('open') ||
+        document.getElementById('recDetailModal').classList.contains('open')
+      ) {
+        blockedByControl = true;
+        return;
+      }
+      const targetTag = (e.target.tagName || '').toLowerCase();
+      blockedByControl = ['input', 'select', 'textarea', 'button'].includes(targetTag);
+      if (blockedByControl) return;
+
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+    }, { passive: true });
+
+    frame.addEventListener('touchend', (e) => {
+      if (blockedByControl) {
+        blockedByControl = false;
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && state.page < TOTAL_PAGES) {
+          if (state.page === 4) goPage5Check();
+          else goPage(state.page + 1);
+        } else if (dx > 0 && state.page > 1) {
+          goPage(state.page - 1);
+        }
+      }
+    }, { passive: true });
+  })();
+
+
+  (function enableDelegatedActions() {
+    function runExpr(expr, el) {
+      if (!expr) return;
+      const fn = new Function('el', 'event', 'with (window) { ' + expr + ' }');
+      fn.call(el, el, window.event);
+    }
+
+    document.addEventListener('click', function(e) {
+      const target = e.target.closest('[data-click]');
+      if (!target) return;
+      const expr = target.getAttribute('data-click');
+      try {
+        runExpr(expr, target);
+      } catch (err) {
+        console.error('Action error:', expr, err);
+      }
+    });
+  })();
+
+  goPage(1);
+</script>
+</body>
+</html>
