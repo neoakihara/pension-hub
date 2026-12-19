@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+ <title>Logic & View 스킬향상</title>
+ <style>
+ :root {
+ --primary: #008485;
+ --primary-dark: #006667;
+ --accent: #e60012;
+ --gold: #d97706;
+ --gold-bg: #fffbeb;
+ --bg: #f4f6f9;
+ --card-bg: #ffffff;
+ --text-main: #1e293b;
+ --text-sub: #64748b;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+ body { background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+ .container { width: 100%; max-width: 440px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; min-height: 580px; }
+ 
+ .header { background: var(--primary); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+ .header-title { font-size: 16px; font-weight: 700; }
+ .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+ .progress-wrap { width: 100%; height: 6px; background: #e2e8f0; }
+ .progress-bar { height: 100%; background: #00b2b3; width: 0%; transition: width 0.3s ease; }
+
+ /* Pure CSS Screen Control for iOS Safari / QuickLook Compatibility */
+ input[type="radio"].screen-nav { display: none; }
+ .screen { display: none; padding: 24px 20px; flex: 1; flex-direction: column; justify-content: space-between; }
+
+ #nav-0:checked ~ .container #scr-0 { display: flex; }
+ #nav-1:checked ~ .container #scr-1 { display: flex; }
+ #nav-2:checked ~ .container #scr-2 { display: flex; }
+ #nav-3:checked ~ .container #scr-3 { display: flex; }
+ #nav-4:checked ~ .container #scr-4 { display: flex; }
+ #nav-5:checked ~ .container #scr-5 { display: flex; }
+
+ #nav-0:checked ~ .container .progress-bar { width: 0%; }
+ #nav-1:checked ~ .container .progress-bar { width: 20%; }
+ #nav-2:checked ~ .container .progress-bar { width: 40%; }
+ #nav-3:checked ~ .container .progress-bar { width: 60%; }
+ #nav-4:checked ~ .container .progress-bar { width: 80%; }
+ #nav-5:checked ~ .container .progress-bar { width: 100%; background: #f59e0b; }
+
+ .step-tag { display: inline-block; background: #e6f4f4; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+ .q-title { font-size: 20px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; word-break: keep-all; }
+ .scenario-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 14px; border-radius: 8px; font-size: 14px; line-height: 1.55; color: #334155; margin-bottom: 16px; word-break: keep-all; }
+ .chain-box { background: #f1f5f9; padding: 12px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 16px; line-height: 1.6; }
+ .chain-blank { color: var(--accent); background: #fee2e2; padding: 2px 6px; border-radius: 4px; }
+
+ /* Hana Bank Official CI Lockup */
+ .hana-ci-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 12px; margin-bottom: 12px; }
+ .hana-ci-img { height: 24px; width: auto; display: block; object-fit: contain; }
+ .hana-ci-text { font-size: 18px; font-weight: 800; color: #008485; letter-spacing: -0.6px; line-height: 1; }
+
+ /* Pure CSS Quiz Selection & Feedback */
+ input[type="radio"].q-opt { display: none; }
+ .options { display: flex; flex-direction: column; gap: 10px; }
+ .opt-label { display: block; width: 100%; text-align: left; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; line-height: 1.4; word-break: keep-all; }
+
+ /* Question 1 Logic (Correct: q1-2) */
+ #q1-1:checked ~ .container #scr-1 .options label[for="q1-1"],
+ #q1-3:checked ~ .container #scr-1 .options label[for="q1-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+ #q1-2:checked ~ .container #scr-1 .options label[for="q1-2"],
+ #q1-1:checked ~ .container #scr-1 .options label[for="q1-2"],
+ #q1-3:checked ~ .container #scr-1 .options label[for="q1-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+ #q1-2:checked ~ .container #scr-1 .fb-ok { display: block; }
+ #q1-1:checked ~ .container #scr-1 .fb-no,
+ #q1-3:checked ~ .container #scr-1 .fb-no { display: block; }
+ #q1-1:checked ~ .container #scr-1 .next-wrap,
+ #q1-2:checked ~ .container #scr-1 .next-wrap,
+ #q1-3:checked ~ .container #scr-1 .next-wrap { display: block; }
+
+ /* Question 2 Logic (Correct: q2-1) */
+ #q2-2:checked ~ .container #scr-2 .options label[for="q2-2"],
+ #q2-3:checked ~ .container #scr-2 .options label[for="q2-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+ #q2-1:checked ~ .container #scr-2 .options label[for="q2-1"],
+ #q2-2:checked ~ .container #scr-2 .options label[for="q2-1"],
+ #q2-3:checked ~ .container #scr-2 .options label[for="q2-1"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+ #q2-1:checked ~ .container #scr-2 .fb-ok { display: block; }
+ #q2-2:checked ~ .container #scr-2 .fb-no,
+ #q2-3:checked ~ .container #scr-2 .fb-no { display: block; }
+ #q2-1:checked ~ .container #scr-2 .next-wrap,
+ #q2-2:checked ~ .container #scr-2 .next-wrap,
+ #q2-3:checked ~ .container #scr-2 .next-wrap { display: block; }
+
+ /* Question 3 Logic (Correct: q3-2) */
+ #q3-1:checked ~ .container #scr-3 .options label[for="q3-1"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+ #q3-2:checked ~ .container #scr-3 .options label[for="q3-2"],
+ #q3-1:checked ~ .container #scr-3 .options label[for="q3-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+ #q3-2:checked ~ .container #scr-3 .fb-ok { display: block; }
+ #q3-1:checked ~ .container #scr-3 .fb-no { display: block; }
+ #q3-1:checked ~ .container #scr-3 .next-wrap,
+ #q3-2:checked ~ .container #scr-3 .next-wrap { display: block; }
+
+ /* Question 4 Logic (Correct: q4-2) */
+ #q4-1:checked ~ .container #scr-4 .options label[for="q4-1"],
+ #q4-3:checked ~ .container #scr-4 .options label[for="q4-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+ #q4-2:checked ~ .container #scr-4 .options label[for="q4-2"],
+ #q4-1:checked ~ .container #scr-4 .options label[for="q4-2"],
+ #q4-3:checked ~ .container #scr-4 .options label[for="q4-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+ #q4-2:checked ~ .container #scr-4 .fb-ok { display: block; }
+ #q4-1:checked ~ .container #scr-4 .fb-no,
+ #q4-3:checked ~ .container #scr-4 .fb-no { display: block; }
+ #q4-1:checked ~ .container #scr-4 .next-wrap,
+ #q4-2:checked ~ .container #scr-4 .next-wrap,
+ #q4-3:checked ~ .container #scr-4 .next-wrap { display: block; }
+
+ .feedback { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+ .fb-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+ .fb-no { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+ .next-wrap { display: none; margin-top: 16px; }
+ .btn-main { display: block; width: 100%; text-align: center; padding: 16px; background: var(--primary); color: #fff; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+ .btn-reset { display: block; width: 100%; text-align: center; padding: 16px; background: #1e293b; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; }
+ .btn-reward { display: block; width: 100%; text-align: center; padding: 17px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; border-radius: 12px; font-size: 16.5px; font-weight: 800; cursor: pointer; margin-top: 16px; box-shadow: 0 6px 15px rgba(217, 119, 0, 0.35); }
+
+ .center-box { text-align: center; padding: 10px 0; }
+ .emoji-hero { font-size: 46px; margin-bottom: 10px; }
+
+ /* Dynamic Rank Banners (Default: Tier 0/1 Beginner) */
+ .rank-card { display: none; padding: 20px 18px; border-radius: 16px; text-align: center; margin-bottom: 18px; color: #fff; }
+ .rank-crown { font-size: 42px; margin-bottom: 6px; display: block; }
+ .rank-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+ .rank-title { font-size: 20px; font-weight: 800; line-height: 1.35; }
+ .rank-sub { font-size: 13px; opacity: 0.92; margin-top: 5px; word-break: keep-all; }
+
+ /* Tier 0/1: 0~1 Correct */
+ .tier-beginner { display: block; background: linear-gradient(135deg, #64748b 0%, #475569 100%); box-shadow: 0 8px 20px rgba(71, 85, 105, 0.25); }
+ .tier-beginner .rank-badge { background: #e2e8f0; color: #334155; }
+
+ /* Tier 2: 2 Correct (50%) */
+ .tier-junior { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
+ .tier-junior .rank-badge { background: #bae6fd; color: #0c4a6e; }
+
+ /* Tier 3: 3 Correct (75%) */
+ .tier-senior { background: linear-gradient(135deg, #008485 0%, #005f60 100%); box-shadow: 0 8px 20px rgba(0, 132, 133, 0.25); }
+ .tier-senior .rank-badge { background: #99f6e4; color: #134e4a; }
+
+ /* Tier 4: 4 Correct (100%) */
+ .tier-master { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32); }
+ .tier-master .rank-badge { background: #fef08a; color: #713f12; }
+
+ /* Pure CSS Score Calculation Logic (Correct Answers: q1-2, q2-1, q3-2, q4-2) */
+ #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-beginner,
+ #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+ #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner { display: none; }
+
+ #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-junior,
+ #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+ #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: block; }
+
+ #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+ #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+ #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: none; }
+
+ #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-senior,
+ #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+ #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: block; }
+
+ #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: none; }
+ #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-master { display: block; }
+
+ .weapon-box { background: var(--gold-bg); border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; position: relative; }
+ .weapon-header { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: #b45309; margin-bottom: 10px; }
+ .weapon-text { font-size: 14.5px; font-weight: 600; line-height: 1.65; color: #1e293b; background: #ffffff; padding: 14px; border-radius: 10px; border: 1px dashed #fbbf24; word-break: keep-all; }
+
+ .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+ .summary-table th { background: #f1f5f9; color: #334155; padding: 9px 10px; text-align: left; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+ .summary-table td { padding: 9px 10px; color: #334155; border-bottom: 1px solid #f1f5f9; line-height: 1.4; }
+ .tag-good { color: #008485; font-weight: 700; }
+
+ .footer-dept { text-align: center; font-size: 11.5px; color: #94a3b8; padding: 10px 0 14px; font-weight: 600; }
+ </style>
+</head>
+<body>
+
+<form id="quiz-form" style="width:100%; display:flex; justify-content:center;">
+ <!-- Screen Navigation Radios -->
+ <input type="radio" name="nav" id="nav-0" class="screen-nav" checked>
+ <input type="radio" name="nav" id="nav-1" class="screen-nav">
+ <input type="radio" name="nav" id="nav-2" class="screen-nav">
+ <input type="radio" name="nav" id="nav-3" class="screen-nav">
+ <input type="radio" name="nav" id="nav-4" class="screen-nav">
+ <input type="radio" name="nav" id="nav-5" class="screen-nav">
+
+ <!-- Quiz Answer Radios -->
+ <input type="radio" name="q1" id="q1-1" class="q-opt">
+ <input type="radio" name="q1" id="q1-2" class="q-opt">
+ <input type="radio" name="q1" id="q1-3" class="q-opt">
+
+ <input type="radio" name="q2" id="q2-1" class="q-opt">
+ <input type="radio" name="q2" id="q2-2" class="q-opt">
+ <input type="radio" name="q2" id="q2-3" class="q-opt">
+
+ <input type="radio" name="q3" id="q3-1" class="q-opt">
+ <input type="radio" name="q3" id="q3-2" class="q-opt">
+
+ <input type="radio" name="q4" id="q4-1" class="q-opt">
+ <input type="radio" name="q4" id="q4-2" class="q-opt">
+ <input type="radio" name="q4" id="q4-3" class="q-opt">
+
+ <div class="container">
+ <div class="header">
+ <div class="header-title">Logic & View 스킬향상</div>
+ <div class="badge">퇴직연금관리부</div>
+ </div>
+ <div class="progress-wrap"><div class="progress-bar"></div></div>
+
+ <!-- 0. 인트로 -->
+ <div class="screen" id="scr-0">
+ <div class="center-box">
+ <!-- 하나은행 공식 CI 심볼 이미지 (Base64 내장) + 로고타이프 -->
+ <div>
+ <div class="hana-ci-wrap">
+ <img src="data:image/png;base64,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" alt="하나은행 CI" class="hana-ci-img">
+ <span class="hana-ci-text">하나은행</span>
+ </div>
+ </div>
+ <div class="emoji-hero">📊</div>
+ <div class="step-tag">EPISODE 03 · 소요시간 1분</div>
+ <h1 class="q-title" style="font-size:22px;">반도체 지표의 역설 해독하기:<br>현물가·인덱스·공급과잉의 3중주</h1>
+ <p style="font-size:14px; color:var(--text-sub); line-height:1.6; margin-top:10px; word-break:keep-all;">
+ 주가 등락이나 매수·매도 결론에서 벗어나,<br>
+ 반도체 인덱스 지표(필라델피아 지수 vs 현물가)의<br>
+ 작동 원리와 공급과잉 판별 기준(Logic)을 익혀보세요.<br><br>
+ 미션을 완료하면 <b>정답 개수별 등급 인증</b>과 함께<br><b>지표 해석 프레임워크와 시그널 체크표</b>가 열립니다!
+ </p>
+ </div>
+ <label for="nav-1" class="btn-main">미션 시작하기 🚀</label>
+ </div>
+
+ <!-- 1. 문제 1 -->
+ <div class="screen" id="scr-1">
+ <div>
+ <div class="step-tag">STEP 1 / 4 · 가격 지표의 괴리 이해</div>
+ <h2 class="q-title">낸드 현물가 20% 급락에도 제조사 판가(ASP)가 오르는 구조적 이유는?</h2>
+ <div class="scenario-box">
+ 트렌드포스 기준 512GB 낸드 현물가는 전주 대비 20.46% 급락했지만, 제조사의 4분기 평균판매가격(ASP)은 상승이 전망됩니다. 두 가격 지표가 반대로 움직이는 핵심 메커니즘은 무엇일까요?
+ </div>
+
+ <div class="options">
+ <label for="q1-1" class="opt-label">① 현물시장은 기업용 서버 거래 비중이 90% 이상이라 변동성이 커서</label>
+ <label for="q1-2" class="opt-label">② 현물가는 유통망 재고·범용 수급을 반영하고, 제조사 실적은 장기공급계약과 AI 서버용 계약가가 좌우해서</label>
+ <label for="q1-3" class="opt-label">③ 현물가격이 하락하면 모든 장기공급계약 단가도 즉시 동일 비율로 인하되어서</label>
+ </div>
+
+ <div class="feedback fb-ok">✅ 정확합니다! 현물가격은 PC·스마트폰용 범용 제품과 유통업체 재고 처분의 영향을 크게 받는 반면, 제조사 실제 매출은 분기 단위 장기공급계약(B2B)과 AI 데이터센터용 SSD 계약가가 결정합니다.</div>
+ <div class="feedback fb-no">❌ 다시 짚어볼까요? 현물시장은 전체 거래의 일부인 유통·범용 물량의 단기 수급을 보여주며, 제조사 ASP는 이미 체결된 장기공급계약과 고부가 AI 서버 수요가 방어합니다.</div>
+ <div class="next-wrap"><label for="nav-2" class="btn-main">다음 단계로 👉</label></div>
+ </div>
+ </div>
+
+ <!-- 2. 문제 2 -->
+ <div class="screen" id="scr-2">
+ <div>
+ <div class="step-tag">STEP 2 / 4 · LOGIC 체인 완성 (지표 전이 경로)</div>
+ <h2 class="q-title">단기 현물가 약세가 '구조적 공급과잉'으로 번지는 조건!</h2>
+ <div class="scenario-box">
+ 현물가 하락이 일시적 유통 재고 조정을 넘어 제조사 실적 악화(진짜 공급과잉)로 전이되려면 반드시 거쳐야 하는 논리적 연결고리(Logic)가 있습니다. 빈칸을 완성하세요.
+ </div>
+ <div class="chain-box">
+ [범용 현물가 하락] ➔ <span class="chain-blank">( A )</span> ➔ <span class="chain-blank">( B )</span> ➔ [제조사 ASP·이익률 꺾임]
+ </div>
+
+ <div class="options">
+ <label for="q2-1" class="opt-label">① A: 전방 CapEx(설비투자) 축소 / B: 장기공급계약 단가 재협상·하락 전이</label>
+ <label for="q2-2" class="opt-label">② A: 유통업체 재고 소진 완료 / B: AI 서버용 기업용 SSD 출하량 사상 최고치</label>
+ <label for="q2-3" class="opt-label">③ A: 필라델피아 반도체지수 반등 / B: 내년 생산능력의 장기계약 배정 확대</label>
+ </div>
+
+ <div class="feedback fb-ok">✅ 완벽한 논리입니다! 현물가 약세가 진짜 공급과잉이 되려면 ① 빅테크의 데이터센터 CapEx 축소가 확인되고, ② 그 여파가 B2B 장기공급계약 단가 하락으로 전이되어야 합니다.</div>
+ <div class="feedback fb-no">❌ 반대 방향입니다! 단순 유통 재고 출회만으로는 공급과잉이라 단정할 수 없으며, 전방 기업의 설비투자(CapEx) 둔화와 장기계약 단가 하락 전이가 동반되어야 구조적 하락 사이클이 됩니다.</div>
+ <div class="next-wrap"><label for="nav-3" class="btn-main">다음 단계로 👉</label></div>
+ </div>
+ </div>
+
+ <!-- 3. 문제 3 -->
+ <div class="screen" id="scr-3">
+ <div>
+ <div class="step-tag">STEP 3 / 4 · VIEW 도출 (지수 디커플링 해석)</div>
+ <h2 class="q-title">美 필라델피아 지수(+4.24%) vs 국내 메모리주 급락, 지표 해석법은?</h2>
+ <div class="scenario-box">
+ 미국 필라델피아 반도체지수(SOX)는 4.24% 반등했으나 국내 메모리 대형주는 급락하며 엇갈린 흐름을 보였습니다. 인덱스 구성과 업황 민감도 측면에서 올바른 해석(View)은?
+ </div>
+
+ <div class="options">
+ <label for="q3-1" class="opt-label">A. 미국 반도체지수와 국내 반도체주는 구성 종목이 100% 동일하므로 시차만 있을 뿐 항상 같은 폭으로 움직인다</label>
+ <label for="q3-2" class="opt-label">B. 미국 지수는 팹리스·장비 비중이 높고, 국내는 범용 메모리 현물가와 글로벌 수급·유동성 변수에 더 민감하게 반응한다</label>
+ </div>
+
+ <div class="feedback fb-ok">✅ 정답입니다! 필라델피아 지수는 엔비디아·브로드컴 등 비메모리(팹리스)·장비주 비중이 높아 AI 투자심리에 먼저 반응하는 반면, 국내는 메모리 비중이 절대적이라 현물가·환율·외국인 수급 노이즈가 크게 투영됩니다.</div>
+ <div class="feedback fb-no">❌ 주의하세요! 미국 반도체지수는 비메모리·설계·장비 중심이고 한국은 메모리 제조 중심이므로, 두 지표 간 괴리가 발생할 때는 '비메모리 AI 수요'와 '메모리 재고 사이클'을 분리해서 읽어야 합니다.</div>
+ <div class="next-wrap"><label for="nav-4" class="btn-main">마지막 지표 검증 미션 👉</label></div>
+ </div>
+ </div>
+
+ <!-- 4. 문제 4 -->
+ <div class="screen" id="scr-4">
+ <div>
+ <div class="step-tag">STEP 4 / 4 · 선행 지표 검증 프레임워크</div>
+ <h2 class="q-title">실질적인 'AI 수요 둔화·공급과잉' 여부를 판별하는 핵심 체크포인트는?</h2>
+ <div class="scenario-box">
+ 언론의 '현물가 하락' 헤드라인이나 단기 주가 등락에 흔들리지 않고, 반도체 사이클의 훼손 여부를 객관적으로 판단하기 위해 가장 먼저 확인해야 할 데이터 조합은 무엇일까요?
+ </div>
+
+ <div class="options">
+ <label for="q4-1" class="opt-label">① 일간 PC용 낸드 현물가격 등락률과 당일 개인투자자 순매수 규모</label>
+ <label for="q4-2" class="opt-label">② 빅테크(오라클 등)의 데이터센터 CapEx 가이던스, 대만 서버 ODM 매출 추이, 제조사(마이크론 등)의 계약가·출하 전망</label>
+ <label for="q4-3" class="opt-label">③ 스마트폰 신제품 출시일과 국내 증권사 목표주가 평균치</label>
+ </div>
+
+ <div class="feedback fb-ok">✅ 완벽한 지표 판별력입니다! 공급과잉 여부는 후행적·지엽적인 현물가가 아니라, ① 전방 고객사의 설비투자(CapEx) 유지 여부, ② 서버 ODM 실제 출하(매출), ③ 메모리 제조사의 계약가(ASP) 가이던스라는 3대 선행 지표로 검증해야 합니다.</div>
+ <div class="feedback fb-no">❌ 일간 현물가나 수급은 노이즈가 큽니다. 구조적 공급과잉을 판별하려면 '고객사의 CapEx 계획(오라클 등)', '서버 공급망 매출(대만 ODM)', '제조사의 계약가·출하 전망(마이크론 등)'을 교차 검증해야 합니다.</div>
+ <div class="next-wrap"><label for="nav-5" class="btn-reward">🎁 미션 완료! 지표 해석 프레임워크 열기</label></div>
+ </div>
+ </div>
+
+ <!-- 5. 전용 보상 및 등급별 인증 화면 -->
+ <div class="screen" id="scr-5">
+ <div>
+ <!-- 등급 1: 0~1개 정답 -->
+ <div class="rank-card tier-beginner">
+ <span class="rank-crown">🌱</span>
+ <div class="rank-badge">정답 1개 이하 · 25% 이하 달성</div>
+ <div class="rank-title">반도체 지표 입문자</div>
+ <div class="rank-sub">현물가와 계약가의 차이를 먼저 익힌 뒤, 만점 분석가에 다시 도전해 보세요!</div>
+ </div>
+
+ <!-- 등급 2: 2개 정답 -->
+ <div class="rank-card tier-junior">
+ <span class="rank-crown">🥈</span>
+ <div class="rank-badge">정답 2 / 4개 · 50% 달성</div>
+ <div class="rank-title">주니어 사이클 분석가</div>
+ <div class="rank-sub">절반의 지표 메커니즘을 포착했습니다! 한 번 더 도전해 시니어 등급을 노려보세요.</div>
+ </div>
+
+ <!-- 등급 3: 3개 정답 -->
+ <div class="rank-card tier-senior">
+ <span class="rank-crown">🥇</span>
+ <div class="rank-badge">정답 3 / 4개 · 75% 달성</div>
+ <div class="rank-title">시니어 섹터 애널리스트</div>
+ <div class="rank-sub">탄탄한 논리로 지표의 괴리를 읽어냈습니다! 한 문제만 더 맞히면 최고 등급입니다.</div>
+ </div>
+
+ <!-- 등급 4: 4개 모두 정답 -->
+ <div class="rank-card tier-master">
+ <span class="rank-crown">🏆</span>
+ <div class="rank-badge">ALL CLEAR · 4 / 4개 (100% 달성)</div>
+ <div class="rank-title">수석 반도체 사이클 전략가!</div>
+ <div class="rank-sub">노이즈와 펀더멘털을 완벽히 분리해 냈습니다! 지표 판별 프레임워크가 열렸습니다.</div>
+ </div>
+
+ <div class="weapon-box">
+ <div class="weapon-header">🧠 [핵심 인사이트] 반도체 지표를 읽는 3원칙</div>
+ <div class="weapon-text">
+ <b>1. 현물가 ≠ 계약가:</b> 현물가는 유통·범용 재고의 단기 체온계일 뿐, 제조사 실적은 B2B 장기공급계약과 AI 서버용 SSD 판가가 결정합니다.<br><br>
+ <b>2. SOX ≠ 국내 메모리:</b> 美 반도체지수는 팹리스·장비 비중이 높고, 국내는 메모리 비중이 높아 단기 수급·현물가 노이즈에 더 민감합니다.<br><br>
+ <b>3. 진짜 공급과잉 판별법:</b> 현물가 하락이 전방 빅테크의 CapEx 축소와 장기계약 단가 인하로 전이될 때 비로소 구조적 공급과잉이 시작됩니다.
+ </div>
+ </div>
+
+ <div style="font-size:13.5px; font-weight:800; color:#1e293b; margin-top:14px; margin-bottom:4px;">📌 [지표 체크표] 노이즈 vs 펀더멘털 판별 기준</div>
+ <table class="summary-table">
+ <tr>
+ <th style="width:30%;">판별 지표</th>
+ <th>체크 포인트 및 해석 기준</th>
+ </tr>
+ <tr>
+ <td><b>메모리 현물가</b></td>
+ <td>PC·모바일 유통 재고 반영 (단기 심리·노이즈 지표)</td>
+ </tr>
+ <tr>
+ <td><b>제조사 ASP·계약</b></td>
+ <td>장기공급계약 비중 및 AI 서버용 SSD 판가 추이</td>
+ </tr>
+ <tr>
+ <td><span class="tag-good">공급과잉 선행지표</span></td>
+ <td><span class="tag-good">빅테크 CapEx 가이던스 · 대만 서버 ODM 매출</span> 유지 여부</td>
+ </tr>
+ </table>
+ </div>
+
+ <!-- Native HTML Form Reset Button: Clears all selected answers and returns to nav-0 -->
+ <button type="reset" class="btn-reset">🔄 처음부터 다시 도전하기</button>
+ </div>
+ 
+ <div class="footer-dept">하나은행 퇴직연금관리부 · Logic & View</div>
+ </div>
+</form>
+
+  <a href="../index.html"
+     style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:rgba(15,41,66,0.92);color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.22);backdrop-filter:blur(6px);">
+    ← Hub 홈
+  </a>
+</body>
+</html>

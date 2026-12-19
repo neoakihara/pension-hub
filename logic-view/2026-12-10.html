@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Logic & View 스킬향상</title>
+  <style>
+    :root {
+      --primary: #008485;
+      --primary-dark: #006667;
+      --accent: #e60012;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .container { width: 100%; max-width: 440px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; min-height: 580px; }
+    
+    .header { background: var(--primary); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .header-title { font-size: 16px; font-weight: 700; }
+    .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .progress-wrap { width: 100%; height: 6px; background: #e2e8f0; }
+    .progress-bar { height: 100%; background: #00b2b3; width: 0%; transition: width 0.3s ease; }
+
+    /* Pure CSS Screen Control for iOS Safari / QuickLook Compatibility */
+    input[type="radio"].screen-nav { display: none; }
+    .screen { display: none; padding: 24px 20px; flex: 1; flex-direction: column; justify-content: space-between; }
+
+    #nav-0:checked ~ .container #scr-0 { display: flex; }
+    #nav-1:checked ~ .container #scr-1 { display: flex; }
+    #nav-2:checked ~ .container #scr-2 { display: flex; }
+    #nav-3:checked ~ .container #scr-3 { display: flex; }
+    #nav-4:checked ~ .container #scr-4 { display: flex; }
+    #nav-5:checked ~ .container #scr-5 { display: flex; }
+
+    #nav-0:checked ~ .container .progress-bar { width: 0%; }
+    #nav-1:checked ~ .container .progress-bar { width: 20%; }
+    #nav-2:checked ~ .container .progress-bar { width: 40%; }
+    #nav-3:checked ~ .container .progress-bar { width: 60%; }
+    #nav-4:checked ~ .container .progress-bar { width: 80%; }
+    #nav-5:checked ~ .container .progress-bar { width: 100%; background: #f59e0b; }
+
+    .step-tag { display: inline-block; background: #e6f4f4; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .q-title { font-size: 20px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; word-break: keep-all; }
+    .scenario-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 14px; border-radius: 8px; font-size: 14px; line-height: 1.55; color: #334155; margin-bottom: 16px; word-break: keep-all; }
+    .chain-box { background: #f1f5f9; padding: 12px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 16px; line-height: 1.6; }
+    .chain-blank { color: var(--accent); background: #fee2e2; padding: 2px 6px; border-radius: 4px; }
+
+    /* Hana Bank Official CI Lockup */
+    .hana-ci-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 12px; margin-bottom: 12px; }
+    .hana-ci-img { height: 24px; width: auto; display: block; object-fit: contain; }
+    .hana-ci-text { font-size: 18px; font-weight: 800; color: #008485; letter-spacing: -0.6px; line-height: 1; }
+
+    /* Pure CSS Quiz Selection & Feedback */
+    input[type="radio"].q-opt { display: none; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-label { display: block; width: 100%; text-align: left; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; line-height: 1.4; word-break: keep-all; }
+
+    /* Question 1 Logic (Correct: q1-2) */
+    #q1-1:checked ~ .container #scr-1 .options label[for="q1-1"],
+    #q1-3:checked ~ .container #scr-1 .options label[for="q1-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q1-2:checked ~ .container #scr-1 .options label[for="q1-2"],
+    #q1-1:checked ~ .container #scr-1 .options label[for="q1-2"],
+    #q1-3:checked ~ .container #scr-1 .options label[for="q1-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q1-2:checked ~ .container #scr-1 .fb-ok { display: block; }
+    #q1-1:checked ~ .container #scr-1 .fb-no,
+    #q1-3:checked ~ .container #scr-1 .fb-no { display: block; }
+    #q1-1:checked ~ .container #scr-1 .next-wrap,
+    #q1-2:checked ~ .container #scr-1 .next-wrap,
+    #q1-3:checked ~ .container #scr-1 .next-wrap { display: block; }
+
+    /* Question 2 Logic (Correct: q2-1) */
+    #q2-2:checked ~ .container #scr-2 .options label[for="q2-2"],
+    #q2-3:checked ~ .container #scr-2 .options label[for="q2-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q2-1:checked ~ .container #scr-2 .options label[for="q2-1"],
+    #q2-2:checked ~ .container #scr-2 .options label[for="q2-1"],
+    #q2-3:checked ~ .container #scr-2 .options label[for="q2-1"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q2-1:checked ~ .container #scr-2 .fb-ok { display: block; }
+    #q2-2:checked ~ .container #scr-2 .fb-no,
+    #q2-3:checked ~ .container #scr-2 .fb-no { display: block; }
+    #q2-1:checked ~ .container #scr-2 .next-wrap,
+    #q2-2:checked ~ .container #scr-2 .next-wrap,
+    #q2-3:checked ~ .container #scr-2 .next-wrap { display: block; }
+
+    /* Question 3 Logic (Correct: q3-2) */
+    #q3-1:checked ~ .container #scr-3 .options label[for="q3-1"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q3-2:checked ~ .container #scr-3 .options label[for="q3-2"],
+    #q3-1:checked ~ .container #scr-3 .options label[for="q3-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q3-2:checked ~ .container #scr-3 .fb-ok { display: block; }
+    #q3-1:checked ~ .container #scr-3 .fb-no { display: block; }
+    #q3-1:checked ~ .container #scr-3 .next-wrap,
+    #q3-2:checked ~ .container #scr-3 .next-wrap { display: block; }
+
+    /* Question 4 Logic (Correct: q4-2) */
+    #q4-1:checked ~ .container #scr-4 .options label[for="q4-1"],
+    #q4-3:checked ~ .container #scr-4 .options label[for="q4-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q4-2:checked ~ .container #scr-4 .options label[for="q4-2"],
+    #q4-1:checked ~ .container #scr-4 .options label[for="q4-2"],
+    #q4-3:checked ~ .container #scr-4 .options label[for="q4-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q4-2:checked ~ .container #scr-4 .fb-ok { display: block; }
+    #q4-1:checked ~ .container #scr-4 .fb-no,
+    #q4-3:checked ~ .container #scr-4 .fb-no { display: block; }
+    #q4-1:checked ~ .container #scr-4 .next-wrap,
+    #q4-2:checked ~ .container #scr-4 .next-wrap,
+    #q4-3:checked ~ .container #scr-4 .next-wrap { display: block; }
+
+    .feedback { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+    .fb-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .fb-no { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .next-wrap { display: none; margin-top: 16px; }
+    .btn-main { display: block; width: 100%; text-align: center; padding: 16px; background: var(--primary); color: #fff; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+    .btn-reset { display: block; width: 100%; text-align: center; padding: 16px; background: #1e293b; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; }
+    .btn-reward { display: block; width: 100%; text-align: center; padding: 17px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; border-radius: 12px; font-size: 16.5px; font-weight: 800; cursor: pointer; margin-top: 16px; box-shadow: 0 6px 15px rgba(217, 119, 6, 0.35); }
+
+    .center-box { text-align: center; padding: 10px 0; }
+    .emoji-hero { font-size: 46px; margin-bottom: 10px; }
+
+    /* Dynamic Rank Banners (Default: Tier 0/1 Beginner) */
+    .rank-card { display: none; padding: 20px 18px; border-radius: 16px; text-align: center; margin-bottom: 18px; color: #fff; }
+    .rank-crown { font-size: 42px; margin-bottom: 6px; display: block; }
+    .rank-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+    .rank-title { font-size: 20px; font-weight: 800; line-height: 1.35; }
+    .rank-sub { font-size: 13px; opacity: 0.92; margin-top: 5px; word-break: keep-all; }
+
+    /* Tier 0/1: 0~1 Correct (Default visible unless higher tier matches) */
+    .tier-beginner { display: block; background: linear-gradient(135deg, #64748b 0%, #475569 100%); box-shadow: 0 8px 20px rgba(71, 85, 105, 0.25); }
+    .tier-beginner .rank-badge { background: #e2e8f0; color: #334155; }
+
+    /* Tier 2: 2 Correct (50%) */
+    .tier-junior { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
+    .tier-junior .rank-badge { background: #bae6fd; color: #0c4a6e; }
+
+    /* Tier 3: 3 Correct (75%) */
+    .tier-senior { background: linear-gradient(135deg, #008485 0%, #005f60 100%); box-shadow: 0 8px 20px rgba(0, 132, 133, 0.25); }
+    .tier-senior .rank-badge { background: #99f6e4; color: #134e4a; }
+
+    /* Tier 4: 4 Correct (100%) */
+    .tier-master { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32); }
+    .tier-master .rank-badge { background: #fef08a; color: #713f12; }
+
+    /* Pure CSS Score Calculation Logic (Correct Answers: q1-2, q2-1, q3-2, q4-2) */
+    #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-beginner,
+    #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+    #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+    #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+    #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+    #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner { display: none; }
+
+    #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: block; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: none; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-senior,
+    #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+    #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+    #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: block; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: none; }
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-master { display: block; }
+
+    .weapon-box { background: var(--gold-bg); border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; position: relative; }
+    .weapon-header { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: #b45309; margin-bottom: 10px; }
+    .weapon-text { font-size: 14.5px; font-weight: 600; line-height: 1.65; color: #1e293b; background: #ffffff; padding: 14px; border-radius: 10px; border: 1px dashed #fbbf24; word-break: keep-all; }
+
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .summary-table th { background: #f1f5f9; color: #334155; padding: 9px 10px; text-align: left; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+    .summary-table td { padding: 9px 10px; color: #334155; border-bottom: 1px solid #f1f5f9; line-height: 1.4; }
+    .tag-good { color: #008485; font-weight: 700; }
+
+    .footer-dept { text-align: center; font-size: 11.5px; color: #94a3b8; padding: 10px 0 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<form id="quiz-form" style="width:100%; display:flex; justify-content:center;">
+  <!-- Screen Navigation Radios -->
+  <input type="radio" name="nav" id="nav-0" class="screen-nav" checked>
+  <input type="radio" name="nav" id="nav-1" class="screen-nav">
+  <input type="radio" name="nav" id="nav-2" class="screen-nav">
+  <input type="radio" name="nav" id="nav-3" class="screen-nav">
+  <input type="radio" name="nav" id="nav-4" class="screen-nav">
+  <input type="radio" name="nav" id="nav-5" class="screen-nav">
+
+  <!-- Quiz Answer Radios -->
+  <input type="radio" name="q1" id="q1-1" class="q-opt">
+  <input type="radio" name="q1" id="q1-2" class="q-opt">
+  <input type="radio" name="q1" id="q1-3" class="q-opt">
+
+  <input type="radio" name="q2" id="q2-1" class="q-opt">
+  <input type="radio" name="q2" id="q2-2" class="q-opt">
+  <input type="radio" name="q2" id="q2-3" class="q-opt">
+
+  <input type="radio" name="q3" id="q3-1" class="q-opt">
+  <input type="radio" name="q3" id="q3-2" class="q-opt">
+
+  <input type="radio" name="q4" id="q4-1" class="q-opt">
+  <input type="radio" name="q4" id="q4-2" class="q-opt">
+  <input type="radio" name="q4" id="q4-3" class="q-opt">
+
+  <div class="container">
+    <div class="header">
+      <div class="header-title">Logic & View 스킬향상</div>
+      <div class="badge">퇴직연금관리부</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar"></div></div>
+
+    <!-- 0. 인트로 -->
+    <div class="screen" id="scr-0">
+      <div class="center-box">
+        <!-- 하나은행 공식 CI 심볼 이미지 (Base64 내장) + 로고타이프 -->
+        <div>
+          <div class="hana-ci-wrap">
+            <img src="data:image/png;base64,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" alt="하나은행 CI" class="hana-ci-img">
+            <span class="hana-ci-text">하나은행</span>
+          </div>
+        </div>
+        <div class="emoji-hero">🦅</div>
+        <div class="step-tag">EPISODE 01 · 소요시간 1분</div>
+        <h1 class="q-title" style="font-size:22px;">매파 본색 드러낸 워시 연준:<br>추가 인상 점도표와 11월 CPI</h1>
+        <p style="font-size:14px; color:var(--text-sub); line-height:1.6; margin-top:10px; word-break:keep-all;">
+          올해 마지막 FOMC의 매파적 점도표가 던진<br>
+          시그널(Logic)을 분석하고,<br>
+          퇴직연금 손님에게 제안할 최적의 대응 전략(View)을 도출해 보세요.<br><br>
+          미션을 완료하면 <b>정답 개수별 등급 인증</b>과 함께<br><b>오늘 바로 쓸 수 있는 손님 상담 스크립트</b>가 열립니다!
+        </p>
+      </div>
+      <label for="nav-1" class="btn-main">미션 시작하기 🚀</label>
+    </div>
+
+    <!-- 1. 문제 1 -->
+    <div class="screen" id="scr-1">
+      <div>
+        <div class="step-tag">STEP 1 / 4 · FOMC 핵심 진단</div>
+        <h2 class="q-title">월가가 주목한 이번 FOMC의 진짜 신호는?</h2>
+        <div class="scenario-box">
+          미 연준이 기준금리를 0.25%p 인상한 가운데, 월가는 점도표와 물가 전망치 변화에 충격을 받았습니다. 지난 9월 대비 가장 두드러진 변화는 무엇일까요?
+        </div>
+
+        <div class="options">
+          <label for="q1-1" class="opt-label">① 내년 추가 인상 없음 전망 유지 및 근원 PCE 물가 전망 하향</label>
+          <label for="q1-2" class="opt-label">② 내년 2~3회 추가 인상 시사 및 근원 PCE 전망(2.5%→2.7%) 상향</label>
+          <label for="q1-3" class="opt-label">③ 내년 상반기 즉각적인 기준금리 인하 사이클 전환 선언</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 정확합니다! 18명 중 9명이 2회, 8명이 3회 추가 인상을 점쳤고 내년 물가 전망치도 높이며 매파 기조를 분명히 했습니다.</div>
+        <div class="feedback fb-no">❌ 다시 짚어볼까요? 지난 9월 '추가 인상 없음'에서 '내년 2~3회 추가 인상' 및 물가 전망(2.7%) 상향으로 매파 색채가 짙어졌습니다.</div>
+        <div class="next-wrap"><label for="nav-2" class="btn-main">다음 단계로 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 2. 문제 2 -->
+    <div class="screen" id="scr-2">
+      <div>
+        <div class="step-tag">STEP 2 / 4 · LOGIC 체인 완성</div>
+        <h2 class="q-title">워시 의장의 긴축 경로 도미노!</h2>
+        <div class="scenario-box">
+          AI 투자 열기와 지정학 리스크로 물가가 2% 후반대에 머물고, 선물시장(FedWatch)이 내년 1월 연속 인상 가능성을 70% 이상 반영할 때 나타나는 시장 경로(Logic)는?
+        </div>
+        <div class="chain-box">
+          [고물가·점도표 매파 전환] ➔ <span class="chain-blank">( A )</span> ➔ <span class="chain-blank">( B )</span> ➔ [과열 자산·장기물 경계]
+        </div>
+
+        <div class="options">
+          <label for="q2-1" class="opt-label">① A: 1월 연속 인상 경계 확산 / B: 장기 차입비용 상승·금융여건 긴축</label>
+          <label for="q2-2" class="opt-label">② A: 시중 유동성 완화 기대 / B: 국채 금리 급락 및 빚투 재개</label>
+          <label for="q2-3" class="opt-label">③ A: 점도표 폐지로 금리 동결 확정 / B: 기업 자금조달 비용 급감</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 완벽한 논리입니다! 연준이 고물가에 대한 인내심을 잃으면서 장기 차입비용 상승과 금융여건 긴축이 심화되고 있습니다.</div>
+        <div class="feedback fb-no">❌ 반대 방향입니다! 추가 인상 경계가 높아지며 장기 차입비용이 오르고 가계·기업의 금융여건이 더욱 타이트해집니다.</div>
+        <div class="next-wrap"><label for="nav-3" class="btn-main">다음 단계로 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 3. 문제 3 -->
+    <div class="screen" id="scr-3">
+      <div>
+        <div class="step-tag">STEP 3 / 4 · VIEW 도출 (포트폴리오 전략)</div>
+        <h2 class="q-title">고금리 장기화·CPI 경계, 연금 전략은?</h2>
+        <div class="scenario-box">
+          내일 발표될 11월 CPI가 1월 연속 인상의 시험대가 되고, 전문가들이 '과열된 시장과 긴축 부담'을 경고하는 국면입니다. 퇴직연금 운용 전략(View)으로 유리한 쪽은?
+        </div>
+
+        <div class="options">
+          <label for="q3-1" class="opt-label">A. 내년 금리 인하에 올인해 '초장기채·고평가 AI 성장주' 레버리지 확대</label>
+          <label for="q3-2" class="opt-label">B. 금리 변동성을 방어하는 '단기채·파킹형(금리형) ETF' 및 현금흐름 우량주 비중 강화</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 정답입니다! 내년 2~3회 추가 인상 가능성과 차입비용 상승 구간에서는 듀레이션을 줄인 단기채·금리형 자산이 가장 든든한 방패입니다.</div>
+        <div class="feedback fb-no">❌ 주의하세요! 추가 인상 사이클이 이어질 때는 장기채 가격 하락과 과열 자산의 변동성 확대 리스크가 큽니다.</div>
+        <div class="next-wrap"><label for="nav-4" class="btn-main">마지막 실전 미션 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 4. 문제 4 -->
+    <div class="screen" id="scr-4">
+      <div>
+        <div class="step-tag">STEP 4 / 4 · 실전 손님 상담</div>
+        <h2 class="q-title">FOMC 뉴스를 본 DC 가입자 응대 미션</h2>
+        <div class="scenario-box">
+          미국 기술주 ETF와 장기채 ETF를 보유한 DC 가입자 최 차장님의 질문:<br>"연준이 내년에도 금리를 두세 번 더 올릴 수 있다는데, 제 퇴직연금 계좌 어떻게 대응해야 할까요?"
+        </div>
+
+        <div class="options">
+          <label for="q4-1" class="opt-label">① "금리 인상은 곧 끝나니 변동성이 큰 장기채와 기술주를 지금 더 추격 매수하세요."</label>
+          <label for="q4-2" class="opt-label">② "추가 인상 경계와 물가 압력이 이어지는 만큼, 일부 차익을 실현해 금리 매력이 높아진 단기채·금리형 ETF로 안전판을 확보하세요."</label>
+          <label for="q4-3" class="opt-label">③ "점도표가 폐지된다니 금리 변동은 더 이상 없으니 신경 쓰지 않으셔도 됩니다."</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 베스트 컨설팅입니다! 매파적 점도표의 의미를 정확히 짚어주고, 단기채·금리형 자산으로 변동성을 완충하는 전략을 제시했습니다.</div>
+        <div class="feedback fb-no">❌ 손님 상담에서는 '추가 인상 경계 구간에서의 단기채·금리형 자산 비중 확대를 통한 방어력 확보'가 가장 설득력 있습니다.</div>
+        <div class="next-wrap"><label for="nav-5" class="btn-reward">🎁 미션 완료! 결과 및 실전 보상 열기</label></div>
+      </div>
+    </div>
+
+    <!-- 5. 전용 보상 및 등급별 인증 화면 -->
+    <div class="screen" id="scr-5">
+      <div>
+        <!-- 등급 1: 0~1개 정답 -->
+        <div class="rank-card tier-beginner">
+          <span class="rank-crown">🌱</span>
+          <div class="rank-badge">정답 1개 이하 · 25% 이하 달성</div>
+          <div class="rank-title">매크로 입문자</div>
+          <div class="rank-sub">핵심 전략을 먼저 익힌 뒤, 만점 전략가에 다시 도전해 보세요!</div>
+        </div>
+
+        <!-- 등급 2: 2개 정답 -->
+        <div class="rank-card tier-junior">
+          <span class="rank-crown">🥈</span>
+          <div class="rank-badge">정답 2 / 4개 · 50% 달성</div>
+          <div class="rank-title">주니어 시장 분석가</div>
+          <div class="rank-sub">절반의 시그널을 포착했습니다! 한 번 더 도전해 시니어 등급을 노려보세요.</div>
+        </div>
+
+        <!-- 등급 3: 3개 정답 -->
+        <div class="rank-card tier-senior">
+          <span class="rank-crown">🥇</span>
+          <div class="rank-badge">정답 3 / 4개 · 75% 달성</div>
+          <div class="rank-title">시니어 연금 컨설턴트</div>
+          <div class="rank-sub">탄탄한 논리로 FOMC 흐름을 읽어냈습니다! 한 문제만 더 맞히면 최고 등급입니다.</div>
+        </div>
+
+        <!-- 등급 4: 4개 모두 정답 -->
+        <div class="rank-card tier-master">
+          <span class="rank-crown">🏆</span>
+          <div class="rank-badge">ALL CLEAR · 4 / 4개 (100% 달성)</div>
+          <div class="rank-title">수석 매크로 전략가 인증!</div>
+          <div class="rank-sub">완벽한 Logic & View입니다! 영업 현장에서 바로 쓰는 실전 무기가 열렸습니다.</div>
+        </div>
+
+        <div class="weapon-box">
+          <div class="weapon-header">💬 [실전 무기 1] 손님 상담 30초 핵심 스크립트</div>
+          <div class="weapon-text">
+            "손님, 미 연준이 기준금리를 0.25%p 인상한 데 이어 내년에도 2~3회 추가 인상 가능성과 물가 전망 상향을 시사했습니다. 당분간 고금리 기조와 금융여건 긴축이 이어질 수 있는 만큼, 장기채나 고평가 성장주 비중 일부를 이자 수익이 높고 변동성이 낮은 단기채·금리형 ETF로 리밸런싱해 연금 계좌의 안전판을 확보하실 시점입니다."
+          </div>
+        </div>
+
+        <div style="font-size:13.5px; font-weight:800; color:#1e293b; margin-top:14px; margin-bottom:4px;">📌 [실전 무기 2] 한눈에 보는 포트폴리오 대응표</div>
+        <table class="summary-table">
+          <tr>
+            <th style="width:32%;">구분</th>
+            <th>핵심 전략 요약</th>
+          </tr>
+          <tr>
+            <td><b>핵심 시그널</b></td>
+            <td>FOMC 매파 전환(내년 2~3회 인상 시사) · 11월 CPI 경계</td>
+          </tr>
+          <tr>
+            <td><b>지양할 대응</b></td>
+            <td>금리 인하 조기 베팅(초장기채·과열 성장주 레버리지 집중)</td>
+          </tr>
+          <tr>
+            <td><span class="tag-good">추천 리밸런싱</span></td>
+            <td><span class="tag-good">단기채·파킹형(금리형) ETF + 실적 우량주</span> 비중 확대</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Native HTML Form Reset Button: Clears all selected answers and returns to nav-0 -->
+      <button type="reset" class="btn-reset">🔄 처음부터 다시 도전하기</button>
+    </div>
+    
+    <div class="footer-dept">하나은행 퇴직연금관리부 · Logic & View</div>
+  </div>
+</form>
+
+  <a href="../index.html"
+     style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:rgba(15,41,66,0.92);color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.22);backdrop-filter:blur(6px);">
+    ← Hub 홈
+  </a>
+</body>
+</html>
