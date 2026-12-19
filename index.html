@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-title" content="Logic & View Hub" />
   <link rel="manifest" href="./manifest.json" />
   <title>Logic &amp; View Hub | 하나은행 퇴직연금관리부</title>
-<link rel="apple-touch-icon" href="./icon.PNG">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon.PNG" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Google Analytics 4 (익명 집계용: G-XXXXXXXXXX 교체) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -234,6 +234,49 @@
     button.open-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     button.open-btn:active:not(:disabled) { background: var(--hana-dark); }
 
+    .intro-dark {
+      background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(9, 38, 34, 0.16);
+    }
+    .intro-dark .intro-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .intro-dark .intro-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #f3e8c8;
+      background: rgba(139, 122, 78, 0.28);
+      border: 1px solid rgba(214, 193, 138, 0.55);
+      padding: 2.5px 9px;
+      border-radius: 999px;
+    }
+    .intro-dark strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .intro-dark .intro-copy {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.86);
+      word-break: keep-all;
+    }
+    .intro-dark .intro-copy strong {
+      font-size: 12px;
+      color: #9be7d4;
+    }
+
     .footer {
       text-align: center;
       margin-top: 18px;
@@ -308,6 +351,16 @@
         <select id="marketSelect"><option>목록 불러오는 중...</option></select>
         <button class="open-btn" id="openMarketBtn">열기</button>
       </div>
+    </section>
+
+    <section class="intro-dark" aria-label="Logic &amp; View 소개">
+      <div class="intro-head">
+        <span class="intro-tag">Logic &amp; View 소개</span>
+        <strong>감이 아닌 Logic &amp; View, 손님 앞에 당당해지는 기준</strong>
+      </div>
+      <p class="intro-copy">
+        누가 상담해도 같은 기준과 논리로. 필요할 때 꺼내 쓰는 <strong>Logic &amp; View</strong>가 상담 현장의 설득력과 신뢰를 높입니다.
+      </p>
     </section>
 
     <footer class="footer">
