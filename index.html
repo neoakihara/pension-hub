@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#092622" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Logic & View Hub" />
   <link rel="manifest" href="./manifest.json" />
@@ -42,10 +43,23 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 32px;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+    /* iOS PWA 상단 상태바 뒤쪽 흰색/뿌연 번짐 차단 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(env(safe-area-inset-top) + 6px);
+      background: var(--hana-deep);
+      z-index: 999;
+      pointer-events: none;
     }
 
     .hero {
+      position: relative;
       background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 58%, var(--hana-green) 100%);
       color: #ffffff;
       padding: calc(18px + env(safe-area-inset-top)) 18px 26px;
