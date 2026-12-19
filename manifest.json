@@ -7,7 +7,7 @@
   "theme_color": "#008568",
   "icons": [
     {
-      "src": "./hana-ci.png",
+      "src": "./hana-ci.PNG",
       "sizes": "192x192",
       "type": "image/png"
     }
