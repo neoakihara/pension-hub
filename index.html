@@ -8,6 +8,7 @@
   <link rel="manifest" href="./manifest.json" />
   <title>Logic &amp; View Hub | 하나은행 퇴직연금관리부</title>
 <link rel="apple-touch-icon" href="./icon.PNG">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Google Analytics 4 (익명 집계용: G-XXXXXXXXXX 교체) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -47,7 +48,7 @@
     .hero {
       background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 58%, var(--hana-green) 100%);
       color: #ffffff;
-      padding: 18px 18px 26px;
+      padding: calc(18px + env(safe-area-inset-top)) 18px 26px;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
       box-shadow: 0 8px 24px rgba(14, 58, 51, 0.18);
