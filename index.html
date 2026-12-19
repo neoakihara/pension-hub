@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Logic & View Hub" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Logic &amp; View Hub | 하나은행 퇴직연금관리부</title>
+
+  <!-- Google Analytics 4 (익명 집계용: G-XXXXXXXXXX 교체) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+  </script>
+
+  <style>
+    :root {
+      --hana-green: #008568;
+      --hana-dark: #0e3a33;
+      --hana-deep: #092622;
+      --hana-pale: #e8f2ef;
+      --hana-gold: #8b7a4e;
+      --hana-red: #c83232;
+      --bg: #f3f6f5;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dfe7e5;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 58%, var(--hana-green) 100%);
+      color: #ffffff;
+      padding: 18px 18px 26px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 24px rgba(14, 58, 51, 0.18);
+    }
+    .hero-inner { max-width: 560px; margin: 0 auto; }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ci-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .ci-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .ci-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .ci-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ci-divider { opacity: 0.45; margin: 0 3px; }
+    .today-pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .hero-sub {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: -14px auto 0;
+      padding: 0 16px;
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--hana-green);
+      border-radius: 14px;
+      padding: 16px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .card:active { transform: scale(0.98); }
+    .card .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--hana-dark);
+      background: var(--hana-pale);
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .card .badge.live {
+      color: var(--hana-red);
+      background: rgba(200, 50, 50, 0.1);
+    }
+    .card .title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .card .desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .archive {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      overflow: hidden;
+    }
+    .archive-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .archive-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--hana-green);
+    }
+    .archive-head strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .archive-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    select {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    button.open-btn {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--hana-green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button.open-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.open-btn:active:not(:disabled) { background: var(--hana-dark); }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .footer strong { color: var(--hana-gold); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="ci-group">
+          <span class="ci-badge">
+            <img src="./hana-ci.png" alt="하나은행 CI" onerror="this.style.display='none'; this.parentElement.textContent='H';" />
+          </span>
+          <span class="ci-text">하나은행<span class="ci-divider">|</span>퇴직연금관리부</span>
+        </div>
+        <span class="today-pill" id="todayLabel"></span>
+      </div>
+      <h1>Logic &amp; View Hub</h1>
+      <p class="hero-sub">현장 상담과 고객관리를 위한 출근길 통합 대시보드</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <div class="card" id="latestLogicBtn">
+        <span class="badge live">DAILY</span>
+        <span class="title">로직앤뷰</span>
+        <span class="desc">오늘의 현장 상담 메시지 바로 열기</span>
+      </div>
+
+      <a class="card" href="./simulator.html" onclick="trackEvent('click_simulator')">
+        <span class="badge">TOOL</span>
+        <span class="title">자산배분 시뮬레이터</span>
+        <span class="desc">DC·IRP 포트폴리오 시나리오 실행</span>
+      </a>
+
+      <a class="card" href="./manual.html" onclick="trackEvent('click_manual')">
+        <span class="badge">GUIDE</span>
+        <span class="title">사후관리 매뉴얼</span>
+        <span class="desc">리밸런싱·상담 체크리스트</span>
+      </a>
+
+      <div class="card" id="latestMarketBtn">
+        <span class="badge">MARKET</span>
+        <span class="title">시황 브리핑</span>
+        <span class="desc">최신 핵심 지표·요약 열기</span>
+      </div>
+    </section>
+
+    <section class="archive">
+      <div class="archive-head">
+        <span class="archive-dot"></span>
+        <strong>로직앤뷰 날짜별 아카이브</strong>
+      </div>
+      <div class="archive-controls">
+        <select id="logicSelect"><option>목록 불러오는 중...</option></select>
+        <button class="open-btn" id="openLogicBtn">열기</button>
+      </div>
+    </section>
+
+    <section class="archive">
+      <div class="archive-head">
+        <span class="archive-dot"></span>
+        <strong>시황 날짜별 아카이브</strong>
+      </div>
+      <div class="archive-controls">
+        <select id="marketSelect"><option>목록 불러오는 중...</option></select>
+        <button class="open-btn" id="openMarketBtn">열기</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>하나은행 퇴직연금관리부</strong> · Logic &amp; View Hub<br />
+      브라우저 메뉴 → '홈 화면에 추가' 시 앱처럼 바로 실행됩니다.
+    </footer>
+  </main>
+
+  <script>
+    function trackEvent(name, params = {}) {
+      if (typeof gtag === 'function') {
+        gtag('event', name, params);
+      }
+    }
+
+    const now = new Date();
+    document.getElementById('todayLabel').textContent =
+      now.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric', weekday: 'short' });
+
+    async function loadArchive(folder, selectId, openBtnId, latestCardId, eventPrefix) {
+      const select = document.getElementById(selectId);
+      const openBtn = document.getElementById(openBtnId);
+      const latestCard = document.getElementById(latestCardId);
+
+      try {
+        const res = await fetch(`./${folder}/index.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('index.json 없음');
+        const list = await res.json();
+
+        if (!Array.isArray(list) || list.length === 0) {
+          select.innerHTML = '<option value="">등록된 자료 없음</option>';
+          openBtn.disabled = true;
+          return;
+        }
+
+        select.innerHTML = list.map(item =>
+          `<option value="./${folder}/${item.file}">${item.date} · ${item.title}</option>`
+        ).join('');
+
+        openBtn.onclick = () => {
+          if (!select.value) return;
+          trackEvent(`open_${eventPrefix}_archive`, { file: select.value });
+          location.href = select.value;
+        };
+
+        latestCard.onclick = () => {
+          const target = `./${folder}/${list[0].file}`;
+          trackEvent(`open_${eventPrefix}_latest`, { file: target });
+          location.href = target;
+        };
+      } catch (e) {
+        select.innerHTML = '<option value="">아직 등록된 자료가 없습니다</option>';
+        openBtn.disabled = true;
+        latestCard.onclick = () => alert('해당 모듈의 첫 HTML 파일이 등록되면 자동으로 열립니다.');
+      }
+    }
+
+    loadArchive('logic-view', 'logicSelect', 'openLogicBtn', 'latestLogicBtn', 'logic_view');
+    loadArchive('market', 'marketSelect', 'openMarketBtn', 'latestMarketBtn', 'market');
+  </script>
+</body>
+</html>
