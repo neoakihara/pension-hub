@@ -45,18 +45,7 @@
       color: var(--text);
       padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
-    /* iOS PWA 상단 상태바 뒤쪽 흰색/뿌연 번짐 차단 */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: calc(env(safe-area-inset-top) + 6px);
-      background: var(--hana-deep);
-      z-index: 999;
-      pointer-events: none;
-    }
+    
 
     .hero {
       position: relative;
