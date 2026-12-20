@@ -721,13 +721,26 @@
         adminList.innerHTML = currentReports.map(r =>
           `<div class="rpt-list-item"><div><strong>[${r.type || "월간"}] ${r.period || ""}</strong> ${r.title || ""}</div><button class="btn-del" type="button" data-del-id="${r.id}">삭제</button></div>`
         ).join("");
-        adminList.querySelectorAll("[data-del-id]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            if (!confirm("이 리포트를 삭제할까요?")) return;
-            await postApi({ pin: currentPin, action: "deleteReport", id: btn.dataset.delId });
-            await syncAllFromServer();
-          });
+       adminList.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("이 리포트를 삭제할까요?")) return;
+          const targetId = String(btn.dataset.delId);
+          const prevReports = [...currentReports];
+          const nextReports = currentReports.filter(r => String(r.id) !== targetId);
+
+          localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
+          renderReportsUI(nextReports);
+
+          try {
+            await postApi({ pin: currentPin, action: "deleteReport", id: targetId });
+          } catch (err) {
+            currentReports = prevReports;
+            localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(prevReports));
+            renderReportsUI(prevReports);
+            alert(`삭제 동기화 실패 (${err.message})`);
+          }
         });
+      });
       }
     }
 
