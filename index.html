@@ -33,6 +33,17 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #dfe7e5;
+      --green: #00b06b;
+      --green-bg: #e6f7f0;
+      --yellow: #f59e0b;
+      --yellow-bg: #fef3c7;
+      --red: #ef4444;
+      --red-bg: #fee2e2;
+      --up: #d64545;
+      --up-bg: #fdecec;
+      --down: #1f6feb;
+      --down-bg: #eaf2ff;
+      --flat-bg: #eef1f4;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -45,13 +56,10 @@
       color: var(--text);
       padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
-    /* 상단 상태바 뒤로 콘텐츠가 비쳐 뿌옇게 되는 현상 방지 */
     body::before {
       content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: env(safe-area-inset-top);
       background: var(--bg);
       z-index: 9999;
@@ -69,236 +77,178 @@
     }
     .hero-inner { max-width: 560px; margin: 0 auto; }
     .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
     }
     .ci-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
     }
     .ci-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-      border-radius: 7px;
-      background: #ffffff;
-      padding: 2px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; flex-shrink: 0; border-radius: 7px;
+      background: #ffffff; padding: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
-    .ci-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .ci-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .ci-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ci-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ci-divider { opacity: 0.45; margin: 0 3px; }
+    .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .today-pill {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 500;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 11px; font-weight: 500; background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
     }
-    .hero h1 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .admin-chip {
+      font-size: 11px; font-weight: 700; color: #ffffff;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
-    .hero-sub {
-      margin: 5px 0 0;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.84);
-    }
+    .hero h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .hero-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.84); }
 
-    .wrap {
-      max-width: 560px;
-      margin: -14px auto 0;
-      padding: 0 16px;
-      width: 100%;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .wrap { max-width: 560px; margin: -14px auto 0; padding: 0 16px; width: 100%; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     .card {
-      min-width: 0;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--hana-green);
-      border-radius: 14px;
-      padding: 16px 14px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-      transition: transform 0.12s ease;
+      min-width: 0; background: var(--card); border: 1px solid var(--border);
+      border-top: 3px solid var(--hana-green); border-radius: 14px;
+      padding: 16px 14px 15px; display: flex; flex-direction: column; gap: 6px;
+      text-decoration: none; color: inherit; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      cursor: pointer; transition: transform 0.12s ease;
     }
     .card:active { transform: scale(0.98); }
     .card .badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--hana-dark);
-      background: var(--hana-pale);
-      padding: 3px 8px;
-      border-radius: 6px;
-      width: fit-content;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--hana-dark); background: var(--hana-pale);
+      padding: 3px 8px; border-radius: 6px; width: fit-content;
     }
-    .card .badge.live {
-      color: var(--hana-red);
-      background: rgba(200, 50, 50, 0.1);
-    }
-    .card .title {
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-top: 2px;
-    }
-    .card .desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .card .badge.live { color: var(--hana-red); background: rgba(200, 50, 50, 0.1); }
+    .card .title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-top: 2px; }
+    .card .desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
     .archive {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
       overflow: hidden;
     }
     .archive-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px;
     }
-    .archive-dot {
-      width: 6px;
-      height: 6px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--hana-green);
-    }
-    .archive-head strong {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .archive-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      min-width: 0;
-    }
+    .archive-head-left { display: flex; align-items: center; gap: 6px; }
+    .archive-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--hana-green); }
+    .archive-head strong { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .archive-controls { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
     select {
-      flex: 1 1 auto;
-      min-width: 0;
-      width: 100%;
-      padding: 10px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      background: #f8fafc;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      flex: 1 1 auto; min-width: 0; width: 100%; padding: 10px 11px;
+      border-radius: 10px; border: 1px solid var(--border); font-size: 13px;
+      background: #f8fafc; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     button.open-btn {
-      flex: 0 0 auto;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 10px;
-      background: var(--hana-green);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      flex: 0 0 auto; padding: 10px 14px; border: none; border-radius: 10px;
+      background: var(--hana-green); color: #fff; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
     }
     button.open-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     button.open-btn:active:not(:disabled) { background: var(--hana-dark); }
 
     .intro-dark {
       background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 4px;
-      box-shadow: 0 8px 20px rgba(9, 38, 34, 0.16);
+      color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
+      padding: 16px; margin-top: 4px; box-shadow: 0 8px 20px rgba(9, 38, 34, 0.16);
     }
-    .intro-dark .intro-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
+    .intro-dark .intro-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .intro-dark .intro-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #f3e8c8;
-      background: rgba(139, 122, 78, 0.28);
-      border: 1px solid rgba(214, 193, 138, 0.55);
-      padding: 2.5px 9px;
-      border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; color: #f3e8c8;
+      background: rgba(139, 122, 78, 0.28); border: 1px solid rgba(214, 193, 138, 0.55);
+      padding: 2.5px 9px; border-radius: 999px;
     }
-    .intro-dark strong {
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+    .intro-dark strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .intro-dark .intro-copy { margin: 0; font-size: 12px; line-height: 1.58; color: rgba(255, 255, 255, 0.86); word-break: keep-all; }
+    .intro-dark .intro-copy strong { font-size: 12px; color: #9be7d4; }
+
+    .footer { text-align: center; margin-top: 18px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .footer strong { color: var(--hana-gold); }
+
+    /* 모달 공통 */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(9, 38, 34, 0.55);
+      align-items: center; justify-content: center; padding: 14px; z-index: 10000;
     }
-    .intro-dark .intro-copy {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.58;
-      color: rgba(255, 255, 255, 0.86);
-      word-break: keep-all;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; background: var(--card); border-radius: 18px;
+      padding: 18px; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
     }
-    .intro-dark .intro-copy strong {
-      font-size: 12px;
-      color: #9be7d4;
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .modal-title { font-size: 17px; font-weight: 800; color: var(--hana-dark); }
+    .close-x {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .home-back-chip {
+      border: 1px solid rgba(0, 133, 104, 0.35); background: var(--hana-pale); color: var(--hana-dark);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    .footer {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.5;
+    /* 내장 마켓레짐 스타일 */
+    .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .badge-sig { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge-sig.green { background: var(--green-bg); color: var(--green); }
+    .badge-sig.yellow { background: var(--yellow-bg); color: #b45309; }
+    .badge-sig.red { background: var(--red-bg); color: var(--red); }
+    .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    @media (max-width: 520px) { .phase-bar { grid-template-columns: repeat(2, 1fr); } }
+    .phase-chip {
+      text-align: center; font-size: 11.5px; font-weight: 700; padding: 8px 6px;
+      border-radius: 10px; background: #e8eef0; color: var(--muted);
     }
-    .footer strong { color: var(--hana-gold); }
+    .phase-chip.active { background: var(--hana-green); color: #fff; }
+    .cli-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cli-val { font-size: 22px; font-weight: 800; color: var(--hana-green); }
+    .cli-chg { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .cli-chg.up { color: var(--up); background: var(--up-bg); }
+    .cli-chg.down { color: var(--down); background: var(--down-bg); }
+    .cli-chg.flat { color: var(--muted); background: var(--flat-bg); }
+    .cycle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 520px) { .cycle-grid { grid-template-columns: 1fr; } }
+    .cycle-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .cycle-item.current { border-color: var(--hana-green); background: var(--hana-pale); }
+    .strategy-row { display: grid; grid-template-columns: 108px 1fr; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px; }
+    @media (max-width: 520px) { .strategy-row { grid-template-columns: 1fr; gap: 3px; } }
+    .cta-modal-btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--hana-green); color: #fff; font-weight: 700; font-size: 14px;
+      padding: 13px; border-radius: 12px;
+    }
+    .home-back-btn {
+      display: block; width: 100%; margin-top: 8px; text-align: center;
+      border: 1px solid var(--border); background: #ffffff; color: var(--hana-dark);
+      font-weight: 700; font-size: 13.5px; padding: 12px; border-radius: 12px; cursor: pointer;
+    }
+
+    /* 관리자 탭 & 폼 */
+    .tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--hana-dark); color: #fff; border-color: var(--hana-dark); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; background: #fff;
+    }
+    .field textarea { min-height: 70px; resize: vertical; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-sec { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+    .btn-pri { flex: 1.5; padding: 10px; border-radius: 10px; border: none; background: var(--hana-green); color: #fff; font-weight: 700; cursor: pointer; }
+    .rpt-list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px;
+    }
+    .btn-del { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .report-body {
+      white-space: pre-wrap; line-height: 1.65; font-size: 13.5px; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -311,7 +261,10 @@
           </span>
           <span class="ci-text">하나은행<span class="ci-divider">|</span>퇴직연금관리부</span>
         </div>
-        <span class="today-pill" id="todayLabel"></span>
+        <div class="hero-right">
+          <span class="today-pill" id="todayLabel"></span>
+          <button class="admin-chip" type="button" id="openAdminBtn">관리자</button>
+        </div>
       </div>
       <h1>Logic &amp; View Hub</h1>
       <p class="hero-sub">현장 상담과 고객관리를 위한 출근길 통합 대시보드</p>
@@ -322,11 +275,11 @@
     <section class="grid">
       <div class="card" id="latestLogicBtn">
         <span class="badge live">DAILY</span>
-        <span class="title">로직앤뷰</span>
+        <span class="title">로직앤뷰 스킬</span>
         <span class="desc">오늘의 현장 상담 메시지 바로 열기</span>
       </div>
 
-      <a class="card" href="./simulator.html" onclick="trackEvent('click_simulator')">
+      <a class="card" id="simulatorCard" href="./simulator.html" onclick="trackEvent('click_simulator')">
         <span class="badge">TOOL</span>
         <span class="title">자산배분 시뮬레이터</span>
         <span class="desc">DC·IRP 포트폴리오 시나리오 실행</span>
@@ -338,17 +291,19 @@
         <span class="desc">리밸런싱·상담 체크리스트</span>
       </a>
 
-      <div class="card" id="latestMarketBtn">
+      <div class="card" id="openRegimeCard">
         <span class="badge">MARKET</span>
-        <span class="title">시황 브리핑</span>
-        <span class="desc">최신 핵심 지표·요약 열기</span>
+        <span class="title">마켓레짐</span>
+        <span class="desc">현재 시장국면 점검과 투자전략</span>
       </div>
     </section>
 
     <section class="archive">
       <div class="archive-head">
-        <span class="archive-dot"></span>
-        <strong>로직앤뷰 날짜별 아카이브</strong>
+        <div class="archive-head-left">
+          <span class="archive-dot"></span>
+          <strong>로직앤뷰 날짜별 아카이브</strong>
+        </div>
       </div>
       <div class="archive-controls">
         <select id="logicSelect"><option>목록 불러오는 중...</option></select>
@@ -358,12 +313,14 @@
 
     <section class="archive">
       <div class="archive-head">
-        <span class="archive-dot"></span>
-        <strong>시황 날짜별 아카이브</strong>
+        <div class="archive-head-left">
+          <span class="archive-dot"></span>
+          <strong>Logic &amp; View 월/분기 리포트</strong>
+        </div>
       </div>
       <div class="archive-controls">
-        <select id="marketSelect"><option>목록 불러오는 중...</option></select>
-        <button class="open-btn" id="openMarketBtn">열기</button>
+        <select id="reportSelect"><option>등록된 리포트 불러오는 중...</option></select>
+        <button class="open-btn" id="openReportBtn" disabled>열기</button>
       </div>
     </section>
 
@@ -383,57 +340,613 @@
     </footer>
   </main>
 
+  <!-- 1. 내장 마켓레짐 모달 -->
+  <div class="modal-backdrop" id="regimeModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title">마켓레짐 · 하우스뷰 &amp; CLI</div>
+        <button class="home-back-chip" type="button" id="closeRegimeModal">← Hub 홈</button>
+      </div>
+
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:700;color:var(--hana-green);">하우스뷰 · L&amp;V</span>
+          <span class="badge-sig yellow" id="mRegimeBadge">중립·주의</span>
+        </div>
+        <div style="font-size:20px;font-weight:800;margin-top:6px;" id="mRegimeTitle">정점통과·위축대비</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="mRegimeSub"></div>
+        <div class="phase-bar" id="mPhaseBar">
+          <div class="phase-chip" data-phase="경기확장기">경기확장기</div>
+          <div class="phase-chip" data-phase="정점통과·위축대비">정점통과·위축대비</div>
+          <div class="phase-chip" data-phase="금리인하·침체기">금리인하·침체기</div>
+          <div class="phase-chip" data-phase="경기회복 초입">경기회복 초입</div>
+        </div>
+        <div style="font-size:13px;line-height:1.55;color:#334155;" id="mRegimeDesc"></div>
+      </div>
+
+      <div class="box">
+        <div class="cli-head">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">OECD 한국 경기선행지수 (CLI)</div>
+            <div style="font-size:11px;color:var(--muted);">기준선 100.0 · 최근 12개월 추이</div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;">
+            <span class="cli-val" id="mCliVal">100.4</span>
+            <span class="cli-chg down" id="mCliMom">전월비 -0.2pt</span>
+          </div>
+        </div>
+        <div id="mCliChart"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;" id="mCliDate"></div>
+      </div>
+
+      <div class="box">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">경기사이클 4국면 &amp; 현재 위치</div>
+        <div class="cycle-grid" id="mCycleGrid"></div>
+        <div style="font-size:12.5px;line-height:1.55;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;" id="mPosBox"></div>
+      </div>
+
+      <div class="box">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">국면별 퇴직연금(DC·IRP) 대응전략</div>
+        <div id="mStrategyBox"></div>
+      </div>
+
+      <a class="cta-modal-btn" id="mSimLink" href="./simulator.html">자산배분 시뮬레이터 열기 →</a>
+      <button class="home-back-btn" type="button" id="regimeBottomHomeBtn">← Hub 홈으로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- 2. 월/분기 리포트 뷰어 모달 -->
+  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title" id="rptModalTitle">Logic &amp; View 리포트</div>
+        <button class="close-x" type="button" id="closeReportModal">닫기</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="rptModalMeta"></div>
+      <div class="box" style="font-size:13px;line-height:1.55;" id="rptModalSummary"></div>
+      <div class="report-body" id="rptModalBody"></div>
+      <div class="btn-row" id="rptExternalWrap" style="display:none;">
+        <a class="cta-modal-btn" id="rptExternalLink" href="#" target="_blank" rel="noopener">원본 리포트(PDF/문서) 열기 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 관리자 모달 (PIN 1234: 마켓레짐 수정 + 월/분기 리포트 등록/삭제) -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title">관리자 · 전 직원 동기화 관리</div>
+        <button class="close-x" type="button" id="closeAdminModal">닫기</button>
+      </div>
+
+      <div id="pinStep">
+        <div class="field">
+          <label for="pinInput">관리자 PIN</label>
+          <input type="password" id="pinInput" placeholder="PIN 입력 (기본: 1234)" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-sec" type="button" id="cancelPinBtn">취소</button>
+          <button class="btn-pri" type="button" id="verifyPinBtn">확인</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div class="tab-row">
+          <button class="tab-btn active" type="button" data-tab="regime">마켓레짐 수정</button>
+          <button class="tab-btn" type="button" data-tab="report">월/분기 리포트 등록</button>
+        </div>
+
+        <!-- 탭 A: 마켓레짐 -->
+        <form id="regimeForm">
+          <div class="field">
+            <label for="asOfInput">기준일</label>
+            <input type="date" id="asOfInput" required />
+          </div>
+          <div class="field">
+            <label for="hvPhaseSelect">L&amp;V 4국면</label>
+            <select id="hvPhaseSelect">
+              <option value="경기확장기">경기확장기</option>
+              <option value="정점통과·위축대비">정점통과·위축대비</option>
+              <option value="금리인하·침체기">금리인하·침체기</option>
+              <option value="경기회복 초입">경기회복 초입</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hvSignalSelect">신호등</label>
+            <select id="hvSignalSelect">
+              <option value="green">green (양호·긍정)</option>
+              <option value="yellow">yellow (중립·주의)</option>
+              <option value="red">red (경계·위험)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hvSubInput">국면 변화 요약</label>
+            <input type="text" id="hvSubInput" />
+          </div>
+          <div class="field">
+            <label for="hvDescInput">현재 국면 설명</label>
+            <textarea id="hvDescInput"></textarea>
+          </div>
+          <div class="field">
+            <label for="posNoteInput">현재 위치 해석</label>
+            <textarea id="posNoteInput"></textarea>
+          </div>
+          <div class="field">
+            <label for="cliSeriesInput">OECD 한국 CLI 최근 12개월 (쉼표 구분)</label>
+            <input type="text" id="cliSeriesInput" />
+          </div>
+          <div class="field">
+            <label for="cliLabelsInput">월 라벨 12개 (쉼표 구분)</label>
+            <input type="text" id="cliLabelsInput" />
+          </div>
+          <div class="btn-row">
+            <button class="btn-pri" type="submit" id="saveRegimeBtn">마켓레짐 반영 저장</button>
+          </div>
+        </form>
+
+        <!-- 탭 B: 월/분기 리포트 -->
+        <div id="reportAdminPanel" style="display:none;">
+          <form id="reportForm">
+            <div class="field">
+              <label for="rptTypeSelect">구분</label>
+              <select id="rptTypeSelect">
+                <option value="월간">월간</option>
+                <option value="분기">분기</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rptPeriodInput">기준 기간 (예: 2026-12, 2026-Q4)</label>
+              <input type="text" id="rptPeriodInput" required placeholder="2026-12" />
+            </div>
+            <div class="field">
+              <label for="rptTitleInput">리포트 제목</label>
+              <input type="text" id="rptTitleInput" required placeholder="2026년 12월 Logic & View 하우스뷰 리포트" />
+            </div>
+            <div class="field">
+              <label for="rptSummaryInput">핵심 요약</label>
+              <textarea id="rptSummaryInput" placeholder="상담 포인트 2~3줄 요약"></textarea>
+            </div>
+            <div class="field">
+              <label for="rptUrlInput">원본 문서 링크 (Google Drive PDF / 웹 링크, 선택)</label>
+              <input type="url" id="rptUrlInput" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="rptContentInput">본문 (직접 열람용 텍스트, 선택)</label>
+              <textarea id="rptContentInput" style="min-height:110px;"></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn-pri" type="submit" id="addReportBtn">리포트 등록 및 공유</button>
+            </div>
+          </form>
+
+          <div style="margin-top:16px;">
+            <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">등록된 리포트 목록</div>
+            <div id="adminReportList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    function trackEvent(name, params = {}) {
-      if (typeof gtag === 'function') {
-        gtag('event', name, params);
+    const API_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec";
+    const ADMIN_PIN = "1234";
+    const REGIME_CACHE_KEY = "lv_hub_regime_v1";
+    const REPORTS_CACHE_KEY = "lv_hub_reports_v1";
+
+    const PHASES = ["경기확장기", "정점통과·위축대비", "금리인하·침체기", "경기회복 초입"];
+    const SIG_LABELS = { green: "양호·긍정", yellow: "중립·주의", red: "경계·위험" };
+
+    const PHASE_PRESETS = {
+      "경기확장기": {
+        signal: "green",
+        desc: "성장 모멘텀이 살아있는 국면으로 핵심 성장자산 비중을 유지하며 원리금보장·현금성으로 균형을 맞춥니다.",
+        feel: "실적·수주가 좋고 체감 온도가 따뜻한 구간",
+        body: "기업 이익과 소비가 확장세를 이어가는 구간입니다. 쏠림만 피하면 추세를 따라갈 수 있습니다.",
+        position: "100선 위에서 확장 흐름을 이어가다 속도가 둔화되는지 확인하는 단계입니다.",
+        strategy: {
+          equity: "핵심 성장·우량 글로벌/국내 주식 비중 유지 (과열 섹터는 분할 차익실현)",
+          bond: "중립 유지 · 크레딧 편중보다 우량채 중심",
+          safe: "정기예금·MMF 등 원리금보장/현금성은 리밸런싱 재원 수준으로 유지",
+          talk: "“지금은 수익을 좇기보다 계좌의 쏠림을 점검하고 적립식 루틴을 지키는 구간입니다.”"
+        }
+      },
+      "정점통과·위축대비": {
+        signal: "yellow",
+        desc: "변동성 확대에 대비해 고변동 편중을 줄이고 채권·원리금보장·현금성 방어력을 높이는 국면입니다.",
+        feel: "고점 통과 후 변동성·피로감이 커지는 구간",
+        body: "숫자는 아직 나쁘지 않지만 상승 기울기가 꺾이며 작은 뉴스에도 출렁이기 시작합니다.",
+        position: "CLI 고점 통과 이후 완만한 둔화가 나타나는 구간입니다. 계좌의 하방 쿠션을 미리 두껍게 하는 때입니다.",
+        strategy: {
+          equity: "고변동·테마 편중 축소, 배당·퀄리티·대형주 중심으로 질적 개선",
+          bond: "우량 국공채·혼합형 비중 확대 (듀레이션 과도한 장기 베팅은 절제)",
+          safe: "원리금보장·현금성 방어력 상향으로 은퇴/인출 근접 손님 심리 안정",
+          talk: "“떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 체력이 있을 때 방어선을 한 칸 올려두는 게 유리합니다.”"
+        }
+      },
+      "금리인하·침체기": {
+        signal: "red",
+        desc: "경기 둔화와 금리 인하 환경에 맞춰 우량 채권과 원리금보장·현금성 방어 비중을 확대하는 국면입니다.",
+        feel: "경기 둔화·금리 인하 압력이 뚜렷한 구간",
+        body: "체감 경기가 식으며 손님들이 불안해하지만, 다음 회복을 준비하는 바닥 다지기가 시작됩니다.",
+        position: "선행지수 둔화·하회 국면에서는 계좌 방어가 최우선입니다.",
+        strategy: {
+          equity: "보수적 하단 유지 · 우량 핵심 자산 위주, 단기 급락 시 분할매수 체크리스트 준비",
+          bond: "금리 인하 수혜가 기대되는 우량 채권·채권혼합 비중 중심",
+          safe: "원리금보장·현금성 비중 높게 유지 (단, 만기 재투자 금리 하락 리스크 안내)",
+          talk: "“지금은 계좌를 지키는 게 최우선이되, 다음 회복 국면에서 다시 올라탈 기준선을 미리 정해두겠습니다.”"
+        }
+      },
+      "경기회복 초입": {
+        signal: "green",
+        desc: "바닥 다지기 이후 회복 초입으로 핵심 우량자산 비중을 복원하면서 원리금보장·현금성을 병행하는 국면입니다.",
+        feel: "비관 끝자락에서 반등 신호가 고개 드는 구간",
+        body: "아직 뉴스는 조심스럽지만 선행지표가 바닥을 찍고 돌아서며 다음 사이클이 열립니다.",
+        position: "하락 추세 진정 후 반등 초입을 확인하는 구간입니다.",
+        strategy: {
+          equity: "원리금보장·대기성 자금 일부를 핵심 우량 주식·ETF로 단계적 복원",
+          bond: "과도한 방어 일변도에서 벗어나 균형형 채권·인컴 자산으로 조정",
+          safe: "원리금보장·현금성은 분할 편입 재원 및 단기 유동성 역할로 병행",
+          talk: "“시장이 완전히 안심된 뒤에는 이미 늦는 경우가 많습니다. 지금부터 나누어 비중을 되돌려 보겠습니다.”"
+        }
       }
+    };
+
+    const DEFAULT_REGIME = {
+      asOfDate: "2026-12-20",
+      houseView: {
+        phase: "정점통과·위축대비",
+        signal: "yellow",
+        sub: "전월 대비: 진입 · 3개월 전: 경기확장기 → 정점통과·위축대비",
+        desc: PHASE_PRESETS["정점통과·위축대비"].desc,
+        positionNote: PHASE_PRESETS["정점통과·위축대비"].position
+      },
+      cli: {
+        labels: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+        values: [99.6, 99.8, 100.0, 100.2, 100.5, 100.7, 100.9, 100.9, 100.8, 100.7, 100.6, 100.4]
+      }
+    };
+
+    let currentRegime = structuredClone(DEFAULT_REGIME);
+    let currentReports = [];
+    let currentPin = "";
+
+    function trackEvent(name, params = {}) {
+      if (typeof gtag === "function") gtag("event", name, params);
     }
 
     const now = new Date();
-    document.getElementById('todayLabel').textContent =
-      now.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric', weekday: 'short' });
+    document.getElementById("todayLabel").textContent =
+      now.toLocaleDateString("ko-KR", { month: "numeric", day: "numeric", weekday: "short" });
 
-    async function loadArchive(folder, selectId, openBtnId, latestCardId, eventPrefix) {
-      const select = document.getElementById(selectId);
-      const openBtn = document.getElementById(openBtnId);
-      const latestCard = document.getElementById(latestCardId);
+    function mergeRegime(base, incoming) {
+      if (!incoming || typeof incoming !== "object") return base;
+      return {
+        ...base,
+        ...incoming,
+        houseView: { ...base.houseView, ...(incoming.houseView || {}) },
+        cli: incoming.cli?.values?.length ? incoming.cli : base.cli
+      };
+    }
+
+    function renderCLIChart(targetId, labels, values) {
+      const wrap = document.getElementById(targetId);
+      if (!wrap || !values || values.length < 2) return;
+      const latest = values[values.length - 1];
+      const prev = values[values.length - 2];
+      const diff = latest - prev;
+
+      document.getElementById("mCliVal").textContent = latest.toFixed(1);
+      const momEl = document.getElementById("mCliMom");
+      momEl.textContent = `전월비 ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}pt`;
+      momEl.className = `cli-chg ${diff > 0 ? "up" : diff < 0 ? "down" : "flat"}`;
+
+      const W = 620, H = 155, padL = 36, padR = 14, padT = 14, padB = 26;
+      const minV = Math.min(...values, 100) - 0.3;
+      const maxV = Math.max(...values, 100) + 0.3;
+      const xStep = (W - padL - padR) / (values.length - 1);
+      const yPos = v => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+      const pts = values.map((v, i) => [padL + i * xStep, yPos(v)]);
+      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${(H - padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(H - padB).toFixed(1)} Z`;
+      const y100 = yPos(100);
+      const xLabels = labels.map((lb, i) => (values.length > 8 && i % 2 === 1 && i !== values.length - 1) ? "" : `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#64748b">${lb}</text>`).join("");
+      const dots = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.5}" fill="${i === pts.length - 1 ? "#008568" : "#5aa996"}" stroke="#fff" stroke-width="1.5" />`).join("");
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto"><defs><linearGradient id="hubCliGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#008568" stop-opacity="0.24"/><stop offset="100%" stop-color="#008568" stop-opacity="0.01"/></linearGradient></defs><line x1="${padL}" y1="${y100.toFixed(1)}" x2="${W - padR}" y2="${y100.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/><text x="${padL - 5}" y="${(y100 + 4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">100</text><path d="${areaPath}" fill="url(#hubCliGrad)"/><path d="${linePath}" fill="none" stroke="#008568" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xLabels}</svg>`;
+    }
+
+    function renderRegimeUI(state) {
+      currentRegime = state;
+      const hv = state.houseView || DEFAULT_REGIME.houseView;
+      const phase = PHASES.includes(hv.phase) ? hv.phase : "정점통과·위축대비";
+      const sig = ["green", "yellow", "red"].includes(hv.signal) ? hv.signal : "yellow";
+      const preset = PHASE_PRESETS[phase];
+      const dateStr = state.asOfDate || "-";
+
+      document.getElementById("simulatorCard").href = `./simulator.html?regime=${encodeURIComponent(phase)}`;
+      document.getElementById("mSimLink").href = `./simulator.html?regime=${encodeURIComponent(phase)}`;
+
+      document.getElementById("mRegimeTitle").textContent = phase;
+      document.getElementById("mRegimeSub").textContent = hv.sub || "";
+      document.getElementById("mRegimeDesc").textContent = hv.desc || preset.desc;
+      const badge = document.getElementById("mRegimeBadge");
+      badge.className = `badge-sig ${sig}`;
+      badge.textContent = SIG_LABELS[sig];
+
+      document.querySelectorAll("#mPhaseBar .phase-chip").forEach(el => {
+        el.classList.toggle("active", el.dataset.phase === phase);
+      });
+
+      renderCLIChart("mCliChart", state.cli?.labels || [], state.cli?.values || []);
+      document.getElementById("mCliDate").textContent = `기준일 ${dateStr}`;
+
+      document.getElementById("mCycleGrid").innerHTML = PHASES.map(p => {
+        const item = PHASE_PRESETS[p];
+        const cur = p === phase;
+        return `<div class="cycle-item ${cur ? "current" : ""}"><div style="font-size:12.5px;font-weight:800;">${p}${cur ? " · 현재" : ""}</div><div style="font-size:11px;color:var(--muted);margin:3px 0;">${item.feel}</div><div style="font-size:12px;line-height:1.45;">${item.body}</div></div>`;
+      }).join("");
+
+      const note = (hv.positionNote || "").trim() || preset.position;
+      document.getElementById("mPosBox").innerHTML = `<strong>지금 우리 위치 해석:</strong> ${note}`;
+
+      const s = preset.strategy;
+      document.getElementById("mStrategyBox").innerHTML = `
+        <div class="strategy-row"><strong>주식·성장</strong><div>${s.equity}</div></div>
+        <div class="strategy-row"><strong>채권·듀레이션</strong><div>${s.bond}</div></div>
+        <div class="strategy-row"><strong>원리금보장·현금</strong><div>${s.safe}</div></div>
+        <div class="strategy-row"><strong>상담 한 줄</strong><div>${s.talk}</div></div>
+      `;
+    }
+
+    function renderReportsUI(reports) {
+      currentReports = Array.isArray(reports) ? reports : [];
+      const select = document.getElementById("reportSelect");
+      const openBtn = document.getElementById("openReportBtn");
+
+      if (!currentReports.length) {
+        select.innerHTML = '<option value="">등록된 월/분기 리포트가 없습니다</option>';
+        openBtn.disabled = true;
+      } else {
+        select.innerHTML = currentReports.map(r =>
+          `<option value="${r.id}">[${r.type || "월간"}] ${r.period || ""} · ${r.title || ""}</option>`
+        ).join("");
+        openBtn.disabled = false;
+      }
+
+      const adminList = document.getElementById("adminReportList");
+      if (!currentReports.length) {
+        adminList.innerHTML = '<div style="font-size:12px;color:var(--muted);">등록된 리포트가 없습니다.</div>';
+      } else {
+        adminList.innerHTML = currentReports.map(r =>
+          `<div class="rpt-list-item"><div><strong>[${r.type || "월간"}] ${r.period || ""}</strong> ${r.title || ""}</div><button class="btn-del" type="button" data-del-id="${r.id}">삭제</button></div>`
+        ).join("");
+        adminList.querySelectorAll("[data-del-id]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("이 리포트를 삭제할까요?")) return;
+            await postApi({ pin: currentPin, action: "deleteReport", id: btn.dataset.delId });
+            await syncAllFromServer();
+          });
+        });
+      }
+    }
+
+    async function postApi(payload) {
+      if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+        throw new Error("API_URL 미설정");
+      }
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "SAVE_FAILED");
+      return out;
+    }
+
+    async function syncAllFromServer() {
+      let regime = structuredClone(DEFAULT_REGIME);
+      let reports = [];
+      try {
+        const cachedR = localStorage.getItem(REGIME_CACHE_KEY);
+        if (cachedR) regime = mergeRegime(regime, JSON.parse(cachedR));
+        const cachedP = localStorage.getItem(REPORTS_CACHE_KEY);
+        if (cachedP) reports = JSON.parse(cachedP);
+      } catch (e) {}
+
+      renderRegimeUI(regime);
+      renderReportsUI(reports);
+
+      if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+        return;
+      }
 
       try {
-        const res = await fetch(`./${folder}/index.json`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('index.json 없음');
-        const list = await res.json();
+        const res = await fetch(`${API_URL}?action=all&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.regime && data.regime.houseView) {
+            regime = mergeRegime(DEFAULT_REGIME, data.regime);
+            localStorage.setItem(REGIME_CACHE_KEY, JSON.stringify(regime));
+            renderRegimeUI(regime);
+          }
+          if (Array.isArray(data.reports)) {
+            reports = data.reports;
+            localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(reports));
+            renderReportsUI(reports);
+          }
+        }
+      } catch (e) {}
+    }
 
+    async function loadLogicArchive() {
+      const select = document.getElementById("logicSelect");
+      const openBtn = document.getElementById("openLogicBtn");
+      const latestCard = document.getElementById("latestLogicBtn");
+      try {
+        const res = await fetch("./logic-view/index.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("index.json 없음");
+        const list = await res.json();
         if (!Array.isArray(list) || list.length === 0) {
           select.innerHTML = '<option value="">등록된 자료 없음</option>';
           openBtn.disabled = true;
           return;
         }
-
-        select.innerHTML = list.map(item =>
-          `<option value="./${folder}/${item.file}">${item.date} · ${item.title}</option>`
-        ).join('');
-
+        select.innerHTML = list.map(item => `<option value="./logic-view/${item.file}">${item.date} · ${item.title}</option>`).join("");
         openBtn.onclick = () => {
           if (!select.value) return;
-          trackEvent(`open_${eventPrefix}_archive`, { file: select.value });
+          trackEvent("open_logic_view_archive", { file: select.value });
           location.href = select.value;
         };
-
         latestCard.onclick = () => {
-          const target = `./${folder}/${list[0].file}`;
-          trackEvent(`open_${eventPrefix}_latest`, { file: target });
+          const target = `./logic-view/${list[0].file}`;
+          trackEvent("open_logic_view_latest", { file: target });
           location.href = target;
         };
       } catch (e) {
         select.innerHTML = '<option value="">아직 등록된 자료가 없습니다</option>';
         openBtn.disabled = true;
-        latestCard.onclick = () => alert('해당 모듈의 첫 HTML 파일이 등록되면 자동으로 열립니다.');
+        latestCard.onclick = () => alert("로직앤뷰 스킬 첫 HTML 파일이 등록되면 자동으로 열립니다.");
       }
     }
 
-    loadArchive('logic-view', 'logicSelect', 'openLogicBtn', 'latestLogicBtn', 'logic_view');
-    loadArchive('market', 'marketSelect', 'openMarketBtn', 'latestMarketBtn', 'market');
+    const regimeModal = document.getElementById("regimeModal");
+    const reportModal = document.getElementById("reportModal");
+    const adminModal = document.getElementById("adminModal");
+
+    function closeRegimeToHome() {
+      regimeModal.classList.remove("open");
+    }
+
+    document.getElementById("openRegimeCard").addEventListener("click", () => {
+      trackEvent("open_regime_modal");
+      regimeModal.classList.add("open");
+    });
+    document.getElementById("closeRegimeModal").addEventListener("click", closeRegimeToHome);
+    document.getElementById("regimeBottomHomeBtn").addEventListener("click", closeRegimeToHome);
+    regimeModal.addEventListener("click", (e) => {
+      if (e.target === regimeModal) closeRegimeToHome();
+    });
+
+    document.getElementById("openReportBtn").addEventListener("click", () => {
+      const id = document.getElementById("reportSelect").value;
+      const r = currentReports.find(x => String(x.id) === String(id));
+      if (!r) return;
+      trackEvent("open_report_modal", { id: r.id });
+      document.getElementById("rptModalTitle").textContent = r.title || "Logic & View 리포트";
+      document.getElementById("rptModalMeta").textContent = `[${r.type || "월간"}] 기준: ${r.period || "-"}`;
+      document.getElementById("rptModalSummary").textContent = r.summary || "요약 없음";
+      document.getElementById("rptModalBody").textContent = r.content || "본문 텍스트가 없습니다. 아래 원본 링크를 확인해 주세요.";
+      const extWrap = document.getElementById("rptExternalWrap");
+      const extLink = document.getElementById("rptExternalLink");
+      if (r.url) {
+        extLink.href = r.url;
+        extWrap.style.display = "block";
+      } else {
+        extWrap.style.display = "none";
+      }
+      reportModal.classList.add("open");
+    });
+    document.getElementById("closeReportModal").addEventListener("click", () => reportModal.classList.remove("open"));
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("pinStep").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("pinInput").value = "";
+      adminModal.classList.add("open");
+    });
+    document.getElementById("cancelPinBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+    document.getElementById("closeAdminModal").addEventListener("click", () => adminModal.classList.remove("open"));
+
+    document.getElementById("verifyPinBtn").addEventListener("click", () => {
+      if (document.getElementById("pinInput").value !== ADMIN_PIN) {
+        alert("PIN이 일치하지 않습니다.");
+        return;
+      }
+      currentPin = ADMIN_PIN;
+      const hv = currentRegime.houseView || DEFAULT_REGIME.houseView;
+      document.getElementById("asOfInput").value = currentRegime.asOfDate || "";
+      document.getElementById("hvPhaseSelect").value = hv.phase;
+      document.getElementById("hvSignalSelect").value = hv.signal;
+      document.getElementById("hvSubInput").value = hv.sub || "";
+      document.getElementById("hvDescInput").value = hv.desc || "";
+      document.getElementById("posNoteInput").value = hv.positionNote || "";
+      document.getElementById("cliSeriesInput").value = (currentRegime.cli?.values || []).join(", ");
+      document.getElementById("cliLabelsInput").value = (currentRegime.cli?.labels || []).join(", ");
+
+      document.getElementById("pinStep").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+    });
+
+    document.querySelectorAll("#adminPanel .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#adminPanel .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isRegime = btn.dataset.tab === "regime";
+        document.getElementById("regimeForm").style.display = isRegime ? "block" : "none";
+        document.getElementById("reportAdminPanel").style.display = isRegime ? "none" : "block";
+      });
+    });
+
+    document.getElementById("regimeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawVals = document.getElementById("cliSeriesInput").value.split(",").map(s => Number(s.trim())).filter(n => !Number.isNaN(n));
+      const rawLabs = document.getElementById("cliLabelsInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      const nextRegime = {
+        asOfDate: document.getElementById("asOfInput").value,
+        houseView: {
+          phase: document.getElementById("hvPhaseSelect").value,
+          signal: document.getElementById("hvSignalSelect").value,
+          sub: document.getElementById("hvSubInput").value.trim(),
+          desc: document.getElementById("hvDescInput").value.trim(),
+          positionNote: document.getElementById("posNoteInput").value.trim()
+        },
+        cli: rawVals.length >= 2
+          ? { values: rawVals, labels: rawLabs.length === rawVals.length ? rawLabs : rawVals.map((_, i) => `${i + 1}월`) }
+          : currentRegime.cli
+      };
+
+      localStorage.setItem(REGIME_CACHE_KEY, JSON.stringify(nextRegime));
+      renderRegimeUI(nextRegime);
+
+      try {
+        await postApi({ pin: currentPin, action: "saveRegime", state: nextRegime });
+        alert("마켓레짐이 공용 시트에 반영되었습니다.");
+        adminModal.classList.remove("open");
+      } catch (err) {
+        alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
+      }
+    });
+
+    document.getElementById("reportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const report = {
+        id: "RPT_" + Date.now(),
+        type: document.getElementById("rptTypeSelect").value,
+        period: document.getElementById("rptPeriodInput").value.trim(),
+        title: document.getElementById("rptTitleInput").value.trim(),
+        summary: document.getElementById("rptSummaryInput").value.trim(),
+        url: document.getElementById("rptUrlInput").value.trim(),
+        content: document.getElementById("rptContentInput").value.trim()
+      };
+
+      const nextReports = [report, ...currentReports];
+      localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
+      renderReportsUI(nextReports);
+
+      try {
+        await postApi({ pin: currentPin, action: "addReport", report });
+        document.getElementById("reportForm").reset();
+        await syncAllFromServer();
+        alert("월/분기 리포트가 등록되어 전 직원에게 공유됩니다.");
+      } catch (err) {
+        alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
+      }
+    });
+
+    loadLogicArchive();
+    syncAllFromServer();
   </script>
 </body>
 </html>
