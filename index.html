@@ -611,6 +611,18 @@
     let currentReports = [];
     let currentPin = "";
 
+    function formatPeriod(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      if (/^\d{4}-\d{2}$/.test(s) || /^\d{4}-Q[1-4]$/i.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+        return kst.toISOString().slice(0, 7);
+      }
+      return s;
+    }
+
     function trackEvent(name, params = {}) {
       if (typeof gtag === "function") gtag("event", name, params);
     }
@@ -709,7 +721,7 @@
         openBtn.disabled = true;
       } else {
         select.innerHTML = currentReports.map(r =>
-          `<option value="${r.id}">[${r.type || "월간"}] ${r.period || ""} · ${r.title || ""}</option>`
+          `<option value="${r.id}">[${r.type || "월간"}] ${formatPeriod(r.period)} · ${r.title || ""}</option>`
         ).join("");
         openBtn.disabled = false;
       }
@@ -719,47 +731,48 @@
         adminList.innerHTML = '<div style="font-size:12px;color:var(--muted);">등록된 리포트가 없습니다.</div>';
       } else {
         adminList.innerHTML = currentReports.map(r =>
-          `<div class="rpt-list-item"><div><strong>[${r.type || "월간"}] ${r.period || ""}</strong> ${r.title || ""}</div><button class="btn-del" type="button" data-del-id="${r.id}">삭제</button></div>`
+          `<div class="rpt-list-item"><div><strong>[${r.type || "월간"}] ${formatPeriod(r.period)}</strong> ${r.title || ""}</div><button class="btn-del" type="button" data-del-id="${r.id}">삭제</button></div>`
         ).join("");
-       adminList.querySelectorAll("[data-del-id]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (!confirm("이 리포트를 삭제할까요?")) return;
-          const targetId = String(btn.dataset.delId);
-          const prevReports = [...currentReports];
-          const nextReports = currentReports.filter(r => String(r.id) !== targetId);
+        adminList.querySelectorAll("[data-del-id]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("이 리포트를 삭제할까요?")) return;
+            const targetId = String(btn.dataset.delId);
+            const prevReports = [...currentReports];
+            const nextReports = currentReports.filter(r => String(r.id) !== targetId);
 
-          localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
-          renderReportsUI(nextReports);
+            localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
+            renderReportsUI(nextReports);
 
-          try {
-            await postApi({ pin: currentPin, action: "deleteReport", id: targetId });
-          } catch (err) {
-            currentReports = prevReports;
-            localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(prevReports));
-            renderReportsUI(prevReports);
-            alert(`삭제 동기화 실패 (${err.message})`);
-          }
+            try {
+              await postApi({ pin: currentPin, action: "deleteReport", id: targetId });
+            } catch (err) {
+              currentReports = prevReports;
+              localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(prevReports));
+              renderReportsUI(prevReports);
+              alert(`삭제 동기화 실패 (${err.message})`);
+            }
+          });
         });
-      });
       }
     }
 
     async function postApi(payload) {
-  if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
-    throw new Error("API_URL 미설정");
-  }
-  await fetch(API_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
-  await new Promise(r => setTimeout(r, 800));
-  if (typeof syncAllFromServer === "function") {
-    await syncAllFromServer();
-  }
-  return { ok: true, mode: "no-cors" };
-}
+      if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+        throw new Error("API_URL 미설정");
+      }
+      await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      await new Promise(r => setTimeout(r, 800));
+      if (typeof syncAllFromServer === "function") {
+        await syncAllFromServer();
+      }
+      return { ok: true, mode: "no-cors" };
+    }
+
     async function syncAllFromServer() {
       let regime = structuredClone(DEFAULT_REGIME);
       let reports = [];
@@ -850,7 +863,7 @@
       if (!r) return;
       trackEvent("open_report_modal", { id: r.id });
       document.getElementById("rptModalTitle").textContent = r.title || "Logic & View 리포트";
-      document.getElementById("rptModalMeta").textContent = `[${r.type || "월간"}] 기준: ${r.period || "-"}`;
+      document.getElementById("rptModalMeta").textContent = `[${r.type || "월간"}] 기준: ${formatPeriod(r.period) || "-"}`;
       document.getElementById("rptModalSummary").textContent = r.summary || "요약 없음";
       document.getElementById("rptModalBody").textContent = r.content || "본문 텍스트가 없습니다. 아래 원본 링크를 확인해 주세요.";
       const extWrap = document.getElementById("rptExternalWrap");
