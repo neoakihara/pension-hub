@@ -732,19 +732,21 @@
     }
 
     async function postApi(payload) {
-      if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
-        throw new Error("API_URL 미설정");
-      }
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const out = await res.json();
-      if (!out.ok) throw new Error(out.error || "SAVE_FAILED");
-      return out;
-    }
-
+  if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+    throw new Error("API_URL 미설정");
+  }
+  await fetch(API_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  await new Promise(r => setTimeout(r, 800));
+  if (typeof syncAllFromServer === "function") {
+    await syncAllFromServer();
+  }
+  return { ok: true, mode: "no-cors" };
+}
     async function syncAllFromServer() {
       let regime = structuredClone(DEFAULT_REGIME);
       let reports = [];
