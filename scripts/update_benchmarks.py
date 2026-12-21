@@ -5,7 +5,7 @@ import yfinance as yf
 TICKERS = {
     "bm1": {"label": "S&P 500 지수", "symbol": "^GSPC"},
     "bm2": {"label": "NASDAQ 100 지수", "symbol": "^NDX"},
-    "bm3": {"label": "KODEX 200 (KOSPI 200 대체)", "symbol": "069500.KS"},
+    "bm3": {"label": "KOSPI 지수", "symbol": "^KS11"},
 }
 
 def main():
