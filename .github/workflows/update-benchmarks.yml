@@ -1,0 +1,35 @@
+name: Update Benchmarks JSON
+
+on:
+  schedule:
+    - cron: "0 23 * * 1-5" # UTC 23:00 (KST 화~토 08:00)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install yfinance
+
+      - name: Run update script
+        run: python scripts/update_benchmarks.py
+
+      - name: Commit & Push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks.json
+          git diff --cached --quiet || git commit -m "chore: update benchmarks.json"
+          git push
