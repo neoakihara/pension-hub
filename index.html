@@ -1051,7 +1051,10 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
      const r = currentReports.find(x => String(x.id) === String(id));
      if (!r) return;
      trackEvent("open_report_modal", { id: r.id });
-
+if (r.url && /\.html?(\?|#|$)/i.test(r.url)) {
+      window.open(r.url, "_blank", "noopener");
+      return;
+    }
      if (r.cardData && typeof r.cardData === "object") {
        openReportCardViewer(r);
        return;
