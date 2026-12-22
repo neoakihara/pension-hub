@@ -1209,7 +1209,7 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
        content: document.getElementById("rptContentInput").value.trim(),
        cardData: buildReportCardDataFromForm()
      };
-
+saveCardToMap(report);
      const nextReports = [report, ...currentReports];
      localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
      renderReportsUI(nextReports);
