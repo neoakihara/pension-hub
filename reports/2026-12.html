@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<style>
+:root{--p:#007a5e;--d:#034d3b;--bg:#f4f6f5;--card:#fff;--line:#e2e8e6;--text:#14201c;--muted:#5d6b66;--up:#d9383a;--down:#1d5fd6;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:520px;margin:0 auto;padding:12px 12px 88px}
+.hero{background:linear-gradient(155deg,var(--d),var(--p));color:#fff;border-radius:16px;padding:16px}
+.hero h1{margin:6px 0;font-size:19px}.hero p{margin:0;font-size:13px;line-height:1.5}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.14);border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:15px}.kpi span{font-size:10px;opacity:.9}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--p);border-radius:14px;padding:14px;margin-bottom:10px}
+.mp-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fafcfb}
+.mp-nums{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700}
+.mp-nums span{background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:7px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.cal-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.cal-date{min-width:64px;font-weight:800;color:var(--p)}.cal-tag{background:#fef3c7;color:#92400e;font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px}
+.quote{border-left:3px solid var(--p);background:#f0f8f5;padding:10px;border-radius:0 10px 10px 0;font-size:13px;font-weight:600}
+.target-box{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{background:var(--p);color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<section class="hero">
+  <div style="font-size:11px;opacity:.9;">2026-12 · 2026.12.01 · 노랑 · 중립/주의 · 행내한</div>
+  <h1>정점통과 · 위축대비</h1>
+  <p>아직 경기 지표에 체력이 있을 때, 한곳에 쏠린 테마는 덜어내고 방어선을 한 칸 올려둘 시점입니다.</p>
+  <div class="kpi-row">
+    <div class="kpi"><span>한국 CLI</span><b>100.4</b><span>전월비 -0.2pt</span></div>
+    <div class="kpi"><span>국면 MP 3M</span><b>-1.03%</b><span>방어 우위</span></div>
+    <div class="kpi"><span>국면 MP 1M</span><b>+0.38%</b><span>완만 반등</span></div>
+  </div>
+</section>
+<nav class="tabs">
+  <button class="tab-btn active" data-t="v">요약</button>
+  <button class="tab-btn" data-t="m">MP 성과</button>
+  <button class="tab-btn" data-t="w">일정</button>
+  <button class="tab-btn" data-t="a">화법</button>
+</nav>
+<section class="panel active" id="v"><div class="card"><ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.6;"><li>수준: 100.4로 장기추세선(100.0) 위에 있어 당장 침체 국면은 아닙니다.</li><li>기울기: 여름 정점(100.9)을 지나 완만하게 식어가는 구간입니다.</li><li>의미: 지표에 체력이 있을 때 쏠림을 덜어내고 방어선을 한 칸 올릴 때입니다.</li></ul></div></section>
+<section class="panel" id="m"><div class="card">
+  <div class="mp-item"><b>★ 정점통과 · 위축대비 MP</b><div class="mp-nums"><span class="pos">1M +0.38%</span><span class="neg">3M -1.03%</span><span class="neg">1Y -0.20%</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:5px;">GIC 3년 4.5%(50) · 미국10년국채(15) · 달러단기채(15) · MMF/RP(10) · TDF(10)</div></div>
+  <div class="mp-item"><b>하나 MP 공격투자형 (3M -17.81%)</b><div class="mp-nums"><span>1M -0.12%</span><span>1Y +43.00%</span></div></div>
+  <div class="mp-item"><b>디폴트 적극투자형 (3M -12.52%)</b><div class="mp-nums"><span>1M +1.25%</span><span>1Y -2.80%</span></div></div>
+  <div style="font-size:11px;color:var(--muted);">※. 정점통과·위축국면의 MP는 기대수익 약 3.9% · 예상변동 약 2.3% (내부 모델 가정치, 분산계수 0.88)</div>
+</div></section>
+<section class="panel" id="w"><div class="card"><div class="cal-item"><div class="cal-date">12.04(금)</div><div><b>미국 11월 비농업고용(NFP)</b><br/>고용 둔화 폭 확인 → 연준 인하 속도 출발점</div></div><div class="cal-item"><div class="cal-date">12.08~09</div><div><b>미국 12월 FOMC 정례회의</b><span class="cal-tag">핵심</span><br/>기준금리·점도표·파월 기자회견 톤 점검</div></div><div class="cal-item"><div class="cal-date">12.10(목)</div><div><b>미국 11월 소비자물가(CPI)</b><span class="cal-tag">핵심</span><br/>근원 주거·서비스 둔화 여부 점검</div></div><div class="cal-item"><div class="cal-date">12.15(화)</div><div><b>미국 11월 생산자물가(PPI)</b><br/>CPI 선행 도매물가 추이 체크</div></div></div></section>
+<section class="panel" id="a"><div class="card"><p class="quote">"떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 지표에 체력이 있을 때 고변동 쏠림을 덜어내고 방어선을 한 칸 올려두는 것이 DC·IRP 계좌를 지키는 가장 유리한 타이밍입니다."</p><div class="target-box"><b>① 고변동 테마 편중 손님</b><p>&quot;상품 개수는 4~5개여도 결국 같은 방향으로 움직이는 테마라면 분산이 아닙니다. 채권과 확정금리로 균형을 맞추세요.&quot;</p></div><div class="target-box"><b>② 예금 만기 도래 손님</b><p>&quot;1년짜리 예금은 내년 만기 때 금리가 내려가 있으면 아쉬움이 큽니다. 3년 등으로 나누어 고정해 보세요.&quot;</p></div><div class="target-box"><b>③ 변동성 불안 중립형 손님</b><p>&quot;단기 흔들림마다 갈아타기보다 정해진 안전판 덕분에 끝까지 완주하는 게 핵심입니다.&quot;</p></div></div></section>
+</main>
+<div class="sticky"><span style="font-size:10.5px;color:var(--muted);">행내한 · 배포 금지 · 설명서 필수</span><a class="btn" href="https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk" target="_blank" rel="noopener">원본 PDF</a></div>
+<script>
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');
+}));
+</script></body></html>
