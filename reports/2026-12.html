@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>[TEST] Logic &amp; View 2026-12 | Hub Theme</title>
+  <title>Logic &amp; View 2026-12 | Hub Theme</title>
   <style>
     :root {
       --hub-primary: #007a5e;
@@ -29,27 +29,7 @@
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
-    .sandbox-bar {
-      background: #034d3b;
-      color: #e9f5f1;
-      font-size: 11px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .sandbox-bar button {
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-    }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 12px 14px 104px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 104px; }
 
     .hero {
       background: linear-gradient(155deg, var(--hub-dark) 0%, var(--hub-mid) 58%, var(--hub-primary) 100%);
@@ -58,13 +38,33 @@
       padding: 18px;
       box-shadow: 0 8px 22px rgba(3, 77, 59, 0.16);
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       font-size: 10.5px; font-weight: 700; letter-spacing: 0.2px;
       padding: 4px 9px; border-radius: 6px;
       background: rgba(255,255,255,0.16); color: #fff;
     }
     .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .home-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.34);
+    }
+    .home-btn:active { background: rgba(255,255,255,0.28); }
     .hero h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.4px; }
     .hero p { font-size: 13px; line-height: 1.55; margin: 0; color: rgba(255,255,255,0.92); }
 
@@ -160,40 +160,40 @@
     .target-box b { font-size: 13.5px; color: var(--hub-dark); }
     .target-box p { font-size: 12.5px; line-height: 1.5; margin: 6px 0 0; color: var(--muted); }
 
-    .toast {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: var(--badge-bg); border: 1px solid #b7dfd2; color: var(--hub-dark);
-      font-size: 12px; display: none; line-height: 1.45;
-    }
     .sticky {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
       background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line); padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     }
     .sticky-inner {
       max-width: 520px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .notice { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+    .notice {
+      flex: 1 1 auto;
+      font-size: 10.5px; color: var(--muted); line-height: 1.4;
+      padding-left: 2px;
+    }
     .btn-pdf {
-      flex-shrink: 0; background: var(--hub-primary); color: #fff; border: 0;
-      font-size: 12.5px; font-weight: 700; padding: 10px 14px; border-radius: 10px;
-      cursor: pointer;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: var(--hub-primary); color: #fff; border: 0;
+      font-size: 12.5px; font-weight: 700; padding: 10px 15px; border-radius: 10px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
     }
   </style>
 </head>
 <body>
-  <div class="sandbox-bar">
-    <span>LOGIC &amp; VIEW HUB · 2026-12 테스트</span>
-    <button type="button" id="toggleSafePdf">PDF 링크: 안전모드(ON)</button>
-  </div>
-
   <main class="wrap">
     <section class="hero">
-      <div class="badges">
-        <span class="badge">MONTHLY · 2026.12.01</span>
-        <span class="badge warn">노랑 · 중립/주의</span>
-        <span class="badge">행내한</span>
+      <div class="hero-top">
+        <div class="badges">
+          <span class="badge">MONTHLY · 2026.12.01</span>
+          <span class="badge warn">노랑 · 중립/주의</span>
+          <span class="badge">행내한</span>
+        </div>
+        <a class="home-btn" href="https://neoakihara.github.io/pension-hub/">← Hub 홈</a>
       </div>
       <h1>정점통과 · 위축대비</h1>
       <p>아직 경기 지표에 체력이 있을 때, 한곳에 쏠린 테마는 덜어내고 방어선을 한 칸 올려둘 시점입니다.</p>
@@ -351,25 +351,16 @@
         </div>
       </div>
     </section>
-
-    <div class="toast" id="toast"></div>
   </main>
 
   <div class="sticky">
     <div class="sticky-inner">
       <span class="notice">행내한 · 고객 직접 배포 금지<br/>가입 전 설명의무·투자설명서 확인 필수</span>
-      <button type="button" class="btn-pdf" id="pdfBtn">원본 PDF 열기</button>
+      <a class="btn-pdf" href="https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">원본 PDF 열기</a>
     </div>
   </div>
 
   <script>
-    const DRIVE_PDF_URL = 'https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk';
-    let safePdfMode = true;
-
-    const toast = document.getElementById('toast');
-    const toggleBtn = document.getElementById('toggleSafePdf');
-    const pdfBtn = document.getElementById('pdfBtn');
-
     document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
@@ -386,20 +377,6 @@
         btn.classList.add('active');
         document.getElementById('mp-' + btn.dataset.mp).classList.add('active');
       });
-    });
-
-    toggleBtn.addEventListener('click', () => {
-      safePdfMode = !safePdfMode;
-      toggleBtn.textContent = safePdfMode ? 'PDF 링크: 안전모드(ON)' : 'PDF 링크: 실연결(OFF)';
-    });
-
-    pdfBtn.addEventListener('click', () => {
-      if (safePdfMode) {
-        toast.style.display = 'block';
-        toast.textContent = '테스트 안전모드: 실제 드라이브 이동 대신 클릭 이벤트만 확인했습니다.';
-      } else {
-        window.open(DRIVE_PDF_URL, '_blank', 'noopener');
-      }
     });
   </script>
 </body>
