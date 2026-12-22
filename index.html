@@ -615,6 +615,39 @@
    const ADMIN_PIN = "1234";
    const REGIME_CACHE_KEY = "lv_hub_regime_v1";
    const REPORTS_CACHE_KEY = "lv_hub_reports_v1";
+const CARD_MAP_KEY = "lv_hub_card_map_v1";
+
+   function cardFallbackKey(report) {
+     return `${String(report?.type || "월간").trim()}|${String(formatPeriod(report?.period || "")).trim()}|${String(report?.title || "").trim()}`;
+   }
+
+   function loadCardMap() {
+     try { return JSON.parse(localStorage.getItem(CARD_MAP_KEY) || "{}"); }
+     catch (e) { return {}; }
+   }
+
+   function saveCardToMap(report) {
+     if (!report || !report.cardData) return;
+     const map = loadCardMap();
+     if (report.id) map[`id:${String(report.id)}`] = report.cardData;
+     const fk = cardFallbackKey(report);
+     if (fk !== "||") map[`key:${fk}`] = report.cardData;
+     localStorage.setItem(CARD_MAP_KEY, JSON.stringify(map));
+   }
+
+   function attachCachedCards(reports) {
+     const map = loadCardMap();
+     return (Array.isArray(reports) ? reports : []).map(r => {
+       if (r && r.cardData && typeof r.cardData === "object") {
+         saveCardToMap(r);
+         return r;
+       }
+       const byId = r && r.id ? map[`id:${String(r.id)}`] : null;
+       const byKey = r ? map[`key:${cardFallbackKey(r)}`] : null;
+       const cached = byId || byKey;
+       return cached ? { ...r, cardData: cached } : r;
+     });
+   }
 
    const PHASES = ["경기확장기", "정점통과·위축대비", "금리인하·침체기", "경기회복 초입"];
    const SIG_LABELS = { green: "양호·긍정", yellow: "중립·주의", red: "경계·위험" };
