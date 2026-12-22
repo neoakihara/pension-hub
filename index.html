@@ -925,6 +925,7 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
          }
          if (Array.isArray(data.reports)) {
            reports = data.reports;
+           reports = attachCachedCards(reports);
            localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(reports));
            renderReportsUI(reports);
          }
