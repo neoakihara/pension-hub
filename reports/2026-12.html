@@ -1,383 +1,383 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Logic &amp; View 2026-12 | Hub Theme</title>
-  <style>
-    :root {
-      --hub-primary: #007a5e;
-      --hub-dark: #034d3b;
-      --hub-mid: #0b6b52;
-      --bg: #f4f6f5;
-      --card: #ffffff;
-      --line: #e2e8e6;
-      --text: #14201c;
-      --muted: #5d6b66;
-      --badge-bg: #e7f3ef;
-      --badge-text: #007a5e;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --up: #d9383a;
-      --down: #1d5fd6;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 104px; }
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+ <title>Logic &amp; View 2026-12 | Hub Theme</title>
+ <style>
+   :root {
+     --hub-primary: #007a5e;
+     --hub-dark: #034d3b;
+     --hub-mid: #0b6b52;
+     --bg: #f4f6f5;
+     --card: #ffffff;
+     --line: #e2e8e6;
+     --text: #14201c;
+     --muted: #5d6b66;
+     --badge-bg: #e7f3ef;
+     --badge-text: #007a5e;
+     --warn-bg: #fef3c7;
+     --warn-text: #92400e;
+     --up: #d9383a;
+     --down: #1d5fd6;
+   }
+   * { box-sizing: border-box; }
+   body {
+     margin: 0;
+     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+     background: var(--bg);
+     color: var(--text);
+     -webkit-font-smoothing: antialiased;
+   }
+   .wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 104px; }
 
-    .hero {
-      background: linear-gradient(155deg, var(--hub-dark) 0%, var(--hub-mid) 58%, var(--hub-primary) 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 22px rgba(3, 77, 59, 0.16);
-    }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.2px;
-      padding: 4px 9px; border-radius: 6px;
-      background: rgba(255,255,255,0.16); color: #fff;
-    }
-    .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
-    .home-btn {
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.34);
-    }
-    .home-btn:active { background: rgba(255,255,255,0.28); }
-    .hero h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.4px; }
-    .hero p { font-size: 13px; line-height: 1.55; margin: 0; color: rgba(255,255,255,0.92); }
+   .hero {
+     background: linear-gradient(155deg, var(--hub-dark) 0%, var(--hub-mid) 58%, var(--hub-primary) 100%);
+     color: #fff;
+     border-radius: 18px;
+     padding: 18px;
+     box-shadow: 0 8px 22px rgba(3, 77, 59, 0.16);
+   }
+   .hero-top {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 8px;
+     margin-bottom: 10px;
+   }
+   .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+   .badge {
+     font-size: 10.5px; font-weight: 700; letter-spacing: 0.2px;
+     padding: 4px 9px; border-radius: 6px;
+     background: rgba(255,255,255,0.16); color: #fff;
+   }
+   .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+   .home-btn {
+     flex-shrink: 0;
+     white-space: nowrap;
+     font-size: 11px;
+     font-weight: 700;
+     color: #fff;
+     text-decoration: none;
+     padding: 5px 10px;
+     border-radius: 999px;
+     background: rgba(255,255,255,0.18);
+     border: 1px solid rgba(255,255,255,0.34);
+   }
+   .home-btn:active { background: rgba(255,255,255,0.28); }
+   .hero h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.4px; }
+   .hero p { font-size: 13px; line-height: 1.55; margin: 0; color: rgba(255,255,255,0.92); }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-    .kpi {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 12px; padding: 10px 6px; text-align: center;
-    }
-    .kpi .lbl { display: block; font-size: 10.5px; color: rgba(255,255,255,0.82); }
-    .kpi .val { display: block; font-size: 16.5px; font-weight: 800; margin: 2px 0; color: #fff; }
-    .kpi .sub { display: block; font-size: 10px; color: rgba(255,255,255,0.85); }
+   .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+   .kpi {
+     background: rgba(255,255,255,0.12);
+     border: 1px solid rgba(255,255,255,0.22);
+     border-radius: 12px; padding: 10px 6px; text-align: center;
+   }
+   .kpi .lbl { display: block; font-size: 10.5px; color: rgba(255,255,255,0.82); }
+   .kpi .val { display: block; font-size: 16.5px; font-weight: 800; margin: 2px 0; color: #fff; }
+   .kpi .sub { display: block; font-size: 10px; color: rgba(255,255,255,0.85); }
 
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      margin: 12px 0; position: sticky; top: 0; z-index: 10;
-      background: rgba(244,246,245,0.94); backdrop-filter: blur(8px);
-      padding: 6px; border-radius: 14px; border: 1px solid var(--line);
-    }
-    .sub-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      margin: 10px 0 12px;
-    }
-    .tab-btn {
-      border: 1px solid var(--line); background: #fff; color: var(--muted);
-      border-radius: 10px; padding: 9px 4px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--hub-primary); color: #fff; border-color: var(--hub-primary);
-    }
+   .tabs {
+     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+     margin: 12px 0; position: sticky; top: 0; z-index: 10;
+     background: rgba(244,246,245,0.94); backdrop-filter: blur(8px);
+     padding: 6px; border-radius: 14px; border: 1px solid var(--line);
+   }
+   .sub-tabs {
+     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+     margin: 10px 0 12px;
+   }
+   .tab-btn {
+     border: 1px solid var(--line); background: #fff; color: var(--muted);
+     border-radius: 10px; padding: 9px 4px; font-size: 12.5px; font-weight: 700;
+     cursor: pointer;
+   }
+   .tab-btn.active {
+     background: var(--hub-primary); color: #fff; border-color: var(--hub-primary);
+   }
 
-    .panel, .mp-panel { display: none; }
-    .panel.active, .mp-panel.active { display: block; }
+   .panel, .mp-panel { display: none; }
+   .panel.active, .mp-panel.active { display: block; }
 
-    .card {
-      background: var(--card); border-radius: 16px; padding: 16px;
-      margin-bottom: 12px; border: 1px solid var(--line);
-      border-top: 3px solid var(--hub-primary);
-      box-shadow: 0 2px 10px rgba(20, 32, 28, 0.04);
-    }
-    .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .tag {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
-      padding: 3px 7px; border-radius: 5px;
-      background: var(--badge-bg); color: var(--badge-text);
-    }
-    .card h2 { font-size: 15px; margin: 0; color: var(--text); }
+   .card {
+     background: var(--card); border-radius: 16px; padding: 16px;
+     margin-bottom: 12px; border: 1px solid var(--line);
+     border-top: 3px solid var(--hub-primary);
+     box-shadow: 0 2px 10px rgba(20, 32, 28, 0.04);
+   }
+   .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+   .tag {
+     font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
+     padding: 3px 7px; border-radius: 5px;
+     background: var(--badge-bg); color: var(--badge-text);
+   }
+   .card h2 { font-size: 15px; margin: 0; color: var(--text); }
 
-    .bullet { margin: 0; padding-left: 17px; font-size: 13.5px; line-height: 1.65; }
-    .bullet li + li { margin-top: 6px; }
+   .bullet { margin: 0; padding-left: 17px; font-size: 13.5px; line-height: 1.65; }
+   .bullet li + li { margin-top: 6px; }
 
-    .mp-item {
-      border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px; margin-bottom: 8px; background: #fafcfb;
-    }
-    .mp-item.highlight {
-      border: 1.5px solid var(--hub-primary); background: #f0f8f5;
-    }
-    .mp-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .mp-nums { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; margin-top: 7px; }
-    .mp-nums span {
-      background: #fff; border: 1px solid var(--line);
-      padding: 3px 8px; border-radius: 8px;
-    }
-    .mp-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
-    .pos { color: var(--up); } .neg { color: var(--down); }
+   .mp-item {
+     border: 1px solid var(--line); border-radius: 12px;
+     padding: 12px; margin-bottom: 8px; background: #fafcfb;
+   }
+   .mp-item.highlight {
+     border: 1.5px solid var(--hub-primary); background: #f0f8f5;
+   }
+   .mp-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+   .mp-nums { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; margin-top: 7px; }
+   .mp-nums span {
+     background: #fff; border: 1px solid var(--line);
+     padding: 3px 8px; border-radius: 8px;
+   }
+   .mp-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+   .pos { color: var(--up); } .neg { color: var(--down); }
 
-    .footnote {
-      margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45;
-    }
+   .footnote {
+     margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+   }
 
-    .cal-item {
-      display: flex; gap: 10px; padding: 10px 0;
-      border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.45;
-    }
-    .cal-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .cal-date { min-width: 68px; font-weight: 800; color: var(--hub-primary); font-size: 12px; }
-    .cal-tag {
-      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
-      margin-left: 4px; background: var(--warn-bg); color: var(--warn-text);
-    }
+   .cal-item {
+     display: flex; gap: 10px; padding: 10px 0;
+     border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.45;
+   }
+   .cal-item:last-child { border-bottom: 0; padding-bottom: 0; }
+   .cal-date { min-width: 68px; font-weight: 800; color: var(--hub-primary); font-size: 12px; }
+   .cal-tag {
+     font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+     margin-left: 4px; background: var(--warn-bg); color: var(--warn-text);
+   }
 
-    .quote {
-      border-left: 3.5px solid var(--hub-primary); background: #f0f8f5;
-      padding: 12px; border-radius: 0 12px 12px 0;
-      font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; font-weight: 600;
-    }
-    .target-box {
-      border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px; margin-bottom: 8px; background: #fafcfb;
-    }
-    .target-box b { font-size: 13.5px; color: var(--hub-dark); }
-    .target-box p { font-size: 12.5px; line-height: 1.5; margin: 6px 0 0; color: var(--muted); }
+   .quote {
+     border-left: 3.5px solid var(--hub-primary); background: #f0f8f5;
+     padding: 12px; border-radius: 0 12px 12px 0;
+     font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; font-weight: 600;
+   }
+   .target-box {
+     border: 1px solid var(--line); border-radius: 12px;
+     padding: 12px; margin-bottom: 8px; background: #fafcfb;
+   }
+   .target-box b { font-size: 13.5px; color: var(--hub-dark); }
+   .target-box p { font-size: 12.5px; line-height: 1.5; margin: 6px 0 0; color: var(--muted); }
 
-    .sticky {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    }
-    .sticky-inner {
-      max-width: 520px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .notice {
-      flex: 1 1 auto;
-      font-size: 10.5px; color: var(--muted); line-height: 1.4;
-      padding-left: 2px;
-    }
-    .btn-pdf {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      background: var(--hub-primary); color: #fff; border: 0;
-      font-size: 12.5px; font-weight: 700; padding: 10px 15px; border-radius: 10px;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
-    }
-  </style>
+   .sticky {
+     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+     background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+     border-top: 1px solid var(--line);
+     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+   }
+   .sticky-inner {
+     max-width: 520px; margin: 0 auto;
+     display: flex; align-items: center; justify-content: space-between; gap: 12px;
+   }
+   .notice {
+     flex: 1 1 auto;
+     font-size: 10.5px; color: var(--muted); line-height: 1.4;
+     padding-left: 2px;
+   }
+   .btn-pdf {
+     flex: 0 0 auto;
+     white-space: nowrap;
+     background: var(--hub-primary); color: #fff; border: 0;
+     font-size: 12.5px; font-weight: 700; padding: 10px 15px; border-radius: 10px;
+     cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+   }
+ </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-        <div class="badges">
-          <span class="badge">MONTHLY · 2026.12.01</span>
-          <span class="badge warn">노랑 · 중립/주의</span>
-          <span class="badge">행내한</span>
-        </div>
-        <a class="home-btn" href="https://neoakihara.github.io/pension-hub/">← Hub 홈</a>
-      </div>
-      <h1>정점통과 · 위축대비</h1>
-      <p>아직 경기 지표에 체력이 있을 때, 한곳에 쏠린 테마는 덜어내고 방어선을 한 칸 올려둘 시점입니다.</p>
-      <div class="kpi-row">
-        <div class="kpi"><span class="lbl">한국 CLI</span><span class="val">100.4</span><span class="sub">전월비 -0.2pt</span></div>
-        <div class="kpi"><span class="lbl">국면 MP 3M</span><span class="val">-1.03%</span><span class="sub">방어 우위</span></div>
-        <div class="kpi"><span class="lbl">국면 MP 1M</span><span class="val">+0.38%</span><span class="sub">완만 반등</span></div>
-      </div>
-    </section>
+ <main class="wrap">
+   <section class="hero">
+     <div class="hero-top">
+       <div class="badges">
+         <span class="badge">MONTHLY · 2026.12.01</span>
+         <span class="badge warn">노랑 · 중립/주의</span>
+         <span class="badge">행내한</span>
+       </div>
+       <a class="home-btn" href="https://neoakihara.github.io/pension-hub/">← Hub 홈</a>
+     </div>
+     <h1>정점통과 · 위축대비</h1>
+     <p>아직 경기 지표에 체력이 있을 때, 한곳에 쏠린 테마는 덜어내고 방어선을 한 칸 올려둘 시점입니다.</p>
+     <div class="kpi-row">
+       <div class="kpi"><span class="lbl">한국 CLI</span><span class="val">100.4</span><span class="sub">전월비 -0.2pt</span></div>
+       <div class="kpi"><span class="lbl">국면 MP 3M</span><span class="val">-1.03%</span><span class="sub">방어 우위</span></div>
+       <div class="kpi"><span class="lbl">국면 MP 1M</span><span class="val">+0.38%</span><span class="sub">완만 반등</span></div>
+     </div>
+   </section>
 
-    <nav class="tabs" aria-label="리포트 섹션">
-      <button type="button" class="tab-btn active" data-tab="view">요약</button>
-      <button type="button" class="tab-btn" data-tab="tracking">MP 성과</button>
-      <button type="button" class="tab-btn" data-tab="watch">일정</button>
-      <button type="button" class="tab-btn" data-tab="action">화법</button>
-    </nav>
+   <nav class="tabs" aria-label="리포트 섹션">
+     <button type="button" class="tab-btn active" data-tab="view">요약</button>
+     <button type="button" class="tab-btn" data-tab="tracking">MP 성과</button>
+     <button type="button" class="tab-btn" data-tab="watch">일정</button>
+     <button type="button" class="tab-btn" data-tab="action">화법</button>
+   </nav>
 
-    <!-- 1. 요약 -->
-    <section class="panel active" id="view">
-      <div class="card">
-        <div class="card-head"><span class="tag">VIEW</span><h2>전월 대비 핵심 3줄</h2></div>
-        <ul class="bullet">
-          <li><b>수준:</b> 100.4로 장기추세선(100.0) 위에 있어 당장 침체 국면은 아닙니다.</li>
-          <li><b>기울기:</b> 여름 정점(100.9)을 지나 완만하게 식어가는 구간입니다.</li>
-          <li><b>의미:</b> 지표에 체력이 있을 때 쏠림을 덜어내고 방어선을 한 칸 올릴 때입니다.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-head"><span class="tag">GUIDE</span><h2>이달의 액션</h2></div>
-        <ul class="bullet">
-          <li><b>주식·성장자산:</b> 덜어내고 선별 (배당·퀄리티·글로벌 대형주 중심)</li>
-          <li><b>채권:</b> 완충재 채우기 (우량 국공채·달러단기채·채권혼합)</li>
-          <li><b>원리금보장·현금:</b> 만기 분산·지키기 (3년 GIC·MMF/RP)</li>
-        </ul>
-      </div>
-    </section>
+   <!-- 1. 요약 -->
+   <section class="panel active" id="view">
+     <div class="card">
+       <div class="card-head"><span class="tag">VIEW</span><h2>전월 대비 핵심 3줄</h2></div>
+       <ul class="bullet">
+         <li><b>수준:</b> 100.4로 장기추세선(100.0) 위에 있어 당장 침체 국면은 아닙니다.</li>
+         <li><b>기울기:</b> 여름 정점(100.9)을 지나 완만하게 식어가는 구간입니다.</li>
+         <li><b>의미:</b> 지표에 체력이 있을 때 쏠림을 덜어내고 방어선을 한 칸 올릴 때입니다.</li>
+       </ul>
+     </div>
+     <div class="card">
+       <div class="card-head"><span class="tag">GUIDE</span><h2>이달의 액션</h2></div>
+       <ul class="bullet">
+         <li><b>주식·성장자산:</b> 덜어내고 선별 (배당·퀄리티·글로벌 대형주 중심)</li>
+         <li><b>채권:</b> 완충재 채우기 (우량 국공채·달러단기채·채권혼합)</li>
+         <li><b>원리금보장·현금:</b> 만기 분산·지키기 (3년 GIC·MMF/RP)</li>
+       </ul>
+     </div>
+   </section>
 
-    <!-- 2. MP 성과 (3단 서브탭) -->
-    <section class="panel" id="tracking">
-      <div class="card">
-        <div class="card-head"><span class="tag">TRACKING</span><h2>MP 3종 비교 추적</h2></div>
+   <!-- 2. MP 성과 (3단 서브탭) -->
+   <section class="panel" id="tracking">
+     <div class="card">
+       <div class="card-head"><span class="tag">TRACKING</span><h2>MP 3종 비교 추적</h2></div>
 
-        <div class="mp-item highlight">
-          <div class="mp-name">3개월(조정장) 방어력 스냅샷</div>
-          <div class="mp-nums">
-            <span class="neg">국면 MP -1.03%</span>
-            <span class="neg">하나 공격 -17.81%</span>
-            <span class="neg">디폴트 적극 -12.52%</span>
-          </div>
-          <div class="mp-desc">1개월 반등장: 디폴트 적극·중립(+1.25~+1.28%) 선반영, 국면 MP(+0.38%) 완만 방어</div>
-        </div>
+       <div class="mp-item highlight">
+         <div class="mp-name">3개월(조정장) 방어력 스냅샷</div>
+         <div class="mp-nums">
+           <span class="neg">국면 MP -1.03%</span>
+           <span class="neg">하나 공격 -17.81%</span>
+           <span class="neg">디폴트 적극 -12.52%</span>
+         </div>
+         <div class="mp-desc">1개월 반등장: 디폴트 적극·중립(+1.25~+1.28%) 선반영, 국면 MP(+0.38%) 완만 방어</div>
+       </div>
 
-        <div class="sub-tabs" aria-label="MP 유형 선택">
-          <button type="button" class="tab-btn mp-sub active" data-mp="regime">시황국면</button>
-          <button type="button" class="tab-btn mp-sub" data-mp="hana">하나 MP</button>
-          <button type="button" class="tab-btn mp-sub" data-mp="default">디폴트</button>
-        </div>
+       <div class="sub-tabs" aria-label="MP 유형 선택">
+         <button type="button" class="tab-btn mp-sub active" data-mp="regime">시황국면</button>
+         <button type="button" class="tab-btn mp-sub" data-mp="hana">하나 MP</button>
+         <button type="button" class="tab-btn mp-sub" data-mp="default">디폴트</button>
+       </div>
 
-        <div class="mp-panel active" id="mp-regime">
-          <div class="mp-item highlight">
-            <div class="mp-name">★ 정점통과·위축대비 MP</div>
-            <div class="mp-nums">
-              <span class="pos">1M +0.38%</span>
-              <span class="neg">3M -1.03%</span>
-              <span class="neg">1Y -0.20%</span>
-            </div>
-            <div class="mp-desc">GIC 3년 4.5%(50) · 미국10년국채(15) · 달러단기채(15) · MMF/RP(10) · TDF(10)</div>
-          </div>
-          <p class="footnote">기대수익 약 3.9% · 예상변동 약 2.3% (내부 모델 가정치, 분산계수 0.88)</p>
-        </div>
+       <div class="mp-panel active" id="mp-regime">
+         <div class="mp-item highlight">
+           <div class="mp-name">★ 정점통과·위축대비 MP</div>
+           <div class="mp-nums">
+             <span class="pos">1M +0.38%</span>
+             <span class="neg">3M -1.03%</span>
+             <span class="neg">1Y -0.20%</span>
+           </div>
+           <div class="mp-desc">GIC 3년 4.5%(50) · 미국10년국채(15) · 달러단기채(15) · MMF/RP(10) · TDF(10)</div>
+         </div>
+         <p class="footnote">기대수익 약 3.9% · 예상변동 약 2.3% (내부 모델 가정치, 분산계수 0.88)</p>
+       </div>
 
-        <div class="mp-panel" id="mp-hana">
-          <div class="mp-item">
-            <div class="mp-name">공격투자형 (1)</div>
-            <div class="mp-nums"><span class="neg">1M -0.12%</span><span class="neg">3M -17.81%</span><span class="pos">1Y +43.00%</span></div>
-            <div class="mp-desc">테마(K-반도체) 변동성 확대를 배당·미국대형주로 일부 상쇄</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">적극투자형 (2)</div>
-            <div class="mp-nums"><span class="neg">1M -0.32%</span><span class="neg">3M -6.02%</span><span class="pos">1Y +8.19%</span></div>
-            <div class="mp-desc">주식 노출을 관리해 중립 대비 채권 완충 여력 확대</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">위험중립형 (3)</div>
-            <div class="mp-nums"><span class="pos">1M +0.21%</span><span class="neg">3M -7.53%</span><span class="pos">1Y +6.52%</span></div>
-            <div class="mp-desc">미국 S&amp;P·미국채혼합(50%)과 국고채(30%)의 균형 방어력 확인</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">안정추구형 (4)</div>
-            <div class="mp-nums"><span class="neg">1M -0.19%</span><span class="neg">3M -1.34%</span><span class="pos">1Y +3.29%</span></div>
-            <div class="mp-desc">고배당 채권혼합(30%)으로 하방 경직성 확보 및 인컴 보완</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">안정형 (5)</div>
-            <div class="mp-nums"><span class="pos">1M +0.34%</span><span class="pos">3M +0.94%</span><span class="pos">1Y +3.09%</span></div>
-            <div class="mp-desc">단기채·머니마켓 100%로 변동성 구간에서 이자·유동성 방어</div>
-          </div>
-        </div>
+       <div class="mp-panel" id="mp-hana">
+         <div class="mp-item">
+           <div class="mp-name">공격투자형 (1)</div>
+           <div class="mp-nums"><span class="neg">1M -0.12%</span><span class="neg">3M -17.81%</span><span class="pos">1Y +43.00%</span></div>
+           <div class="mp-desc">테마(K-반도체) 변동성 확대를 배당·미국대형주로 일부 상쇄</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">적극투자형 (2)</div>
+           <div class="mp-nums"><span class="neg">1M -0.32%</span><span class="neg">3M -6.02%</span><span class="pos">1Y +8.19%</span></div>
+           <div class="mp-desc">주식 노출을 관리해 중립 대비 채권 완충 여력 확대</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">위험중립형 (3)</div>
+           <div class="mp-nums"><span class="pos">1M +0.21%</span><span class="neg">3M -7.53%</span><span class="pos">1Y +6.52%</span></div>
+           <div class="mp-desc">미국 S&amp;P·미국채혼합(50%)과 국고채(30%)의 균형 방어력 확인</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">안정추구형 (4)</div>
+           <div class="mp-nums"><span class="neg">1M -0.19%</span><span class="neg">3M -1.34%</span><span class="pos">1Y +3.29%</span></div>
+           <div class="mp-desc">고배당 채권혼합(30%)으로 하방 경직성 확보 및 인컴 보완</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">안정형 (5)</div>
+           <div class="mp-nums"><span class="pos">1M +0.34%</span><span class="pos">3M +0.94%</span><span class="pos">1Y +3.09%</span></div>
+           <div class="mp-desc">단기채·머니마켓 100%로 변동성 구간에서 이자·유동성 방어</div>
+         </div>
+       </div>
 
-        <div class="mp-panel" id="mp-default">
-          <div class="mp-item">
-            <div class="mp-name">적극투자형 (TDF 2050 BF)</div>
-            <div class="mp-nums"><span class="pos">1M +1.25%</span><span class="neg">3M -12.52%</span><span class="neg">1Y -2.80%</span></div>
-            <div class="mp-desc">주식 비중이 높아 단기 변동성 노출, 장기 적립 관점 유지</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">중립투자형 (TDF 2040 목표수익/GIC)</div>
-            <div class="mp-nums"><span class="pos">1M +1.28%</span><span class="neg">3M -5.95%</span><span>1Y —</span></div>
-            <div class="mp-desc">자산배분 펀드와 이율보증형 혼합으로 하락기 충격 완화</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">안정투자형 (TDF 2030 GIC 40~50%)</div>
-            <div class="mp-nums"><span class="pos">1M +0.82%</span><span class="neg">3M -4.24%</span><span>1Y —</span></div>
-            <div class="mp-desc">확정금리 비중 덕분에 시장 출렁임에도 안정적 성과 유지</div>
-          </div>
-          <div class="mp-item">
-            <div class="mp-name">안정형 (은행 정기예금 3년 100%)</div>
-            <div class="mp-nums"><span class="pos">1M +0.28%</span><span class="pos">3M +0.85%</span><span class="pos">1Y +3.39%</span></div>
-            <div class="mp-desc">원리금보장 방어력 최상위, 단 인플레 기회비용 점검 병행</div>
-          </div>
-        </div>
-      </div>
-    </section>
+       <div class="mp-panel" id="mp-default">
+         <div class="mp-item">
+           <div class="mp-name">적극투자형 (TDF 2050 BF)</div>
+           <div class="mp-nums"><span class="pos">1M +1.25%</span><span class="neg">3M -12.52%</span><span class="neg">1Y -2.80%</span></div>
+           <div class="mp-desc">주식 비중이 높아 단기 변동성 노출, 장기 적립 관점 유지</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">중립투자형 (TDF 2040 목표수익/GIC)</div>
+           <div class="mp-nums"><span class="pos">1M +1.28%</span><span class="neg">3M -5.95%</span><span>1Y —</span></div>
+           <div class="mp-desc">자산배분 펀드와 이율보증형 혼합으로 하락기 충격 완화</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">안정투자형 (TDF 2030 GIC 40~50%)</div>
+           <div class="mp-nums"><span class="pos">1M +0.82%</span><span class="neg">3M -4.24%</span><span>1Y —</span></div>
+           <div class="mp-desc">확정금리 비중 덕분에 시장 출렁임에도 안정적 성과 유지</div>
+         </div>
+         <div class="mp-item">
+           <div class="mp-name">안정형 (은행 정기예금 3년 100%)</div>
+           <div class="mp-nums"><span class="pos">1M +0.28%</span><span class="pos">3M +0.85%</span><span class="pos">1Y +3.39%</span></div>
+           <div class="mp-desc">원리금보장 방어력 최상위, 단 인플레 기회비용 점검 병행</div>
+         </div>
+       </div>
+     </div>
+   </section>
 
-    <!-- 3. 일정 -->
-    <section class="panel" id="watch">
-      <div class="card">
-        <div class="card-head"><span class="tag">MARKET</span><h2>12월 핵심 일정</h2></div>
-        <div class="cal-item"><div class="cal-date">12.04(금)</div><div><b>미국 11월 비농업고용(NFP)</b><br/>고용 둔화 폭 확인 → 연준 인하 속도 출발점</div></div>
-        <div class="cal-item"><div class="cal-date">12.08~09</div><div><b>미국 12월 FOMC 정례회의</b><span class="cal-tag">핵심</span><br/>기준금리·점도표·파월 기자회견 톤 점검</div></div>
-        <div class="cal-item"><div class="cal-date">12.10(목)</div><div><b>미국 11월 소비자물가(CPI)</b><span class="cal-tag">핵심</span><br/>근원 주거·서비스 둔화 여부 점검</div></div>
-        <div class="cal-item"><div class="cal-date">12.15(화)</div><div><b>미국 11월 생산자물가(PPI)</b><br/>CPI 선행 도매물가 추이 체크</div></div>
-        <div class="cal-item"><div class="cal-date">12.22(화)</div><div><b>한국 11월 생산자물가지수(잠정)</b><br/>국내 원가·물가 압력 점검</div></div>
-        <div class="cal-item"><div class="cal-date">12.23(수)</div><div><b>한국은행 금융안정보고서</b><br/>금리 변동이 금융시스템·부채에 미치는 영향</div></div>
-        <div class="cal-item"><div class="cal-date">12.24(목)</div><div><b>한국 12월 소비자동향조사</b><br/>소비자심리지수(CCSI)·기대인플레이션 확인</div></div>
-      </div>
-    </section>
+   <!-- 3. 일정 -->
+   <section class="panel" id="watch">
+     <div class="card">
+       <div class="card-head"><span class="tag">MARKET</span><h2>12월 핵심 일정</h2></div>
+       <div class="cal-item"><div class="cal-date">12.04(금)</div><div><b>미국 11월 비농업고용(NFP)</b><br/>고용 둔화 폭 확인 → 연준 인하 속도 출발점</div></div>
+       <div class="cal-item"><div class="cal-date">12.08~09</div><div><b>미국 12월 FOMC 정례회의</b><span class="cal-tag">핵심</span><br/>기준금리·점도표·파월 기자회견 톤 점검</div></div>
+       <div class="cal-item"><div class="cal-date">12.10(목)</div><div><b>미국 11월 소비자물가(CPI)</b><span class="cal-tag">핵심</span><br/>근원 주거·서비스 둔화 여부 점검</div></div>
+       <div class="cal-item"><div class="cal-date">12.15(화)</div><div><b>미국 11월 생산자물가(PPI)</b><br/>CPI 선행 도매물가 추이 체크</div></div>
+       <div class="cal-item"><div class="cal-date">12.22(화)</div><div><b>한국 11월 생산자물가지수(잠정)</b><br/>국내 원가·물가 압력 점검</div></div>
+       <div class="cal-item"><div class="cal-date">12.23(수)</div><div><b>한국은행 금융안정보고서</b><br/>금리 변동이 금융시스템·부채에 미치는 영향</div></div>
+       <div class="cal-item"><div class="cal-date">12.24(목)</div><div><b>한국 12월 소비자동향조사</b><br/>소비자심리지수(CCSI)·기대인플레이션 확인</div></div>
+     </div>
+   </section>
 
-    <!-- 4. 화법 -->
-    <section class="panel" id="action">
-      <div class="card">
-        <div class="card-head"><span class="tag">ACTION</span><h2>대표 한 줄 화법</h2></div>
-        <p class="quote">"떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 지표에 체력이 있을 때 고변동 쏠림을 덜어내고 방어선을 한 칸 올려두는 것이 DC·IRP 계좌를 지키는 가장 유리한 타이밍입니다."</p>
-        <div class="target-box">
-          <b>① 고변동 테마 편중 손님</b>
-          <p>"상품 개수는 4~5개여도 결국 같은 방향으로 움직이는 테마라면 분산이 아닙니다. 채권과 확정금리로 계좌의 균형을 맞춰두시는 게 안전합니다."</p>
-        </div>
-        <div class="target-box">
-          <b>② 예금 만기 도래 손님</b>
-          <p>"1년짜리 예금은 내년 만기 때 금리가 내려가 있으면 이자가 줄어듭니다. 높은 확정금리가 남아 있을 때 만기를 3년 등으로 나누어 고정해 보세요."</p>
-        </div>
-        <div class="target-box">
-          <b>③ 변동성 불안 중립형 손님</b>
-          <p>"단기 흔들림마다 갈아타기보다 정해진 안전판 덕분에 끝까지 완주하는 게 핵심입니다. 원금 회복에 필요한 반등폭이 훨씬 낮아진 점을 기억해 주세요."</p>
-        </div>
-      </div>
-    </section>
-  </main>
+   <!-- 4. 화법 -->
+   <section class="panel" id="action">
+     <div class="card">
+       <div class="card-head"><span class="tag">ACTION</span><h2>대표 한 줄 화법</h2></div>
+       <p class="quote">"떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 지표에 체력이 있을 때 고변동 쏠림을 덜어내고 방어선을 한 칸 올려두는 것이 DC·IRP 계좌를 지키는 가장 유리한 타이밍입니다."</p>
+       <div class="target-box">
+         <b>① 고변동 테마 편중 손님</b>
+         <p>"상품 개수는 4~5개여도 결국 같은 방향으로 움직이는 테마라면 분산이 아닙니다. 채권과 확정금리로 계좌의 균형을 맞춰두시는 게 안전합니다."</p>
+       </div>
+       <div class="target-box">
+         <b>② 예금 만기 도래 손님</b>
+         <p>"1년짜리 예금은 내년 만기 때 금리가 내려가 있으면 이자가 줄어듭니다. 높은 확정금리가 남아 있을 때 만기를 3년 등으로 나누어 고정해 보세요."</p>
+       </div>
+       <div class="target-box">
+         <b>③ 변동성 불안 중립형 손님</b>
+         <p>"단기 흔들림마다 갈아타기보다 정해진 안전판 덕분에 끝까지 완주하는 게 핵심입니다. 원금 회복에 필요한 반등폭이 훨씬 낮아진 점을 기억해 주세요."</p>
+       </div>
+     </div>
+   </section>
+ </main>
 
-  <div class="sticky">
-    <div class="sticky-inner">
-      <span class="notice">행내한 · 고객 직접 배포 금지<br/>가입 전 설명의무·투자설명서 확인 필수</span>
-      <a class="btn-pdf" href="https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">원본 PDF 열기</a>
-    </div>
-  </div>
+ <div class="sticky">
+   <div class="sticky-inner">
+     <span class="notice">행내한 · 고객 직접 배포 금지<br/>가입 전 설명의무·투자설명서 확인 필수</span>
+     <a class="btn-pdf" href="https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">원본 PDF 열기</a>
+   </div>
+ </div>
 
-  <script>
-    document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
+ <script>
+   document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+     btn.addEventListener('click', () => {
+       document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+       btn.classList.add('active');
+       document.getElementById(btn.dataset.tab).classList.add('active');
+     });
+   });
 
-    document.querySelectorAll('.mp-sub').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mp-sub').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.mp-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('mp-' + btn.dataset.mp).classList.add('active');
-      });
-    });
-  </script>
+   document.querySelectorAll('.mp-sub').forEach(btn => {
+     btn.addEventListener('click', () => {
+       document.querySelectorAll('.mp-sub').forEach(b => b.classList.remove('active'));
+       document.querySelectorAll('.mp-panel').forEach(p => p.classList.remove('active'));
+       btn.classList.add('active');
+       document.getElementById('mp-' + btn.dataset.mp).classList.add('active');
+     });
+   });
+ </script>
 </body>
 </html>
