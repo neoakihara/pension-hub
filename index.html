@@ -993,7 +993,58 @@
        alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
      }
    });
+function buildReportCardDataFromForm() {
+  const val = (id) => (document.getElementById(id)?.value || "").trim();
+  const lines = (id) => val(id).split("\n").map((s) => s.trim()).filter(Boolean);
 
+  const regime = val("lv_regime");
+  const signal = val("lv_signal");
+  const cli = val("lv_cli");
+  const cliDelta = val("lv_cliDelta");
+  const asOf = val("lv_asOf");
+  const viewBullets = lines("lv_viewBullets");
+  const rm1m = val("lv_rm1m");
+  const rm3m = val("lv_rm3m");
+  const rm1y = val("lv_rm1y");
+  const rmAlloc = val("lv_rmAlloc");
+  const ha3m = val("lv_ha3m");
+  const da3m = val("lv_da3m");
+  const quote = val("lv_quote");
+
+  const calendar = lines("lv_calendar").map((row) => {
+    const [date, title, desc] = row.split("|").map((s) => (s || "").trim());
+    return { date, title, desc };
+  });
+
+  const targets = lines("lv_targets").map((row) => {
+    const [who, ment] = row.split("|").map((s) => (s || "").trim());
+    return { who, ment };
+  });
+
+  const hasAny =
+    regime || signal || cli || cliDelta || asOf || viewBullets.length ||
+    rm1m || rm3m || rm1y || rmAlloc || ha3m || da3m ||
+    calendar.length || quote || targets.length;
+
+  if (!hasAny) return null;
+
+  return {
+    asOf,
+    regime,
+    signal,
+    cli,
+    cliDelta,
+    viewBullets,
+    mp: {
+      regime: { m1: rm1m, m3: rm3m, y1: rm1y, alloc: rmAlloc },
+      hanaAgg: { m3: ha3m },
+      defaultAgg: { m3: da3m }
+    },
+    calendar,
+    quote,
+    targets
+  };
+}
    document.getElementById("reportForm").addEventListener("submit", async (e) => {
      e.preventDefault();
      const report = {
@@ -1003,7 +1054,8 @@
        title: document.getElementById("rptTitleInput").value.trim(),
        summary: document.getElementById("rptSummaryInput").value.trim(),
        url: document.getElementById("rptUrlInput").value.trim(),
-       content: document.getElementById("rptContentInput").value.trim()
+       content: document.getElementById("rptContentInput").value.trim(),cardData: buildReportCardDataFromForm()
+
      };
 
      const nextReports = [report, ...currentReports];
