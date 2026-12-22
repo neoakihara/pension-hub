@@ -526,8 +526,19 @@
              <label for="rptContentInput">본문 (직접 열람용 텍스트, 선택)</label>
              <textarea id="rptContentInput" style="min-height:110px;"></textarea>
            </div>
-          <details id="lvCardBuilder" style="margin:12px 0;padding:10px;border:1px solid #dce5e2;border-radius:10px;">
-  <summary style="cursor:pointer;font-weight:700;">모바일 카드 뷰 상세 입력 (선택)</summary>
+          <details id="lvCardBuilder" style="margin:12px 0;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fafcfb;">
+  <summary style="cursor:pointer;font-weight:700;color:#034d3b;">모바일 카드 뷰 상세 입력 (선택)</summary>
+  <div style="margin-top:10px;display:grid;gap:8px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input type="text" id="lv_regime" placeholder="국면 (예: 정점통과 · 위축대비)" />
+      <input type="text" id="lv_signal" placeholder="신호등 (예: 노랑 · 중립/주의)" />
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <input type="text" id="lv_cli" placeholder="CLI (100.4)" />
+      <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
+      <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
+    </div>
+  </div>
 </details>
 
            <div class="btn-row">
