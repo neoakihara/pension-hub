@@ -261,6 +261,22 @@
      white-space: pre-wrap; line-height: 1.65; font-size: 13.5px; background: #f8fafc;
      border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: var(--text);
    }
+
+   /* 모바일 카드 뷰어 탭 */
+   .lv-tabs { display: flex; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+   .lv-tab {
+     flex: 1 1 auto; padding: 7px 10px; border-radius: 9px;
+     border: 1px solid var(--border); background: #fff; color: var(--text);
+     font-size: 12.5px; font-weight: 700; cursor: pointer;
+   }
+   .lv-tab.active {
+     background: var(--hana-green); color: #fff; border-color: var(--hana-green);
+   }
+   .lv-quote-box {
+     margin: 0 0 10px; padding: 11px 12px; background: var(--hana-pale);
+     border-left: 4px solid var(--hana-green); border-radius: 10px;
+     color: var(--hana-dark); font-weight: 700; font-size: 13px; line-height: 1.55;
+   }
  </style>
 </head>
 <body>
@@ -407,7 +423,7 @@
    </div>
  </div>
 
- <!-- 2. 월/분기 리포트 뷰어 모달 -->
+ <!-- 2. 월/분기 리포트 뷰어 모달 (기존 폴백용) -->
  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
    <div class="modal">
      <div class="modal-top">
@@ -420,6 +436,25 @@
      <div class="btn-row" id="rptExternalWrap" style="display:none;">
        <a class="cta-modal-btn" id="rptExternalLink" href="#" target="_blank" rel="noopener">원본 리포트(PDF/문서) 열기 →</a>
      </div>
+   </div>
+ </div>
+
+ <!-- 2-B. 모바일 카드 뷰어 모달 (cardData 보유 시) -->
+ <div class="modal-backdrop" id="lvCardModal" aria-hidden="true" style="z-index:10050;">
+   <div class="modal" style="max-width:540px;">
+     <div class="modal-top">
+       <div class="modal-title" id="lvCardTitle">Logic &amp; View 카드</div>
+       <button class="close-x" type="button" id="lvCardClose">닫기</button>
+     </div>
+     <div style="font-size:12px;color:var(--muted);margin-bottom:6px;" id="lvCardMeta"></div>
+     <div class="lv-tabs" id="lvCardTabs">
+       <button type="button" class="lv-tab active" data-tab="summary">요약</button>
+       <button type="button" class="lv-tab" data-tab="mp">MP</button>
+       <button type="button" class="lv-tab" data-tab="cal">일정</button>
+       <button type="button" class="lv-tab" data-tab="talk">화법</button>
+     </div>
+     <div class="box" id="lvCardBody" style="font-size:13.5px;line-height:1.6;"></div>
+     <div id="lvCardPdfWrap"></div>
    </div>
  </div>
 
@@ -526,40 +561,40 @@
              <label for="rptContentInput">본문 (직접 열람용 텍스트, 선택)</label>
              <textarea id="rptContentInput" style="min-height:110px;"></textarea>
            </div>
-          <details id="lvCardBuilder" style="margin:12px 0;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fafcfb;">
-  <summary style="cursor:pointer;font-weight:700;color:#034d3b;">모바일 카드 뷰 상세 입력 (선택)</summary>
-  <div style="margin-top:10px;display:grid;gap:8px;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <input type="text" id="lv_regime" placeholder="국면 (예: 정점통과 · 위축대비)" />
-      <input type="text" id="lv_signal" placeholder="신호등 (예: 노랑 · 중립/주의)" />
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-      <input type="text" id="lv_cli" placeholder="CLI (100.4)" />
-      <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
-      <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
-    </div>
+           <details id="lvCardBuilder" style="margin:12px 0;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fafcfb;">
+             <summary style="cursor:pointer;font-weight:700;color:#034d3b;">모바일 카드 뷰 상세 입력 (선택)</summary>
+             <div style="margin-top:10px;display:grid;gap:8px;">
+               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_regime" placeholder="국면 (예: 정점통과 · 위축대비)" />
+                 <input type="text" id="lv_signal" placeholder="신호등 (예: 노랑 · 중립/주의)" />
+               </div>
+               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_cli" placeholder="CLI (100.4)" />
+                 <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
+                 <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
+               </div>
 
-    <textarea id="lv_viewBullets" rows="3" placeholder="핵심 3줄 (줄바꿈으로 구분)"></textarea>
+               <textarea id="lv_viewBullets" rows="3" placeholder="핵심 3줄 (줄바꿈으로 구분)"></textarea>
 
-    <div style="font-size:12px;font-weight:700;color:#034d3b;">시황국면 MP (1M / 3M / 1Y)</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-      <input type="text" id="lv_rm1m" placeholder="1M (+0.38%)" />
-      <input type="text" id="lv_rm3m" placeholder="3M (-1.03%)" />
-      <input type="text" id="lv_rm1y" placeholder="1Y (-0.20%)" />
-    </div>
-    <input type="text" id="lv_rmAlloc" placeholder="자산배분 요약 (예: GIC 3년 50 · 미국10년 15 ...)" />
+               <div style="font-size:12px;font-weight:700;color:#034d3b;">시황국면 MP (1M / 3M / 1Y)</div>
+               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_rm1m" placeholder="1M (+0.38%)" />
+                 <input type="text" id="lv_rm3m" placeholder="3M (-1.03%)" />
+                 <input type="text" id="lv_rm1y" placeholder="1Y (-0.20%)" />
+               </div>
+               <input type="text" id="lv_rmAlloc" placeholder="자산배분 요약 (예: GIC 3년 50 · 미국10년 15 ...)" />
 
-    <div style="font-size:12px;font-weight:700;color:#034d3b;">참고 비교 (3M 기준)</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <input type="text" id="lv_ha3m" placeholder="하나 MP 공격 3M (-17.81%)" />
-      <input type="text" id="lv_da3m" placeholder="디폴트 적극 3M (-12.52%)" />
-    </div>
+               <div style="font-size:12px;font-weight:700;color:#034d3b;">참고 비교 (3M 기준)</div>
+               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_ha3m" placeholder="하나 MP 공격 3M (-17.81%)" />
+                 <input type="text" id="lv_da3m" placeholder="디폴트 적극 3M (-12.52%)" />
+               </div>
 
-    <textarea id="lv_calendar" rows="3" placeholder="일정 (형식: 날짜|제목|설명, 줄바꿈 구분)"></textarea>
-    <textarea id="lv_quote" rows="2" placeholder="대표 한 줄 화법"></textarea>
-    <textarea id="lv_targets" rows="3" placeholder="우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)"></textarea>
-  </div>
-</details>
+               <textarea id="lv_calendar" rows="3" placeholder="일정 (형식: 날짜|제목|설명, 줄바꿈 구분)"></textarea>
+               <textarea id="lv_quote" rows="2" placeholder="대표 한 줄 화법"></textarea>
+               <textarea id="lv_targets" rows="3" placeholder="우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)"></textarea>
+             </div>
+           </details>
 
            <div class="btn-row">
              <button class="btn-pri" type="submit" id="addReportBtn">리포트 등록 및 공유</button>
@@ -658,6 +693,15 @@
    let currentReports = [];
    let currentPin = "";
 
+   function escapeHtml(str) {
+     return String(str ?? "")
+       .replace(/&/g, "&amp;")
+       .replace(/</g, "&lt;")
+       .replace(/>/g, "&gt;")
+       .replace(/"/g, "&quot;")
+       .replace(/'/g, "&#39;");
+   }
+
    function formatPeriod(val) {
      const s = String(val || "").trim();
      if (!s) return "";
@@ -709,7 +753,7 @@
      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
      const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${(H - padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(H - padB).toFixed(1)} Z`;
      const y100 = yPos(100);
-     const xLabels = labels.map((lb, i) => (values.length > 8 && i % 2 === 1 && i !== values.length - 1) ? "" : `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#64748b">${lb}</text>`).join("");
+     const xLabels = labels.map((lb, i) => (values.length > 8 && i % 2 === 1 && i !== values.length - 1) ? "" : `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#64748b">${escapeHtml(lb)}</text>`).join("");
      const dots = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.5}" fill="${i === pts.length - 1 ? "#008568" : "#5aa996"}" stroke="#fff" stroke-width="1.5" />`).join("");
 
      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto"><defs><linearGradient id="hubCliGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#008568" stop-opacity="0.24"/><stop offset="100%" stop-color="#008568" stop-opacity="0.01"/></linearGradient></defs><line x1="${padL}" y1="${y100.toFixed(1)}" x2="${W - padR}" y2="${y100.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/><text x="${padL - 5}" y="${(y100 + 4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">100</text><path d="${areaPath}" fill="url(#hubCliGrad)"/><path d="${linePath}" fill="none" stroke="#008568" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xLabels}</svg>`;
@@ -743,18 +787,18 @@
      document.getElementById("mCycleGrid").innerHTML = PHASES.map(p => {
        const item = PHASE_PRESETS[p];
        const cur = p === phase;
-       return `<div class="cycle-item ${cur ? "current" : ""}"><div style="font-size:12.5px;font-weight:800;">${p}${cur ? " · 현재" : ""}</div><div style="font-size:11px;color:var(--muted);margin:3px 0;">${item.feel}</div><div style="font-size:12px;line-height:1.45;">${item.body}</div></div>`;
+       return `<div class="cycle-item ${cur ? "current" : ""}"><div style="font-size:12.5px;font-weight:800;">${escapeHtml(p)}${cur ? " · 현재" : ""}</div><div style="font-size:11px;color:var(--muted);margin:3px 0;">${escapeHtml(item.feel)}</div><div style="font-size:12px;line-height:1.45;">${escapeHtml(item.body)}</div></div>`;
      }).join("");
 
      const note = (hv.positionNote || "").trim() || preset.position;
-     document.getElementById("mPosBox").innerHTML = `<strong>지금 우리 위치 해석:</strong> ${note}`;
+     document.getElementById("mPosBox").innerHTML = `<strong>지금 우리 위치 해석:</strong> ${escapeHtml(note)}`;
 
      const s = preset.strategy;
      document.getElementById("mStrategyBox").innerHTML = `
-       <div class="strategy-row"><strong>주식·성장</strong><div>${s.equity}</div></div>
-       <div class="strategy-row"><strong>채권·듀레이션</strong><div>${s.bond}</div></div>
-       <div class="strategy-row"><strong>원리금보장·현금</strong><div>${s.safe}</div></div>
-       <div class="strategy-row"><strong>상담 한 줄</strong><div>${s.talk}</div></div>
+       <div class="strategy-row"><strong>주식·성장</strong><div>${escapeHtml(s.equity)}</div></div>
+       <div class="strategy-row"><strong>채권·듀레이션</strong><div>${escapeHtml(s.bond)}</div></div>
+       <div class="strategy-row"><strong>원리금보장·현금</strong><div>${escapeHtml(s.safe)}</div></div>
+       <div class="strategy-row"><strong>상담 한 줄</strong><div>${escapeHtml(s.talk)}</div></div>
      `;
    }
 
@@ -768,7 +812,7 @@
        openBtn.disabled = true;
      } else {
        select.innerHTML = currentReports.map(r =>
-         `<option value="${r.id}">[${r.type || "월간"}] ${formatPeriod(r.period)} · ${r.title || ""}</option>`
+         `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.type || "월간")}] ${escapeHtml(formatPeriod(r.period))} · ${escapeHtml(r.title || "")}</option>`
        ).join("");
        openBtn.disabled = false;
      }
@@ -778,7 +822,7 @@
        adminList.innerHTML = '<div style="font-size:12px;color:var(--muted);">등록된 리포트가 없습니다.</div>';
      } else {
        adminList.innerHTML = currentReports.map(r =>
-         `<div class="rpt-list-item"><div><strong>[${r.type || "월간"}] ${formatPeriod(r.period)}</strong> ${r.title || ""}</div><button class="btn-del" type="button" data-del-id="${r.id}">삭제</button></div>`
+         `<div class="rpt-list-item"><div><strong>[${escapeHtml(r.type || "월간")}] ${escapeHtml(formatPeriod(r.period))}</strong> ${escapeHtml(r.title || "")}</div><button class="btn-del" type="button" data-del-id="${escapeHtml(r.id)}">삭제</button></div>`
        ).join("");
        adminList.querySelectorAll("[data-del-id]").forEach(btn => {
          btn.addEventListener("click", async () => {
@@ -868,7 +912,7 @@
          openBtn.disabled = true;
          return;
        }
-       select.innerHTML = list.map(item => `<option value="./logic-view/${item.file}">${item.date} · ${item.title}</option>`).join("");
+       select.innerHTML = list.map(item => `<option value="./logic-view/${escapeHtml(item.file)}">${escapeHtml(item.date)} · ${escapeHtml(item.title)}</option>`).join("");
        openBtn.onclick = () => {
          if (!select.value) return;
          trackEvent("open_logic_view_archive", { file: select.value });
@@ -888,6 +932,7 @@
 
    const regimeModal = document.getElementById("regimeModal");
    const reportModal = document.getElementById("reportModal");
+   const lvCardModal = document.getElementById("lvCardModal");
    const adminModal = document.getElementById("adminModal");
 
    function closeRegimeToHome() {
@@ -904,11 +949,79 @@
      if (e.target === regimeModal) closeRegimeToHome();
    });
 
+   function openReportCardViewer(report) {
+     const cd = report && report.cardData;
+     const titleEl = document.getElementById("lvCardTitle");
+     const metaEl = document.getElementById("lvCardMeta");
+     const bodyEl = document.getElementById("lvCardBody");
+     const pdfWrap = document.getElementById("lvCardPdfWrap");
+
+     titleEl.textContent = report.title || `${formatPeriod(report.period)} 리포트`;
+     metaEl.textContent = `[${report.type || "월간"}] 기준: ${formatPeriod(report.period) || "-"} · 기준일 ${cd.asOf || "-"}`;
+
+     pdfWrap.innerHTML = report.url
+       ? `<a class="cta-modal-btn" href="${escapeHtml(report.url)}" target="_blank" rel="noopener">원본 리포트(PDF/문서) 열기 →</a>`
+       : "";
+
+     const renderTab = (tab) => {
+       document.querySelectorAll("#lvCardTabs .lv-tab").forEach((b) => {
+         b.classList.toggle("active", b.dataset.tab === tab);
+       });
+
+       if (tab === "summary") {
+         const bullets = (cd.viewBullets || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+         bodyEl.innerHTML = `
+           <div style="margin-bottom:6px;"><strong>국면:</strong> ${escapeHtml(cd.regime || "-")} · <strong>신호:</strong> ${escapeHtml(cd.signal || "-")}</div>
+           <div style="margin-bottom:8px;color:var(--muted);"><strong>CLI:</strong> ${escapeHtml(cd.cli || "-")} (${escapeHtml(cd.cliDelta || "")})</div>
+           ${bullets ? `<ul style="padding-left:18px;margin:0;">${bullets}</ul>` : `<div>${escapeHtml(report.summary || "요약 없음")}</div>`}
+         `;
+       } else if (tab === "mp") {
+         const rm = cd.mp?.regime || {};
+         bodyEl.innerHTML = `
+           <div style="margin-bottom:8px;"><strong>시황국면 MP</strong><br>1M ${escapeHtml(rm.m1 || "-")} · 3M ${escapeHtml(rm.m3 || "-")} · 1Y ${escapeHtml(rm.y1 || "-")}</div>
+           <div style="margin-bottom:8px;color:#334155;">${escapeHtml(rm.alloc || "자산배분 요약 미입력")}</div>
+           <div style="font-size:12.5px;color:var(--muted);">참고 비교(3M): 하나공격 ${escapeHtml(cd.mp?.hanaAgg?.m3 || "-")} / 디폴트적극 ${escapeHtml(cd.mp?.defaultAgg?.m3 || "-")}</div>
+         `;
+       } else if (tab === "cal") {
+         const rows = (cd.calendar || []).map((c) =>
+           `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${escapeHtml(c.date || "")}</strong> · <strong>${escapeHtml(c.title || "")}</strong><br><span style="color:var(--muted);font-size:12.5px;">${escapeHtml(c.desc || "")}</span></div>`
+         ).join("");
+         bodyEl.innerHTML = rows || "등록된 주요 일정이 없습니다.";
+       } else {
+         const tgts = (cd.targets || []).map((t) =>
+           `<div style="padding:6px 0;border-bottom:1px dashed var(--border);"><strong>${escapeHtml(t.who || "")}</strong><div style="color:#334155;font-size:12.5px;">${escapeHtml(t.ment || "")}</div></div>`
+         ).join("");
+         bodyEl.innerHTML = `
+           ${cd.quote ? `<blockquote class="lv-quote-box">${escapeHtml(cd.quote)}</blockquote>` : ""}
+           ${tgts || "등록된 우선 연락 대상이 없습니다."}
+         `;
+       }
+     };
+
+     document.querySelectorAll("#lvCardTabs .lv-tab").forEach((btn) => {
+       btn.onclick = () => renderTab(btn.dataset.tab);
+     });
+
+     renderTab("summary");
+     lvCardModal.classList.add("open");
+   }
+
+   document.getElementById("lvCardClose").addEventListener("click", () => lvCardModal.classList.remove("open"));
+   lvCardModal.addEventListener("click", (e) => {
+     if (e.target === lvCardModal) lvCardModal.classList.remove("open");
+   });
+
    document.getElementById("openReportBtn").addEventListener("click", () => {
      const id = document.getElementById("reportSelect").value;
      const r = currentReports.find(x => String(x.id) === String(id));
      if (!r) return;
      trackEvent("open_report_modal", { id: r.id });
+
+     if (r.cardData && typeof r.cardData === "object") {
+       openReportCardViewer(r);
+       return;
+     }
+
      document.getElementById("rptModalTitle").textContent = r.title || "Logic & View 리포트";
      document.getElementById("rptModalMeta").textContent = `[${r.type || "월간"}] 기준: ${formatPeriod(r.period) || "-"}`;
      document.getElementById("rptModalSummary").textContent = r.summary || "요약 없음";
@@ -924,6 +1037,9 @@
      reportModal.classList.add("open");
    });
    document.getElementById("closeReportModal").addEventListener("click", () => reportModal.classList.remove("open"));
+   reportModal.addEventListener("click", (e) => {
+     if (e.target === reportModal) reportModal.classList.remove("open");
+   });
 
    document.getElementById("openAdminBtn").addEventListener("click", () => {
      document.getElementById("pinStep").style.display = "block";
@@ -993,58 +1109,60 @@
        alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
      }
    });
-function buildReportCardDataFromForm() {
-  const val = (id) => (document.getElementById(id)?.value || "").trim();
-  const lines = (id) => val(id).split("\n").map((s) => s.trim()).filter(Boolean);
 
-  const regime = val("lv_regime");
-  const signal = val("lv_signal");
-  const cli = val("lv_cli");
-  const cliDelta = val("lv_cliDelta");
-  const asOf = val("lv_asOf");
-  const viewBullets = lines("lv_viewBullets");
-  const rm1m = val("lv_rm1m");
-  const rm3m = val("lv_rm3m");
-  const rm1y = val("lv_rm1y");
-  const rmAlloc = val("lv_rmAlloc");
-  const ha3m = val("lv_ha3m");
-  const da3m = val("lv_da3m");
-  const quote = val("lv_quote");
+   function buildReportCardDataFromForm() {
+     const val = (id) => (document.getElementById(id)?.value || "").trim();
+     const lines = (id) => val(id).split("\n").map((s) => s.trim()).filter(Boolean);
 
-  const calendar = lines("lv_calendar").map((row) => {
-    const [date, title, desc] = row.split("|").map((s) => (s || "").trim());
-    return { date, title, desc };
-  });
+     const regime = val("lv_regime");
+     const signal = val("lv_signal");
+     const cli = val("lv_cli");
+     const cliDelta = val("lv_cliDelta");
+     const asOf = val("lv_asOf");
+     const viewBullets = lines("lv_viewBullets");
+     const rm1m = val("lv_rm1m");
+     const rm3m = val("lv_rm3m");
+     const rm1y = val("lv_rm1y");
+     const rmAlloc = val("lv_rmAlloc");
+     const ha3m = val("lv_ha3m");
+     const da3m = val("lv_da3m");
+     const quote = val("lv_quote");
 
-  const targets = lines("lv_targets").map((row) => {
-    const [who, ment] = row.split("|").map((s) => (s || "").trim());
-    return { who, ment };
-  });
+     const calendar = lines("lv_calendar").map((row) => {
+       const [date, title, desc] = row.split("|").map((s) => (s || "").trim());
+       return { date, title, desc };
+     });
 
-  const hasAny =
-    regime || signal || cli || cliDelta || asOf || viewBullets.length ||
-    rm1m || rm3m || rm1y || rmAlloc || ha3m || da3m ||
-    calendar.length || quote || targets.length;
+     const targets = lines("lv_targets").map((row) => {
+       const [who, ment] = row.split("|").map((s) => (s || "").trim());
+       return { who, ment };
+     });
 
-  if (!hasAny) return null;
+     const hasAny =
+       regime || signal || cli || cliDelta || asOf || viewBullets.length ||
+       rm1m || rm3m || rm1y || rmAlloc || ha3m || da3m ||
+       calendar.length || quote || targets.length;
 
-  return {
-    asOf,
-    regime,
-    signal,
-    cli,
-    cliDelta,
-    viewBullets,
-    mp: {
-      regime: { m1: rm1m, m3: rm3m, y1: rm1y, alloc: rmAlloc },
-      hanaAgg: { m3: ha3m },
-      defaultAgg: { m3: da3m }
-    },
-    calendar,
-    quote,
-    targets
-  };
-}
+     if (!hasAny) return null;
+
+     return {
+       asOf,
+       regime,
+       signal,
+       cli,
+       cliDelta,
+       viewBullets,
+       mp: {
+         regime: { m1: rm1m, m3: rm3m, y1: rm1y, alloc: rmAlloc },
+         hanaAgg: { m3: ha3m },
+         defaultAgg: { m3: da3m }
+       },
+       calendar,
+       quote,
+       targets
+     };
+   }
+
    document.getElementById("reportForm").addEventListener("submit", async (e) => {
      e.preventDefault();
      const report = {
@@ -1054,8 +1172,8 @@ function buildReportCardDataFromForm() {
        title: document.getElementById("rptTitleInput").value.trim(),
        summary: document.getElementById("rptSummaryInput").value.trim(),
        url: document.getElementById("rptUrlInput").value.trim(),
-       content: document.getElementById("rptContentInput").value.trim(),cardData: buildReportCardDataFromForm()
-
+       content: document.getElementById("rptContentInput").value.trim(),
+       cardData: buildReportCardDataFromForm()
      };
 
      const nextReports = [report, ...currentReports];
