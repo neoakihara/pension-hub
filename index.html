@@ -538,6 +538,26 @@
       <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
       <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
     </div>
+
+    <textarea id="lv_viewBullets" rows="3" placeholder="핵심 3줄 (줄바꿈으로 구분)"></textarea>
+
+    <div style="font-size:12px;font-weight:700;color:#034d3b;">시황국면 MP (1M / 3M / 1Y)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <input type="text" id="lv_rm1m" placeholder="1M (+0.38%)" />
+      <input type="text" id="lv_rm3m" placeholder="3M (-1.03%)" />
+      <input type="text" id="lv_rm1y" placeholder="1Y (-0.20%)" />
+    </div>
+    <input type="text" id="lv_rmAlloc" placeholder="자산배분 요약 (예: GIC 3년 50 · 미국10년 15 ...)" />
+
+    <div style="font-size:12px;font-weight:700;color:#034d3b;">참고 비교 (3M 기준)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input type="text" id="lv_ha3m" placeholder="하나 MP 공격 3M (-17.81%)" />
+      <input type="text" id="lv_da3m" placeholder="디폴트 적극 3M (-12.52%)" />
+    </div>
+
+    <textarea id="lv_calendar" rows="3" placeholder="일정 (형식: 날짜|제목|설명, 줄바꿈 구분)"></textarea>
+    <textarea id="lv_quote" rows="2" placeholder="대표 한 줄 화법"></textarea>
+    <textarea id="lv_targets" rows="3" placeholder="우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)"></textarea>
   </div>
 </details>
 
