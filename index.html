@@ -836,7 +836,7 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
    }
 
    function renderReportsUI(reports) {
-     currentReports = Array.isArray(reports) ? reports : [];
+       currentReports = attachCachedCards(reports);
      const select = document.getElementById("reportSelect");
      const openBtn = document.getElementById("openReportBtn");
 
