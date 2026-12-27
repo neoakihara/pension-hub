@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Logic &amp; View 스킬향상 - EP12</title>
+  <style>
+    :root {
+      --primary: #008485;
+      --primary-dark: #006667;
+      --accent: #e60012;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .container { width: 100%; max-width: 440px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; display: flex; flex-direction: column; min-height: 580px; }
+
+    .header { background: var(--primary); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .header-title { font-size: 16px; font-weight: 700; }
+    .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .progress-wrap { width: 100%; height: 6px; background: #e2e8f0; }
+    .progress-bar { height: 100%; background: #00b2b3; width: 0%; transition: width 0.3s ease; }
+
+    /* Pure CSS Screen Control for iOS Safari / QuickLook Compatibility */
+    input[type="radio"].screen-nav { display: none; }
+    .screen { display: none; padding: 24px 20px; flex: 1; flex-direction: column; justify-content: space-between; }
+
+    #nav-0:checked ~ .container #scr-0 { display: flex; }
+    #nav-1:checked ~ .container #scr-1 { display: flex; }
+    #nav-2:checked ~ .container #scr-2 { display: flex; }
+    #nav-3:checked ~ .container #scr-3 { display: flex; }
+    #nav-4:checked ~ .container #scr-4 { display: flex; }
+    #nav-5:checked ~ .container #scr-5 { display: flex; }
+
+    #nav-0:checked ~ .container .progress-bar { width: 0%; }
+    #nav-1:checked ~ .container .progress-bar { width: 20%; }
+    #nav-2:checked ~ .container .progress-bar { width: 40%; }
+    #nav-3:checked ~ .container .progress-bar { width: 60%; }
+    #nav-4:checked ~ .container .progress-bar { width: 80%; }
+    #nav-5:checked ~ .container .progress-bar { width: 100%; background: #f59e0b; }
+
+    .step-tag { display: inline-block; background: #e6f4f4; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .date-badge { display: inline-block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin: 4px 0 12px; letter-spacing: 0.2px; }
+    .q-title { font-size: 20px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; word-break: keep-all; }
+    .scenario-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 14px; border-radius: 8px; font-size: 14px; line-height: 1.55; color: #334155; margin-bottom: 16px; word-break: keep-all; }
+    .chain-box { background: #f1f5f9; padding: 12px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 16px; line-height: 1.6; }
+    .chain-blank { color: var(--accent); background: #fee2e2; padding: 2px 6px; border-radius: 4px; }
+
+    /* Hana Bank Official CI Lockup */
+    .hana-ci-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 4px 12px; margin-bottom: 12px; }
+    .hana-ci-img { height: 26px; width: auto; display: block; object-fit: contain; }
+    .hana-ci-text { font-size: 18px; font-weight: 800; color: #008485; letter-spacing: -0.6px; line-height: 1; }
+
+    /* Pure CSS Quiz Selection & Feedback */
+    input[type="radio"].q-opt { display: none; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-label { display: block; width: 100%; text-align: left; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: var(--text-main); cursor: pointer; line-height: 1.4; word-break: keep-all; }
+
+    /* Question 1 Logic (Correct: q1-2) */
+    #q1-1:checked ~ .container #scr-1 .options label[for="q1-1"],
+    #q1-3:checked ~ .container #scr-1 .options label[for="q1-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q1-2:checked ~ .container #scr-1 .options label[for="q1-2"],
+    #q1-1:checked ~ .container #scr-1 .options label[for="q1-2"],
+    #q1-3:checked ~ .container #scr-1 .options label[for="q1-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q1-2:checked ~ .container #scr-1 .fb-ok { display: block; }
+    #q1-1:checked ~ .container #scr-1 .fb-no,
+    #q1-3:checked ~ .container #scr-1 .fb-no { display: block; }
+    #q1-1:checked ~ .container #scr-1 .next-wrap,
+    #q1-2:checked ~ .container #scr-1 .next-wrap,
+    #q1-3:checked ~ .container #scr-1 .next-wrap { display: block; }
+
+    /* Question 2 Logic (Correct: q2-1) */
+    #q2-2:checked ~ .container #scr-2 .options label[for="q2-2"],
+    #q2-3:checked ~ .container #scr-2 .options label[for="q2-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q2-1:checked ~ .container #scr-2 .options label[for="q2-1"],
+    #q2-2:checked ~ .container #scr-2 .options label[for="q2-1"],
+    #q2-3:checked ~ .container #scr-2 .options label[for="q2-1"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q2-1:checked ~ .container #scr-2 .fb-ok { display: block; }
+    #q2-2:checked ~ .container #scr-2 .fb-no,
+    #q2-3:checked ~ .container #scr-2 .fb-no { display: block; }
+    #q2-1:checked ~ .container #scr-2 .next-wrap,
+    #q2-2:checked ~ .container #scr-2 .next-wrap,
+    #q2-3:checked ~ .container #scr-2 .next-wrap { display: block; }
+
+    /* Question 3 Logic (Correct: q3-2) */
+    #q3-1:checked ~ .container #scr-3 .options label[for="q3-1"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q3-2:checked ~ .container #scr-3 .options label[for="q3-2"],
+    #q3-1:checked ~ .container #scr-3 .options label[for="q3-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q3-2:checked ~ .container #scr-3 .fb-ok { display: block; }
+    #q3-1:checked ~ .container #scr-3 .fb-no { display: block; }
+    #q3-1:checked ~ .container #scr-3 .next-wrap,
+    #q3-2:checked ~ .container #scr-3 .next-wrap { display: block; }
+
+    /* Question 4 Logic (Correct: q4-2) */
+    #q4-1:checked ~ .container #scr-4 .options label[for="q4-1"],
+    #q4-3:checked ~ .container #scr-4 .options label[for="q4-3"] { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    #q4-2:checked ~ .container #scr-4 .options label[for="q4-2"],
+    #q4-1:checked ~ .container #scr-4 .options label[for="q4-2"],
+    #q4-3:checked ~ .container #scr-4 .options label[for="q4-2"] { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    #q4-2:checked ~ .container #scr-4 .fb-ok { display: block; }
+    #q4-1:checked ~ .container #scr-4 .fb-no,
+    #q4-3:checked ~ .container #scr-4 .fb-no { display: block; }
+    #q4-1:checked ~ .container #scr-4 .next-wrap,
+    #q4-2:checked ~ .container #scr-4 .next-wrap,
+    #q4-3:checked ~ .container #scr-4 .next-wrap { display: block; }
+
+    .feedback { display: none; margin-top: 14px; padding: 13px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+    .fb-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .fb-no { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .next-wrap { display: none; margin-top: 16px; }
+    .btn-main { display: block; width: 100%; text-align: center; padding: 16px; background: var(--primary); color: #fff; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+    .btn-reset { display: block; width: 100%; text-align: center; padding: 16px; background: #1e293b; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; }
+    .btn-reward { display: block; width: 100%; text-align: center; padding: 17px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; border-radius: 12px; font-size: 16.5px; font-weight: 800; cursor: pointer; margin-top: 16px; box-shadow: 0 6px 15px rgba(217, 119, 0, 0.35); }
+
+    .center-box { text-align: center; padding: 16px 0 10px; }
+
+    /* Dynamic Rank Banners (Default: Tier 0/1 Beginner) */
+    .rank-card { display: none; padding: 20px 18px; border-radius: 16px; text-align: center; margin-bottom: 18px; color: #fff; }
+    .rank-crown { font-size: 42px; margin-bottom: 6px; display: block; }
+    .rank-badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+    .rank-title { font-size: 20px; font-weight: 800; line-height: 1.35; }
+    .rank-sub { font-size: 13px; opacity: 0.92; margin-top: 5px; word-break: keep-all; }
+
+    .tier-beginner { display: block; background: linear-gradient(135deg, #64748b 0%, #475569 100%); box-shadow: 0 8px 20px rgba(71, 85, 105, 0.25); }
+    .tier-beginner .rank-badge { background: #e2e8f0; color: #334155; }
+
+    .tier-junior { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25); }
+    .tier-junior .rank-badge { background: #bae6fd; color: #0c4a6e; }
+
+    .tier-senior { background: linear-gradient(135deg, #008485 0%, #005f60 100%); box-shadow: 0 8px 20px rgba(0, 132, 133, 0.25); }
+    .tier-senior .rank-badge { background: #99f6e4; color: #134e4a; }
+
+    .tier-master { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32); }
+    .tier-master .rank-badge { background: #fef08a; color: #713f12; }
+
+    /* Pure CSS Score Calculation Logic (Correct Answers: q1-2, q2-1, q3-2, q4-2) */
+    #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-beginner,
+    #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+    #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+    #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-beginner,
+    #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner,
+    #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-beginner { display: none; }
+
+    #q1-2:checked ~ #q2-1:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: block; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior,
+    #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-junior { display: none; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ .container #scr-5 .tier-senior,
+    #q1-2:checked ~ #q2-1:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+    #q1-2:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior,
+    #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: block; }
+
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-senior { display: none; }
+    #q1-2:checked ~ #q2-1:checked ~ #q3-2:checked ~ #q4-2:checked ~ .container #scr-5 .tier-master { display: block; }
+
+    .weapon-box { background: var(--gold-bg); border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; position: relative; }
+    .weapon-header { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: #b45309; margin-bottom: 10px; }
+    .weapon-text { font-size: 14px; font-weight: 600; line-height: 1.65; color: #1e293b; background: #ffffff; padding: 14px; border-radius: 10px; border: 1px dashed #fbbf24; word-break: keep-all; }
+
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .summary-table th { background: #f1f5f9; color: #334155; padding: 9px 7px; text-align: center; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+    .summary-table td { padding: 9px 7px; color: #334155; border-bottom: 1px solid #f1f5f9; line-height: 1.4; text-align: center; }
+    .summary-table td:first-child { font-weight: 700; text-align: left; background: #f8fafc; }
+    .tag-good { color: #008485; font-weight: 800; }
+
+    .footer-dept { text-align: center; font-size: 11.5px; color: #94a3b8; padding: 10px 0 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<form id="quiz-form" style="width:100%; display:flex; justify-content:center;">
+  <!-- Screen Navigation Radios -->
+  <input type="radio" name="nav" id="nav-0" class="screen-nav" checked>
+  <input type="radio" name="nav" id="nav-1" class="screen-nav">
+  <input type="radio" name="nav" id="nav-2" class="screen-nav">
+  <input type="radio" name="nav" id="nav-3" class="screen-nav">
+  <input type="radio" name="nav" id="nav-4" class="screen-nav">
+  <input type="radio" name="nav" id="nav-5" class="screen-nav">
+
+  <!-- Quiz Answer Radios -->
+  <input type="radio" name="q1" id="q1-1" class="q-opt">
+  <input type="radio" name="q1" id="q1-2" class="q-opt">
+  <input type="radio" name="q1" id="q1-3" class="q-opt">
+
+  <input type="radio" name="q2" id="q2-1" class="q-opt">
+  <input type="radio" name="q2" id="q2-2" class="q-opt">
+  <input type="radio" name="q2" id="q2-3" class="q-opt">
+
+  <input type="radio" name="q3" id="q3-1" class="q-opt">
+  <input type="radio" name="q3" id="q3-2" class="q-opt">
+
+  <input type="radio" name="q4" id="q4-1" class="q-opt">
+  <input type="radio" name="q4" id="q4-2" class="q-opt">
+  <input type="radio" name="q4" id="q4-3" class="q-opt">
+
+  <div class="container">
+    <div class="header">
+      <div class="header-title">Logic &amp; View 스킬향상</div>
+      <div class="badge">퇴직연금관리부</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar"></div></div>
+
+    <!-- 0. 인트로 -->
+    <div class="screen" id="scr-0">
+      <div class="center-box">
+        <div>
+          <div class="hana-ci-wrap">
+            
+            <img src="data:image/png;base64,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" alt="하나은행 CI" class="hana-ci-img">
+            <span class="hana-ci-text">하나은행</span>
+          </div>
+        </div>
+        <div><span class="date-badge">DEC · 12/28 (월)</span></div>
+        <div class="step-tag">EPISODE 12 · 소요시간 1분</div>
+        <h1 class="q-title" style="font-size:22px;">한·미 배당락과 배당락일 차이:<br>양 시장 연말의 두 얼굴</h1>
+        <p style="font-size:14px; color:var(--text-sub); line-height:1.6; margin-top:10px; word-break:keep-all;">
+          오늘(12/28)은 <b>12월 말 결산배당 마지막 매수일</b>!<br>
+          <b>T+2(한국) vs T+1(미국)</b> 결제 주기가 만든 차이와<br>
+          연말 시장 특징을 1분 퀴즈로 정리해 보세요!
+        </p>
+      </div>
+      <label for="nav-1" class="btn-main">학습 퀴즈 시작하기 🚀</label>
+    </div>
+
+    <!-- 1. 문제 1 -->
+    <div class="screen" id="scr-1">
+      <div>
+        <div class="step-tag">STEP 1 / 4 · 핵심 팩트 체크 (결제 주기와 배당락일)</div>
+        <h2 class="q-title">한국과 미국의 배당락일(Ex-dividend Date) 결정 구조 차이로 맞는 것은?</h2>
+        <div class="scenario-box">
+          배당락일은 <b>주식을 사도 이번 배당을 받을 수 없는 첫날</b>입니다. 한국은 <b>T+2</b>, 미국은 2024년 5월부터 <b>T+1</b> 결제 주기를 적용하고 있습니다.
+        </div>
+
+        <div class="options">
+          <label for="q1-1" class="opt-label">① 한국과 미국 모두 T+3 결제 주기이므로 배당기준일 3영업일 전이 배당락일이다</label>
+          <label for="q1-2" class="opt-label">② 한국(T+2)은 통상 기준일 1영업일 전이 배당락일이고, 미국(T+1)은 통상 배당기준일 당일이 배당락일이다</label>
+          <label for="q1-3" class="opt-label">③ 배당락일은 결제 주기와 무관하며 거래소가 매년 임의로 하루를 지정한다</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 정확합니다! <b>결제 주기(T+일)</b>가 하루 짧은 미국(T+1)은 기준일 당일이 배당락일이 되는 반면, 한국(T+2)은 기준일 하루 전 영업일이 배당락일입니다. (2026년 12월 말 기준: 12/28 매수 마감 → 12/29 배당락)</div>
+        <div class="feedback fb-no">❌ 결제 주기를 다시 확인해 보세요! 한국은 <b>T+2(기준일 1영업일 전 배당락)</b>, 미국은 <b>T+1(기준일 당일 배당락)</b> 구조입니다.</div>
+        <div class="next-wrap"><label for="nav-2" class="btn-main">다음 단계로 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 2. 문제 2 -->
+    <div class="screen" id="scr-2">
+      <div>
+        <div class="step-tag">STEP 2 / 4 · LOGIC 체인 완성 (연말 시장의 구조)</div>
+        <h2 class="q-title">배당 기준일 관행의 차이가 만든 한·미 연말 증시의 대표적인 특징은?</h2>
+        <div class="scenario-box">
+          한국은 12월 결산·배당 집중(최근 <b>배당액 확정 후 기준일 변경</b> 기업 확대 중)이 특징인 반면, 미국은 월·분기 배당이 연중 고르게 분산되어 있습니다.
+        </div>
+        <div class="chain-box">
+          한국: 연말 배당 집중 ➔ <span class="chain-blank">( A )</span><br>
+          미국: 연중 분산 배당 ➔ <span class="chain-blank">( B )</span>
+        </div>
+
+        <div class="options">
+          <label for="q2-1" class="opt-label">① A: 배당락일 하루 지수·수급 변동 집중 / B: 세금(손실상계)·리밸런싱이 연말 주연</label>
+          <label for="q2-2" class="opt-label">② A: 연중 매달 동일한 배당락 분산 / B: 12월 말 하루에만 지수 급락</label>
+          <label for="q2-3" class="opt-label">③ A: 양도세 회피 매도 중심 / B: 외국인 배당락 차익거래 전무</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 완벽한 로직입니다! 한국은 연말 배당락일에 대형주·고배당주 지수 조정이 몰리는 <b>일괄 이벤트형</b>, 미국은 <b>Tax-Loss Harvesting(손실상계 매도)</b>과 포트폴리오 리밸런싱이 주도하는 <b>분산·세제형</b> 연말 장세를 보입니다.</div>
+        <div class="feedback fb-no">❌ 양 시장의 캘린더 구조를 비교해 보세요! 한국은 <b>배당락일 일괄 이벤트</b>, 미국은 <b>세금·리밸런싱</b>이 연말 수급의 핵심입니다.</div>
+        <div class="next-wrap"><label for="nav-3" class="btn-main">다음 단계로 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 3. 문제 3 -->
+    <div class="screen" id="scr-3">
+      <div>
+        <div class="step-tag">STEP 3 / 4 · VIEW 도출 (배당락일 주가 하락의 본질)</div>
+        <h2 class="q-title">배당락일에 주가가 이론적으로 배당금만큼 내려가 출발하는 현상을 어떻게 해석해야 할까요?</h2>
+        <div class="scenario-box">
+          “내일 배당락일이라 주가가 빠져서 시작하면 그만큼 손해 보는 것 아닌가요?”라고 걱정하는 투자자가 많습니다.
+        </div>
+
+        <div class="options">
+          <label for="q3-1" class="opt-label">A. 기업 가치가 영구적으로 훼손된 진짜 손실이므로 배당락 전에 무조건 전량 매도해야 한다</label>
+          <label for="q3-2" class="opt-label">B. 장부상 현금(배당)이 주주에게 옮겨가는 자연스러운 가격 조정이며, 핵심은 배당을 합친 총수익(Total Return)과 이후 주가 회복력이다</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 정확한 뷰입니다! 배당락은 기업 가치 하락이 아닌 <b>현금 유출에 따른 이론가 조정</b>입니다. 세후 배당금과 주가 변동을 합한 <b>총수익(Total Return)</b> 관점으로 봐야 합니다.</div>
+        <div class="feedback fb-no">❌ 단기 시초가 하락만 보지 마세요! 배당락은 <b>현금 이동에 따른 자연스러운 조정</b>이며, 실적·수급에 따른 회복 속도가 관건입니다.</div>
+        <div class="next-wrap"><label for="nav-4" class="btn-main">마지막 실전 연금 상담 미션 👉</label></div>
+      </div>
+    </div>
+
+    <!-- 4. 문제 4 -->
+    <div class="screen" id="scr-4">
+      <div>
+        <div class="step-tag">STEP 4 / 4 · 퇴직연금(DC·IRP) 손님 상담 뷰 연결</div>
+        <h2 class="q-title">“연말 배당 받으려고 계좌를 다 고배당 테마로 바꿀까요?” 묻는 고객에게 알맞은 상담은?</h2>
+        <div class="scenario-box">
+          일반과세 계좌와 달리 <b>퇴직연금(DC·IRP) 계좌</b>는 운용 수익과 배당에 대해 <b>과세이연</b>이 적용됩니다.
+        </div>
+
+        <div class="options">
+          <label for="q4-1" class="opt-label">① 배당락 하루 전에 모든 안전자산을 팔아 단일 고배당주·테마에 100% 몰아 넣는다</label>
+          <label for="q4-2" class="opt-label">② 연금계좌는 과세이연 덕분에 배당락 당일 매매보다 ‘장기 복리 재투자’와 ‘자산배분 균형’이 핵심이므로, 종목별 기준일 확인과 함께 분할 리밸런싱을 권한다</label>
+          <label for="q4-3" class="opt-label">③ 배당락이 싫으므로 연금계좌에서 모든 ETF와 펀드를 해지하고 현금만 둔다</label>
+        </div>
+
+        <div class="feedback fb-ok">✅ 완벽합니다! 연금계좌(DC·IRP)는 세금 시차를 걱정할 필요 없이 <b>분배금 재투자와 자산배분 유지</b>로 장기 복리를 극대화하는 것이 가장 유리한 전략입니다.</div>
+        <div class="feedback fb-no">❌ 단기 이벤트 쏠림이나 전액 현금화를 피하세요! 연금계좌는 <b>과세이연 + 장기 재투자 + 분산 균형</b>이 핵심입니다.</div>
+        <div class="next-wrap"><label for="nav-5" class="btn-reward">🎁 미션 완료! 한·미 배당락 실전 상담 무기 열기</label></div>
+      </div>
+    </div>
+
+    <!-- 5. 전용 보상 및 등급별 인증 화면 -->
+    <div class="screen" id="scr-5">
+      <div>
+        <div class="rank-card tier-beginner">
+          <span class="rank-crown">🌱</span>
+          <div class="rank-badge">정답 1개 이하 · 25% 이하 달성</div>
+          <div class="rank-title">배당·결제 입문자</div>
+          <div class="rank-sub">한·미 결제 주기와 배당락일의 기본 원리를 다시 점검하고 만점 컨설턴트에 도전해 보세요!</div>
+        </div>
+        <div class="rank-card tier-junior">
+          <span class="rank-crown">🥈</span>
+          <div class="rank-badge">정답 2 / 4개 · 50% 달성</div>
+          <div class="rank-title">주니어 배당 전략가</div>
+          <div class="rank-sub">한국과 미국의 연말 시장 특징 차이를 정확히 포착했습니다!</div>
+        </div>
+        <div class="rank-card tier-senior">
+          <span class="rank-crown">🥇</span>
+          <div class="rank-badge">정답 3 / 4개 · 75% 달성</div>
+          <div class="rank-title">시니어 연금 컨설턴트</div>
+          <div class="rank-sub">배당락의 본질과 연말 수급 구조를 균형 있게 해석하는 실력입니다!</div>
+        </div>
+        <div class="rank-card tier-master">
+          <span class="rank-crown">🏆</span>
+          <div class="rank-badge">ALL CLEAR · 4 / 4개 (100% 달성)</div>
+          <div class="rank-title">배당락 로직 &amp; 뷰 마스터!</div>
+          <div class="rank-sub">T+2/T+1 차이·연말 시장 특징·총수익 관점·연금 상담을 완벽히 마스터했습니다!</div>
+        </div>
+
+        <div class="weapon-box">
+          <div class="weapon-header">🗡️ [실전 무기] 고객 눈높이 ‘한·미 배당락과 연말 장세’ 화법</div>
+          <div class="weapon-text">
+            “손님, 한국은 <b>T+2 결제</b>라 12월 말 기준일 하루 전 영업일(<b>2026년은 12월 29일</b>)이 배당락일인 반면, 미국은 <b>T+1 결제</b>라 기준일 당일이 배당락일입니다.<br><br>
+            배당락일 하락은 기업이 나빠진 게 아니라 <b>배당이라는 현금이 옮겨가는 자연스러운 조정</b>입니다. 특히 <b>퇴직연금(DC·IRP) 계좌</b>에서는 과세이연 덕분에 하루짜리 이벤트에 일희일비하기보다, <b>분배금을 꾸준히 재투자하며 분산 균형을 지키는 것</b>이 훨씬 유리합니다.”
+          </div>
+        </div>
+
+        <div style="font-size:13.5px; font-weight:800; color:#1e293b; margin-top:14px; margin-bottom:4px;">📊 [한눈에 보기] 한·미 배당락 &amp; 연말 시장 비교</div>
+        <table class="summary-table">
+          <tr>
+            <th style="width:24%;">구분</th>
+            <th>한국 증시</th>
+            <th style="background:#e6f4f4; color:#008485;">미국 증시</th>
+          </tr>
+          <tr>
+            <td>결제 주기·<br>배당락일</td>
+            <td>T+2 · 기준일 1영업일 전<br>(26년: 12/28 매수 → 12/29 락)</td>
+            <td><span class="tag-good">T+1 · 통상 기준일 당일<br>(24.5월 전환 완료)</span></td>
+          </tr>
+          <tr>
+            <td>연말 장세<br>특징</td>
+            <td>12월 배당 집중<br>일괄 지수·수급 이벤트형</td>
+            <td><span class="tag-good">월·분기 분산 배당<br>세제(TLH)·리밸런싱형</span></td>
+          </tr>
+          <tr>
+            <td>연금계좌<br>포인트</td>
+            <td>기준일 변경 공시 확인<br>분배금 재투자·분산 유지</td>
+            <td><span class="tag-good">환율 변동성 체크<br>과세이연·총수익 관점</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <button type="reset" class="btn-reset">🔄 처음부터 다시 풀어보기</button>
+    </div>
+
+    <div class="footer-dept">하나은행 퇴직연금관리부 · Logic &amp; View</div>
+  </div>
+</form>
+
+<a href="../index.html"
+   style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:rgba(15,41,66,0.92);color:#fff;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.22);backdrop-filter:blur(6px);">
+  ← Hub
+</a>
+
+</body>
+</html>
