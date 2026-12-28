@@ -1,5 +1,6 @@
 {
-  "updated_at_kst": "2026-12-28 22:32",
+  "updated_at_kst": "2026-12-28 23:09",
+  "updated_label": "12/28 23:09 기준 (수시)",
   "indices": [
     {
       "name": "KOSPI",
@@ -116,6 +117,15 @@
     {
       "tag": "국내증시",
       "trust": "press",
+      "time": "12/28 22:03 KST",
+      "title": "개미들도 6조씩 던졌다…배당 챙긴 기관마저 떠나면 코스피 어쩌나",
+      "summary": "매일경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "매일경제",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBLSmFaeUZpNU92WGhsWmZuUm92Wnd5SHFkcEJlUW0xZ1k4endDclI2eHQ4T1FCTnJjdkpmX3dKZV8tZjhDUXJBTVB4WlNKc2o3TUE?oc=5"
+    },
+    {
+      "tag": "국내증시",
+      "trust": "press",
       "time": "12/28 20:36 KST",
       "title": "[마감시황] 코스피 배당 막차에도 급락…개인 2조대 순매도",
       "summary": "자본시장뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
@@ -141,13 +151,13 @@
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1KZWJXRW4wR2Z0LXVUaW1EV3FwUjlmMmZHQWp1ME1Na0JweFB5NHpEMldSNVlSMmEtb1NKajVVVnNhYmZKd1RYRTMtcFlqTHllSTBoNU9CNk1yeDFfY2hlTWVWa2dIREE?oc=5"
     },
     {
-      "tag": "국내증시",
+      "tag": "해외증시",
       "trust": "press",
-      "time": "12/28 19:41 KST",
-      "title": "폐장 앞둔 코스피 '삼중고'…반도체·배당락에 쿠바 변수까지",
-      "summary": "www.ebn.co.kr 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "www.ebn.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VS19YZ3ZFNVZ1VGZrUEpUVDNBWXoxTTViTERDMmJDbnRVcmVFRTdaQkdaN1JOcXZZelJDYnp2dUVSZkh6Q2JfSTMxWFFheDNoREZjZ3ZyYm02R2pMOUtENFhtZW5TM2kt?oc=5"
+      "time": "12/28 23:03 KST",
+      "title": "뉴욕증시 개장 전 특징주...美 대중 반도체 수출 규제에 엔비디아↓·희토류주 급등",
+      "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mMzFnWmNpWmtZc2Uya183QjR2cUhwcEJQbWpEdHVCX0hSTlNoTXQ2bEg4WWd2WXI2WWIzYk9zTFZwbmtKN3lxSFJraEtXQkQ0TEt6bmRLaXU2MENP?oc=5"
     },
     {
       "tag": "해외증시",
@@ -177,13 +187,22 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBqMXRXdXpDb290aEl3UmFORmxGTXNaNnpxTGd0TFF4a3NnVUMzZXBRUWg0Z0tWX0ozbFFvcVlldEMwUEZpZ3dHWjgwSEctVmt1TkF3dVdTRlVpM2VSUmRCSXNDOXRBeC1oTFU0Szdn?oc=5"
     },
     {
-      "tag": "해외증시",
+      "tag": "퇴직연금·ETF",
       "trust": "press",
-      "time": "12/28 19:56 KST",
-      "title": "'트럼프 거부권 기대 꺾인' 美 기술주, 개장전 '하락'…쿠바 정밀 타격에 지정학적...",
-      "summary": "이데일리 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "이데일리",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOTRaclRtWG11T1JUdmk5YnA4anZKb2RWUTRpTmVPTDV4MzU1QW5BbDRtUk5pbWhhMWhVSjZUd0VXTjA4bDQxTGgyX29mZ0dZSE00SG9jYmdqdkhNUk1xNDBwUkQtT3dVdFhYR05MeTFNTVNrVVEweVVrM0RMRTcwdQ?oc=5"
+      "time": "12/28 22:54 KST",
+      "title": "미래에셋자산운용, 배당커버드콜 ETF 주당 288원 분배...내년에도 특별분배 지속",
+      "summary": "비즈월드 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "비즈월드",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBNeWtQZGxvX0pQRkEzS3hnWWx6WWh0VjhNX0ZZM1hpaXpvMnloNksyZ1NZUElaVko2emxPWHlGY1NBbUREbmhZblM3Z0hJNmRPWUdQaG5RVXBOSVBWUk5KaFhBZExIamVWM0E?oc=5"
+    },
+    {
+      "tag": "퇴직연금·ETF",
+      "trust": "press",
+      "time": "12/28 22:25 KST",
+      "title": "[마켓H] 'ETF 아버지' 배재규, 한투운용 대표 5연임 내정",
+      "summary": "한스경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "한스경제",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE03bHZFQ3hOa2JIZ2ozOWFSdEFnLXRRQW8zYXdXMUhCa3FENWZXMFlKbEdOVGltQkkxSXZXa0hmWTRIVXhwelFYaDNrQmFDUUtvWEMyMzV5Y29ZNjktNjZQenV1Nnh2ZVNPdWUw0gFvQVVfeXFMTUsyajBDS2ptQnpURG92b3FPOXFpNTFBNWxRS0JDWkt2RzZBNXUwODhBdGxfNE5TUFQ3Y1BlWklEV0VPYlhsSjF6c193UV9CWEU2QVRoQ0U2d2RfeVU1TXJFSEZ2clFMWE5jZW9rMXZv?oc=5"
     },
     {
       "tag": "퇴직연금·ETF",
@@ -202,24 +221,6 @@
       "summary": "로이슈 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "로이슈",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1HUndFYmVFYjdCVFJxZWx3U0lJcU1wTTFEa0pqUVFIZmVHVTVvTlNqX0E1T19Zd1k2aE9Ld1RES1RzRHVZVlhpN1dwWFp5UlN3ZmpwWGdmel9memRLbjMzN0h4UGlacXJINWhVTUhDdzh6ZDVqSUxCMy1R?oc=5"
-    },
-    {
-      "tag": "퇴직연금·ETF",
-      "trust": "press",
-      "time": "12/28 21:57 KST",
-      "title": "삼성액티브운용, 코리아밸류업 ETF 12월 분배금 지급",
-      "summary": "로이슈 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "로이슈",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE52cWpnSjJ5aW1sMExjdndTNTZJNEFfUjNGa2wzUFlacUkydzRJODU5RVlpZ1NoYzRFUU5qX1NZRVFTbGtDODNNX0x2dFZRS05hdk84UTNCeHIyTVVuU2xqa2J2ejhnNGcyMWJrVDVwVkNZOU11YVJPSjh3?oc=5"
-    },
-    {
-      "tag": "퇴직연금·ETF",
-      "trust": "press",
-      "time": "12/28 20:35 KST",
-      "title": "삼성액티브자산운용, 코리아밸류업 ETF 분배금 386원 지급",
-      "summary": "코리아리포트 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "코리아리포트",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zbGpDbFJfTWdCMVgycVE3YTFCUVUxZmlxVXBQaEt1VGxOYWd5T3dzQ2NIV3daYUR6eV9SOHVZRGVYbFFXb3dNVWhpM1RzZ0d2S1Z5Z3liZkx6TWtIOU1GNVE5RXg4QzRvcEJqY1lHbDE?oc=5"
     },
     {
       "tag": "수급·체크",
