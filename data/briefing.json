@@ -1,6 +1,6 @@
 {
-  "updated_at_kst": "2026-12-28 23:09",
-  "updated_label": "12/28 23:09 기준 (수시)",
+  "updated_at_kst": "2026-12-29 00:02",
+  "updated_label": "12/29 00:02 기준 (수시)",
   "indices": [
     {
       "name": "KOSPI",
@@ -76,7 +76,7 @@
     "원/달러 환율 1,340.06(+0.29%), 미국채 10년물 5.03%(+0.00%p).",
     "주요 체크 이슈: 달러-원, 뉴욕장서 1,340원 초반대 거래"
   ],
-  "talk_script": "“단기 지표 등락에 일희일비하기보다, 금리·환율 방향을 확인하며 연금 계좌의 장기 자산배분 기준을 지키는 것이 유리합니다.”",
+  "talk_script": "\"원/달러 환율이 오르는 구간입니다. 해외자산 환노출 비중과 환율 변동이 연금 계좌 수익률에 미치는 영향을 함께 짚어보시는 것이 유리합니다.\"",
   "rumors_and_notes": [
     {
       "tag": "매크로·금리",
@@ -117,20 +117,20 @@
     {
       "tag": "국내증시",
       "trust": "press",
+      "time": "12/28 23:18 KST",
+      "title": "내일 삼성전자 배당락 -60포인트…밤사이 쿠바 공습이 던진 변수",
+      "summary": "네이버 프리미엄콘텐츠 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "네이버 프리미엄콘텐츠",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNekxVMllRVG9mYlhLRXEtTmR1RjhrQ1AyWEdrN1l3N1VYQ05ubjFaTTQyNWMzLXFGYkpyQnBDemhlYXY5M2FwY3luRmtSLVRDM0p3aUctbUpOaXNCVWFjVmZrQVJMTjVBbld2aVd0T19NTnBJV29zQlh3X0lkbGZSUUtvWWphaU5uSGl1VHhtQQ?oc=5"
+    },
+    {
+      "tag": "국내증시",
+      "trust": "press",
       "time": "12/28 22:03 KST",
       "title": "개미들도 6조씩 던졌다…배당 챙긴 기관마저 떠나면 코스피 어쩌나",
       "summary": "매일경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "매일경제",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBLSmFaeUZpNU92WGhsWmZuUm92Wnd5SHFkcEJlUW0xZ1k4endDclI2eHQ4T1FCTnJjdkpmX3dKZV8tZjhDUXJBTVB4WlNKc2o3TUE?oc=5"
-    },
-    {
-      "tag": "국내증시",
-      "trust": "press",
-      "time": "12/28 20:36 KST",
-      "title": "[마감시황] 코스피 배당 막차에도 급락…개인 2조대 순매도",
-      "summary": "자본시장뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "자본시장뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9pQnhKbHAtZVF6ZGo4eGh0cmxuWWNGdkl2SEVVWjJuT1JlTjJFLVpBblZ1TGN3cUhRSDFkNGcyRlc2Wkoxcmk4OXdYVXNQVVR4WnNLVEJqT3llbnJBc2UwckJkbzAtelpX?oc=5"
     },
     {
       "tag": "국내증시",
@@ -153,38 +153,38 @@
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/28 23:03 KST",
-      "title": "뉴욕증시 개장 전 특징주...美 대중 반도체 수출 규제에 엔비디아↓·희토류주 급등",
-      "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mMzFnWmNpWmtZc2Uya183QjR2cUhwcEJQbWpEdHVCX0hSTlNoTXQ2bEg4WWd2WXI2WWIzYk9zTFZwbmtKN3lxSFJraEtXQkQ0TEt6bmRLaXU2MENP?oc=5"
+      "time": "12/28 23:55 KST",
+      "title": "뉴욕증시, 美 쿠바 공격·대중 반도체 규제에 하락 출발",
+      "summary": "연합뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuU1QwZGFxMlh3VXlGcG9XS2s3Z205TEVFSkVPb2JEdVVnQlVPOXJiMGRTX2RTMWhPWjNZNmplVUpZaHcxRHVzY2dLTXB4OW5Lb1pmRFltSzhwVVnSAWBBVV95cUxNR3U3Z2FBM2ZVckFXZ01yWllEVW1YYUt6bXRDSk44c0tPMW16aE0zSHlvME9ZdGYzdTZvUENFQjlBOENPLVBObFhYa0M1QkVxOEtlYmR6TGFpcEtVSXNSQlo?oc=5"
     },
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/28 22:21 KST",
-      "title": "뉴욕증시 프리뷰, 美 쿠바 공습·대중 반도체 규제에 선물 일제 하락…나스닥 1%↓",
-      "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ZWEdYZzhreU50UTRGQk04R2tOaUlBbnlrSExTR0ZrVXk1XzFhQjZKcmpYa29YY3plekZCVVVCVTJlZ2ZMVWotVG9KNGI5N3ZSQzJOcC1YZWF1N0h6?oc=5"
+      "time": "12/28 23:53 KST",
+      "title": "뉴욕증시, ‘美 쿠바 공습’에 하락 출발…나스닥, 0.6%↓",
+      "summary": "동아일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "동아일보",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE00OGtCUkhCMUlZbUF3Zlp6eWo4N0RWZGtDc2ZDVzJld016UlNIQlJJelJrNXZTM084dk5IbVczdldXXzBGY2dtbE5xMWg1UWpHXzFpM0VJaFhHeThzeXBNZFBJekp3RmE0eHBqMlJpaDV5RWvSAWZBVV95cUxPZlV1RkRpWHRHZDNYVzJwWmdrNHdjT2N6VUZmVUUwbk5CblRzT2x5N1BDTy1tX21wR0djbmtuUHVpNWsyRDJmVHh2dmFiMmtuemppY3ZlUnFqYWh6RkRid1Y0SlMycHc?oc=5"
     },
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/28 22:12 KST",
-      "title": "미국 쿠바 공습에 미국증시 나스닥 선물 하락…엔비디아·마이크론 약세, 한국증시 영향은",
+      "time": "12/28 23:42 KST",
+      "title": "미국증시, 쿠바 공습·반도체 수출 규제에 하락…나스닥 0.89%↓·엔비디아 2.42%↓",
       "summary": "톱스타뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "톱스타뉴스",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBEc2VWVXV2ZktwZGR2M2RsUTNfQzIxMml4VEc3bmZGb2xyM2ZXQUxQREtqeGI1WEpvY3dieW5zbmcyU2hmV2doUlJWZzVOakNTUEJzMFZhUWtfc1ZZOHhqQVBHYkM4UmtCZzRHZ1F0MlVNQQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9TWWhpZmFjQWVIS3M5dkszSG9CbGEyd1FQblhMSlowcDJIZ2JaOEUwM1dJb3Z0Snp2UzFIY2pERVVLSl9FNGJ2NHd5YkhtaFhfaWFfVkg2WHBLeC1NamlIbGZ1eU5RRjY4VWRKYkRmb1lxdw?oc=5"
     },
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/28 22:00 KST",
-      "title": "뉴욕증시 31일에도 정상 거래...폐장 시간은?",
-      "summary": "국제뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "국제뉴스",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBqMXRXdXpDb290aEl3UmFORmxGTXNaNnpxTGd0TFF4a3NnVUMzZXBRUWg0Z0tWX0ozbFFvcVlldEMwUEZpZ3dHWjgwSEctVmt1TkF3dVdTRlVpM2VSUmRCSXNDOXRBeC1oTFU0Szdn?oc=5"
+      "time": "12/28 23:35 KST",
+      "title": "[속보]뉴욕증시, '美 쿠바 공습'에 하락 출발…나스닥, 0.7%↓",
+      "summary": "뉴시스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9UNkpFTWItR0xsLWRkdkdFRjNBRnUxNlJIQnQwcUQ5eHRvUWlsdHdabWtEWXdQdVRBVHIzM1dQQkJ5VVdPcFplZHhDanV4ZDhhanozdGZoM2plRzVnTXRYNnpB?oc=5"
     },
     {
       "tag": "퇴직연금·ETF",
@@ -225,6 +225,15 @@
     {
       "tag": "수급·체크",
       "trust": "check",
+      "time": "12/28 23:20 KST",
+      "title": "외국인 매수 증가에 힘입어 Rp3,640억 순매수 유입",
+      "summary": "IDNFinancials 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "IDNFinancials",
+      "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQOUtFLTdFQ3YyZTUwMGFnNGxQazhIUlByZnpjVGhNZ1NqeUpNOGJJN3hUeDRETUJhbDAzV2JWNGFqcHYwUy1FWUZoN2w4WWpycXJkQzFQeHBCbW8wbGRia2IzMThzenRlNVhTNkFqMTJsU2VPRHdpQzJLZnc4V09QYUMwX21PdHFYMFF2OGJlTk5FbUMwMGJUcnRMQ0E2b2xyWU9UaDNndno4aHJNblp1Q1p3d2FhSGczZ0xUd2tIOVdrazNhSVN4dUsySTUyczJkNUZrWkZwQzBVU3IwSjc2ZHlsXzRpX0pxTFV2QUNBSzVGY2FkSkItNkpTRno1cjNLbDVQR3ZvckkyakZGZl9jbFB2ckNtTTgtdXl4bzlLNUlNSjlKcHlFSE9LZFVPOEVQc1dIWQ?oc=5"
+    },
+    {
+      "tag": "수급·체크",
+      "trust": "check",
       "time": "12/28 20:25 KST",
       "title": "VN 지수는 16포인트 이상 하락했지만 외국인 투자자들은 순매수를 지속했다.",
       "summary": "Vietnam.vn 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
@@ -248,15 +257,6 @@
       "summary": "강릉뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "강릉뉴스",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9SajBNWURoOHlyMzJoZTY3UEE2NzRGTG9VU3R3OUg0Tk40Unc1U1hmV3RwdFVtX2x5MldhTFRUQzZNazFsX2xvU1d6OWVBeXB6Z3NybGV1RlFySTBZa2tSdm5vcW85bzZnU3BMR1ZKMA?oc=5"
-    },
-    {
-      "tag": "수급·체크",
-      "trust": "check",
-      "time": "12/28 16:41 KST",
-      "title": "코스피, 반도체 투톱 약세에 2.05% 하락한 5140선 마감...코스닥은 강보합",
-      "summary": "증권일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "증권일보",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xa0dOUlZCN3U0dzVOWXp1MGplRzNGN0FLd0ZiN3FnODhtanoyeFd4Z2pXSXdodVkzYUxKZjV6MDhyZWZSVGNjRHNvaWYzTFhucDFZZmZ3Z25PblZhdDlJMw?oc=5"
     }
   ]
 }
