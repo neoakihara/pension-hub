@@ -237,7 +237,8 @@
 
     <!-- 오늘의 시장 요약 & 한 줄 상담 화법 -->
     <section class="summary-card">
-      <div class="sec-head"><span class="sec-dot"></span>오늘의 시장 30초 요약</div>
+      <div class="sec-head"><span class="sec-dot"></span>오늘의 시장 30초 요약<span id="summaryTime" style="margin-left:auto;font-size:12px;font-weight:500;color:#6b7280;"></span></div>
+
       <ul class="summary-list" id="summaryList"></ul>
       <div class="talk-box">
         <div class="talk-label">오늘의 한 줄 상담 화법</div>
@@ -403,7 +404,10 @@
       const summaries = data.brief_summary || [];
       document.getElementById("summaryList").innerHTML = summaries.map(s => `<li>${escapeHtml(s)}</li>`).join("");
       document.getElementById("talkText").textContent = data.talk_script || "등록된 상담 화법이 없습니다.";
-
+const summaryTimeEl = document.getElementById("summaryTime");
+    if (summaryTimeEl) {
+      summaryTimeEl.textContent = data.updated_label || data.updated_at_kst || "";
+    }
       renderFilters();
       renderNews();
     }
