@@ -1,0 +1,39 @@
+name: Update Market Briefing
+
+on:
+  schedule:
+    # UTC 기준 (KST = UTC + 9시간)
+    - cron: "30 23 * * 0-4" # 평일 08:30 KST (장전 모닝 브리핑)
+    - cron: "0 3 * * 1-5"   # 평일 12:00 KST (장중 체크)
+    - cron: "0 7 * * 1-5"   # 평일 16:00 KST (장 마감 스냅샷)
+  workflow_dispatch:        # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build data/briefing.json
+        run: python scripts/build_briefing.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/briefing.json)" ]; then
+            git add data/briefing.json
+            git commit -m "chore: update market briefing data"
+            git push
+          else
+            echo "No changes to commit."
+          fi
