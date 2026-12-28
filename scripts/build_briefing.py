@@ -320,13 +320,24 @@ def main():
     now_dt = datetime.now(KST)
     now_kst = now_dt.strftime("%Y-%m-%d %H:%M")
 
-    hhmm = now_dt.strftime("%H:%M")
-    if "08:00" <= hhmm <= "09:30":
+      hm = now_dt.hour * 100 + now_dt.minute
+
+    if 600 <= hm < 730:
+        session_tag = "미장마감"
+    elif 730 <= hm < 900:
         session_tag = "장전"
-    elif "11:30" <= hhmm <= "13:00":
+    elif 900 <= hm < 1100:
+        session_tag = "장초반"
+    elif 1100 <= hm < 1400:
         session_tag = "장중"
-    elif "15:30" <= hhmm <= "17:00":
+    elif 1400 <= hm < 1520:
+        session_tag = "마감직전"
+    elif 1520 <= hm < 1630:
         session_tag = "장마감"
+    elif 1630 <= hm < 1900:
+        session_tag = "시간외"
+    elif 2100 <= hm <= 2359 or 0 <= hm < 600:
+        session_tag = "야간"
     else:
         session_tag = "수시"
     updated_label = f"{now_dt.strftime('%m/%d %H:%M')} 기준 ({session_tag})"
