@@ -26,10 +26,10 @@ MAIN_INDICES = [
 ]
 
 EXTRA_INDICES = [
-    {"name": "필라델피아반도체", "source": "twelvedata", "symbol": "SOX", "fmt": "{:,.2f}"},
-    {"name": "니케이225", "source": "twelvedata", "symbol": "N225", "fmt": "{:,.2f}"},
-    {"name": "WTI 유가", "source": "twelvedata", "symbol": "WTI/USD", "fmt": "{:,.2f}"},
-    {"name": "VIX", "source": "fred", "series": "VIXCLS", "fmt": "{:.2f}"},
+    {"name": "SOXX", "source": "twelvedata", "symbol": "SOXX", "fmt": "{:,.2f}", "note": "반도체 ETF"},
+    {"name": "TLT", "source": "twelvedata", "symbol": "TLT", "fmt": "{:,.2f}", "note": "미국 장기국채 ETF"},
+    {"name": "GLD", "source": "twelvedata", "symbol": "GLD", "fmt": "{:,.2f}", "note": "금 ETF"},
+    {"name": "VIX", "source": "fred", "series": "VIXCLS", "fmt": "{:.2f}", "note": "변동성 지수"},
 ]
 
 RSS_QUERIES = [
