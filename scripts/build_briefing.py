@@ -306,7 +306,7 @@ def load_existing() -> dict:
 
 def main():
     prev = load_existing()
-     now_dt = datetime.now(KST)
+    now_dt = datetime.now(KST)
     now_kst = now_dt.strftime("%Y-%m-%d %H:%M")
 
     hhmm = now_dt.strftime("%H:%M")
