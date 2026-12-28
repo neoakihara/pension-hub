@@ -424,7 +424,7 @@
      <div class="archive-head">
        <div class="archive-head-left">
          <span class="archive-dot"></span>
-         <strong>Logic &amp; View 월/분기 리포트</strong>
+         <strong>Logic & View 월/분기 리포트</strong>
        </div>
      </div>
      <div class="archive-controls">
@@ -433,10 +433,10 @@
      </div>
    </section>
 
-   <section class="intro-dark" aria-label="Logic &amp; View 소개">
+   <section class="intro-dark" aria-label="Logic & View 소개">
      <div class="intro-head">
-       <span class="intro-tag">Logic &amp; View 소개</span>
-       <strong>감이 아닌 Logic &amp; View, 손님 앞에 당당해지는 기준</strong>
+       <span class="intro-tag">Logic & View 소개</span>
+       <strong>감이 아닌 Logic & View, 손님 앞에 당당해지는 기준</strong>
      </div>
      <p class="intro-copy">
        누가 상담해도 같은 기준과 논리로. 필요할 때 꺼내 쓰는 <strong>Logic &amp; View</strong>가 상담 현장의 설득력과 신뢰를 높입니다.
@@ -1029,7 +1029,11 @@
        }
      } catch (e) {}
    }
-
+function decodeEntities(str = "") {
+  const txt = document.createElement("textarea");
+  txt.innerHTML = String(str);
+  return txt.value;
+}
    async function loadLogicArchive() {
      const select = document.getElementById("logicSelect");
      const openBtn = document.getElementById("openLogicBtn");
@@ -1043,7 +1047,12 @@
          openBtn.disabled = true;
          return;
        }
-       select.innerHTML = list.map(item => `<option value="./logic-view/${escapeHtml(item.file)}">${escapeHtml(item.date)} · ${escapeHtml(item.title)}</option>`).join("");
+      select.innerHTML = list.map(item => {
+  const cleanTitle = escapeHtml(decodeEntities(item.title || ""));
+  const cleanDate = escapeHtml(decodeEntities(item.date || ""));
+  const cleanFile = escapeHtml(item.file || "");
+  return `<option value="./logic-view/${cleanFile}">${cleanDate} · ${cleanTitle}</option>`;
+}).join("");
        openBtn.onclick = () => {
          if (!select.value) return;
          trackEvent("open_logic_view_archive", { file: select.value });
