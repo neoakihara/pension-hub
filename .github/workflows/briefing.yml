@@ -2,11 +2,10 @@ name: Update Market Briefing
 
 on:
   schedule:
-    # UTC 기준 (KST = UTC + 9시간)
-    - cron: "30 23 * * 0-4" # 평일 08:30 KST (장전 모닝 브리핑)
-    - cron: "0 3 * * 1-5"   # 평일 12:00 KST (장중 체크)
-    - cron: "0 7 * * 1-5"   # 평일 16:00 KST (장 마감 스냅샷)
-  workflow_dispatch:        # Actions 탭에서 수동 실행 가능
+    - cron: "30 23 * * 0-4" # 평일 08:30 KST
+    - cron: "0 3 * * 1-5"   # 평일 12:00 KST
+    - cron: "0 7 * * 1-5"   # 평일 16:00 KST
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,6 +23,8 @@ jobs:
           python-version: "3.11"
 
       - name: Build data/briefing.json
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
         run: python scripts/build_briefing.py
 
       - name: Commit and push if changed
@@ -37,3 +38,4 @@ jobs:
           else
             echo "No changes to commit."
           fi
+
