@@ -33,11 +33,11 @@ EXTRA_INDICES = [
 ]
 
 RSS_QUERIES = [
-    ("매크로·금리", "미국 기준금리 OR 국채 금리 OR 원달러 환율"),
-    ("국내증시", "코스피 마감 OR 코스닥 시황"),
-    ("해외증시", "나스닥 마감 OR S&P500"),
-    ("퇴직연금·ETF", "퇴직연금 ETF OR DC IRP"),
-    ("수급·체크", "외국인 기관 순매수 OR 리밸런싱"),
+    ("매크로·금리", "(기준금리 OR 국채금리 OR 환율) when:2d"),
+    ("국내증시", "(코스피 OR 코스닥) when:1d"),
+    ("해외증시", "(나스닥 OR S&P500 OR 뉴욕증시) when:2d"),
+    ("퇴직연금·ETF", "(퇴직연금 OR IRP OR DC형 OR ETF) when:3d"),
+    ("수급·체크", "(외국인 순매수 OR 기관 순매수 OR 리밸런싱) when:2d"),
 ]
 
 OFFICIAL_KEYWORDS = ("한국은행", "금융위원회", "금융감독원", "기획재정부", "고용노동부", "한국거래소", "연합인포맥스", "KDI", "통계청")
@@ -199,8 +199,9 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
     encoded = urllib.parse.quote(query)
     url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
     items = []
+    seen_titles = set()
     try:
-        raw = fetch_text(url)
+        raw = fetch_text(url, timeout=12)
         root = ET.fromstring(raw)
         for entry in root.findall("./channel/item"):
             title_raw = entry.findtext("title", default="").strip()
@@ -218,6 +219,11 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
                 if not source or source == "뉴스":
                     source = parts[1].strip()
 
+            norm_title = re.sub(r"\s+", "", title)
+            if not norm_title or norm_title in seen_titles:
+                continue
+            seen_titles.add(norm_title)
+
             summary = strip_html(desc_raw)
             if not summary or summary.startswith(title[:20]):
                 summary = f"{source} 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요."
@@ -225,14 +231,18 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
                 summary = summary[:137].rstrip() + "..."
 
             time_str = ""
+            ts = 0.0
             if pub_raw:
                 try:
                     dt = parsedate_to_datetime(pub_raw).astimezone(KST)
                     time_str = dt.strftime("%m/%d %H:%M KST")
+                    ts = dt.timestamp()
                 except Exception:
                     time_str = ""
+                    ts = 0.0
 
             items.append({
+                "_ts": ts,
                 "tag": tag,
                 "trust": classify_trust(tag, source),
                 "time": time_str,
@@ -241,11 +251,16 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
                 "source": source,
                 "url": link,
             })
-            if len(items) >= limit:
-                break
+
+        items.sort(key=lambda x: x["_ts"], reverse=True)
+        selected = items[:limit]
+        for it in selected:
+            it.pop("_ts", None)
+        return selected
     except Exception as e:
         print(f"[WARN] RSS fetch failed for {tag}: {e}")
-    return items
+        return []
+
 
 
 def build_summary_and_talk(indices: list[dict], news: list[dict]) -> tuple[list[str], str]:
