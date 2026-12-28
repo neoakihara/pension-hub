@@ -1,8 +1,78 @@
 {
-  "updated_at_kst": "2026-12-28 21:09",
-  "indices": [],
-  "extra_indices": [],
+  "updated_at_kst": "2026-12-28 21:22",
+  "indices": [
+    {
+      "name": "KOSPI",
+      "value": "5,139.09",
+      "change_pct": "-2.05%",
+      "direction": "down",
+      "note": "코스피 지수"
+    },
+    {
+      "name": "KOSDAQ",
+      "value": "737.70",
+      "change_pct": "+0.06%",
+      "direction": "up",
+      "note": "코스닥 지수"
+    },
+    {
+      "name": "S&P500",
+      "value": "7,430.93",
+      "change_pct": "+0.71%",
+      "direction": "up",
+      "note": "S&P 500"
+    },
+    {
+      "name": "NASDAQ",
+      "value": "25,187.15",
+      "change_pct": "+0.63%",
+      "direction": "up",
+      "note": "나스닥 종합"
+    },
+    {
+      "name": "USD/KRW",
+      "value": "1,340.06",
+      "change_pct": "+0.29%",
+      "direction": "up",
+      "note": "원/달러 환율"
+    },
+    {
+      "name": "미채10Y",
+      "value": "5.03%",
+      "change_pct": "+0.00%p",
+      "direction": "flat",
+      "note": "미국채 10년물"
+    }
+  ],
+  "extra_indices": [
+    {
+      "name": "필라델피아반도체",
+      "value": "9,743.25",
+      "change_pct": "-0.90%",
+      "direction": "down"
+    },
+    {
+      "name": "니케이225",
+      "value": "59,947.27",
+      "change_pct": "-0.49%",
+      "direction": "down"
+    },
+    {
+      "name": "WTI 유가",
+      "value": "80.86",
+      "change_pct": "-0.09%",
+      "direction": "down"
+    },
+    {
+      "name": "VIX",
+      "value": "17.21",
+      "change_pct": "+16.13%",
+      "direction": "up"
+    }
+  ],
   "brief_summary": [
+    "국내 증시는 KOSPI 5,139.09(-2.05%), KOSDAQ 737.70(+0.06%) 흐름.",
+    "원/달러 환율 1,340.06(+0.29%), 미국채 10년물 5.03%(+0.00%p).",
     "주요 체크 이슈: [2027 경제전망] ④ \"한미 금리 더 오른다…환율은 1,300원대 초반\""
   ],
   "talk_script": "“단기 지표 등락에 일희일비하기보다, 금리·환율 방향을 확인하며 연금 계좌의 장기 자산배분 기준을 지키는 것이 유리합니다.”",
@@ -91,15 +161,6 @@
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/25 06:15 KST",
-      "title": "뉴욕증시, 성탄절 앞두고 동반 상승…나스닥 2만 5,187선 마감",
-      "summary": "제민일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "제민일보",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LR1NGMWl0YjRXN2ZQZFU5dy1rZ0hIN21mQ3plUnAyYWNZWTh4UHNLZk9CZDJoVHEyd01PUzZSekhpeEY5alJuY0MtODc5RFF6b09RQk1DampmSENYeVlsRDVBd29qRXc?oc=5"
-    },
-    {
-      "tag": "해외증시",
-      "trust": "press",
       "time": "12/23 06:35 KST",
       "title": "뉴욕증시, 나흘 랠리 마감…美반도체 수출규제에 나스닥 1.1%↓",
       "summary": "매일경제 마켓 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
@@ -109,11 +170,56 @@
     {
       "tag": "해외증시",
       "trust": "press",
-      "time": "12/23 06:54 KST",
-      "title": "반도체 수출통제·엔비디아 강등에 나스닥 1.08%↓[뉴욕마감]",
-      "summary": "MTN 머니투데이방송 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "MTN 머니투데이방송",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1lc3NaNHREOUM2SkFXVV9fSHIyaE9FSzhwREM0U050ZWUxUVRtazRZX0R6VEtJSnBvUGlWcjZqRk9RZFRxRmRTVW5BMFFjRkdZLW1wOFZoeWxIMHNEd0tN?oc=5"
+      "time": "12/25 06:15 KST",
+      "title": "뉴욕증시, 성탄절 앞두고 동반 상승…나스닥 2만 5,187선 마감",
+      "summary": "제민일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "제민일보",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LR1NGMWl0YjRXN2ZQZFU5dy1rZ0hIN21mQ3plUnAyYWNZWTh4UHNLZk9CZDJoVHEyd01PUzZSekhpeEY5alJuY0MtODc5RFF6b09RQk1DampmSENYeVlsRDVBd29qRXc?oc=5"
+    },
+    {
+      "tag": "해외증시",
+      "trust": "press",
+      "time": "12/12 17:00 KST",
+      "title": "뉴욕증시 혼조 마감…기술주 반등에 나스닥 상승",
+      "summary": "연합뉴스TV 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "연합뉴스TV",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1Q0RQUUdaN01WN05qZFhaVFJWTVBoSXh4NUdqdEdoS1I1VnJMclpxNUZMaThsc290YVBnTmQ1VHFLbGtQVW1GT0lkTkxpai1GUU5EVzR1Sjcta1lTdjRaMjh4RWpMUDg?oc=5"
+    },
+    {
+      "tag": "퇴직연금·ETF",
+      "trust": "press",
+      "time": "12/24 08:56 KST",
+      "title": "퇴직연금, 다 팔지 않고 옮길 수 있다고요?ㅣ연금 로드맵 360",
+      "summary": "네이버페이 머니스토리 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "네이버페이 머니스토리",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9BYjJwRTNtQi1rZmo2MlJQVUNSNm1FYjd6TjdTVmdySXJuUE96NTFXZDlvclV1aF83U2d6WTdJYi1aazJHOWN0alpGdFdDY1dkY0E2SUs2S1hzMU0?oc=5"
+    },
+    {
+      "tag": "퇴직연금·ETF",
+      "trust": "press",
+      "time": "12/28 11:23 KST",
+      "title": "321조 퇴직연금 시장 지켜라…하나·농협, 수탁법인 설립 추진",
+      "summary": "www.ebn.co.kr 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "www.ebn.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qZlRBT25XQnVON3pPMWpEWXM3Y045RFRJZmg1al95UWZBNmRxZ3A2dFFqR3pMZlN6TlpEU2gxbnhyNlpGb2xzTmVHUGVmblVZMWUySU5CWmdKRExScmdjbWFtVllGQVh6?oc=5"
+    },
+    {
+      "tag": "퇴직연금·ETF",
+      "trust": "press",
+      "time": "12/23 17:22 KST",
+      "title": "DC·IRP로 몰린 퇴직연금… 증시 조정에 수익률 하락 우려",
+      "summary": "이코리아 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "이코리아",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4zdjF4MFNTWEt4ck9ac2JhSGFQZzFncV96ZFAxb3paSWhReHNXRVBRTzYwOGoxWl9PWThiYmZ3TE5pWWpxUUZmUlFiSm1jX0VuSXUwcEtPUmN6N2VuTl9uUUNaMHhRMnp2OG1jd3Jkcw?oc=5"
+    },
+    {
+      "tag": "퇴직연금·ETF",
+      "trust": "press",
+      "time": "12/27 06:00 KST",
+      "title": "은행권 연말 IRP 마케팅 분주, 기금형 퇴직연금 앞두고 고객 모시기 치열",
+      "summary": "비즈니스포스트 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "비즈니스포스트",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBaU3BfQ2pJODRYQVYzTE40Vnh0d2k1YXlNaXE0QnZJVnk5V3g0ZDNLSC1MSGlEa0Z1ZUpvNk5LdENCVFdWRDRfZEFTRFN1VVpqT0Q1WG9tblY3dWtvUVJwdkZmSlFTTm1lNy1kZFg4a3RtbDg?oc=5"
     },
     {
       "tag": "수급·체크",
@@ -136,20 +242,20 @@
     {
       "tag": "수급·체크",
       "trust": "check",
-      "time": "12/28 13:30 KST",
-      "title": "[장중수급포착] 큐리오시스, 외국인/기관 동시 순매수… 주가 +19.25%",
-      "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "뉴스핌",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WQnUxOG1UdkVnaDBNS2NPZ1Jrc1VGWTFVVlpNUGk3S2pIVlRNUktJTTd5MlFBY1FCdUhTaDF1aWN2Ylh1YTFuUUdzX2hwZWctTWh0c21lSi1HWmE2?oc=5"
-    },
-    {
-      "tag": "수급·체크",
-      "trust": "check",
       "time": "12/28 10:16 KST",
       "title": "[장중수급포착] 소마젠, 외국인/기관 동시 순매수… 주가 +29.78%",
       "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "뉴스핌",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zUHVOMEt3YVN1bXpaNGFKRnRINHhJOE5PdlF0Y015SmJLbjlGeUE0UlVLYTNsR0FPQmFsRVJNdzJZanZ2WDdKT2RYYXFkT3dPMXM0azYxWUgxT3FV?oc=5"
+    },
+    {
+      "tag": "수급·체크",
+      "trust": "check",
+      "time": "12/28 13:30 KST",
+      "title": "[장중수급포착] 큐리오시스, 외국인/기관 동시 순매수… 주가 +19.25%",
+      "summary": "뉴스핌 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "뉴스핌",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WQnUxOG1UdkVnaDBNS2NPZ1Jrc1VGWTFVVlpNUGk3S2pIVlRNUktJTTd5MlFBY1FCdUhTaDF1aWN2Ylh1YTFuUUdzX2hwZWctTWh0c21lSi1HWmE2?oc=5"
     }
   ]
 }
