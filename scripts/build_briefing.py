@@ -1,4 +1,6 @@
+import csv
 import html
+import io
 import json
 import os
 import re
@@ -12,21 +14,22 @@ from email.utils import parsedate_to_datetime
 KST = timezone(timedelta(hours=9))
 OUT_PATH = os.path.join("data", "briefing.json")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+TD_API_KEY = os.environ.get("TWELVEDATA_API_KEY", "").strip()
 
 MAIN_INDICES = [
-    {"name": "KOSPI", "stooq": "^kospi", "yahoo": "^KS11", "fmt": "{:,.2f}", "note": "코스피 지수"},
-    {"name": "KOSDAQ", "stooq": "^kosdaq", "yahoo": "^KQ11", "fmt": "{:,.2f}", "note": "코스닥 지수"},
-    {"name": "S&P500", "stooq": "^spx", "yahoo": "^GSPC", "fmt": "{:,.2f}", "note": "S&P 500"},
-    {"name": "NASDAQ", "stooq": "^ndq", "yahoo": "^IXIC", "fmt": "{:,.2f}", "note": "나스닥 종합"},
-    {"name": "USD/KRW", "stooq": "usdkrw", "yahoo": "KRW=X", "fmt": "{:,.2f}", "note": "원/달러 환율"},
-    {"name": "미채10Y", "stooq": "10yusy.b", "yahoo": "^TNX", "fmt": "{:.2f}%", "is_rate": True, "note": "미국채 10년물"},
+    {"name": "KOSPI", "source": "naver_index", "code": "KOSPI", "fmt": "{:,.2f}", "note": "코스피 지수"},
+    {"name": "KOSDAQ", "source": "naver_index", "code": "KOSDAQ", "fmt": "{:,.2f}", "note": "코스닥 지수"},
+    {"name": "S&P500", "source": "twelvedata", "symbol": "SPX", "fmt": "{:,.2f}", "note": "S&P 500"},
+    {"name": "NASDAQ", "source": "twelvedata", "symbol": "IXIC", "fmt": "{:,.2f}", "note": "나스닥 종합"},
+    {"name": "USD/KRW", "source": "naver_fx", "code": "FX_USDKRW", "fmt": "{:,.2f}", "note": "원/달러 환율"},
+    {"name": "미채10Y", "source": "fred", "series": "DGS10", "fmt": "{:.2f}%", "is_rate": True, "note": "미국채 10년물"},
 ]
 
 EXTRA_INDICES = [
-    {"name": "필라델피아반도체", "stooq": "^sox", "yahoo": "^SOX", "fmt": "{:,.2f}"},
-    {"name": "니케이225", "stooq": "^nkx", "yahoo": "^N225", "fmt": "{:,.2f}"},
-    {"name": "WTI 유가", "stooq": "cl.f", "yahoo": "CL=F", "fmt": "{:,.2f}"},
-    {"name": "VIX", "stooq": "^vix", "yahoo": "^VIX", "fmt": "{:.2f}"},
+    {"name": "필라델피아반도체", "source": "twelvedata", "symbol": "SOX", "fmt": "{:,.2f}"},
+    {"name": "니케이225", "source": "twelvedata", "symbol": "N225", "fmt": "{:,.2f}"},
+    {"name": "WTI 유가", "source": "twelvedata", "symbol": "WTI/USD", "fmt": "{:,.2f}"},
+    {"name": "VIX", "source": "fred", "series": "VIXCLS", "fmt": "{:.2f}"},
 ]
 
 RSS_QUERIES = [
@@ -40,21 +43,30 @@ RSS_QUERIES = [
 OFFICIAL_KEYWORDS = ("한국은행", "금융위원회", "금융감독원", "기획재정부", "고용노동부", "한국거래소", "연합인포맥스", "KDI", "통계청")
 
 
-def fetch_url(url: str, timeout: int = 12, retries: int = 2) -> bytes:
+def fetch_text(url: str, timeout: int = 12, retries: int = 2) -> str:
     last_err = None
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
+                return resp.read().decode("utf-8", errors="replace")
         except Exception as e:
             last_err = e
             if attempt < retries:
-                time.sleep(1.5 * (attempt + 1))
+                time.sleep(1.2 * (attempt + 1))
     raise last_err
 
 
-def build_index_item(cfg: dict, price: float, prev: float) -> dict:
+def to_float(val):
+    if val is None:
+        return None
+    s = str(val).replace(",", "").replace("%", "").strip()
+    if not s or s in (".", "N/A", "null"):
+        return None
+    return float(s)
+
+
+def format_item(cfg: dict, price: float, prev: float) -> dict:
     if cfg.get("is_rate"):
         diff = price - prev
         change_pct = f"{diff:+.2f}%p"
@@ -81,64 +93,92 @@ def build_index_item(cfg: dict, price: float, prev: float) -> dict:
     return item
 
 
-def fetch_stooq_index(cfg: dict) -> dict | None:
-    sym = cfg.get("stooq")
-    if not sym:
-        return None
-    url = f"https://stooq.com/q/l/?s={urllib.parse.quote(sym)}&f=sd2t2ohlcvn&h&e=csv"
+def fetch_naver_index(cfg: dict) -> dict | None:
+    code = cfg["code"]
+    url = f"https://m.stock.naver.com/api/index/{urllib.parse.quote(code)}/basic"
     try:
-        raw = fetch_url(url, timeout=10, retries=1).decode("utf-8", errors="replace").strip()
-        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
-        if len(lines) < 2:
-            return None
-        cols = lines[1].split(",")
-        if len(cols) < 7:
-            return None
-        open_v = float(cols[3])
-        close_v = float(cols[6])
-        if close_v <= 0:
-            return None
-        prev_v = open_v if open_v > 0 else close_v
-        return build_index_item(cfg, close_v, prev_v)
-    except Exception as e:
-        print(f"[WARN] stooq failed for {cfg['name']}: {e}")
-        return None
-
-
-def fetch_yahoo_index(cfg: dict) -> dict | None:
-    symbol = urllib.parse.quote(cfg["yahoo"], safe="")
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5d&interval=1d"
-    try:
-        raw = fetch_url(url, timeout=10, retries=1)
-        data = json.loads(raw.decode("utf-8"))
-        result = data["chart"]["result"][0]
-        meta = result.get("meta", {})
-        closes = [c for c in result["indicators"]["quote"][0].get("close", []) if c is not None]
-
-        price = meta.get("regularMarketPrice")
-        if price is None and closes:
-            price = closes[-1]
-
-        prev = meta.get("chartPreviousClose")
-        if len(closes) >= 2:
-            prev = closes[-2]
-        elif prev is None:
-            prev = price
-
+        data = json.loads(fetch_text(url))
+        price = to_float(data.get("closePrice"))
+        diff = to_float(data.get("compareToPreviousClosePrice"))
         if price is None:
             return None
-        return build_index_item(cfg, float(price), float(prev))
+        prev = price - diff if diff is not None else price
+        return format_item(cfg, price, prev)
     except Exception as e:
-        print(f"[WARN] yahoo failed for {cfg['name']}: {e}")
+        print(f"[WARN] naver_index failed for {cfg['name']}: {e}")
+        return None
+
+
+def fetch_naver_fx(cfg: dict) -> dict | None:
+    code = cfg["code"]
+    url = f"https://m.stock.naver.com/api/marketindex/exchange/{urllib.parse.quote(code)}"
+    try:
+        data = json.loads(fetch_text(url))
+        price = to_float(data.get("calcPrice") or data.get("closePrice"))
+        diff = to_float(data.get("fluctuations") or data.get("compareToPreviousClosePrice"))
+        if price is None:
+            return None
+        prev = price - diff if diff is not None else price
+        return format_item(cfg, price, prev)
+    except Exception as e:
+        print(f"[WARN] naver_fx failed for {cfg['name']}: {e}")
+        return None
+
+
+def fetch_fred(cfg: dict) -> dict | None:
+    series = cfg["series"]
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={urllib.parse.quote(series)}"
+    try:
+        raw = fetch_text(url)
+        rows = []
+        for row in csv.reader(io.StringIO(raw)):
+            if len(row) < 2 or row[0] == "DATE":
+                continue
+            val = to_float(row[1])
+            if val is not None:
+                rows.append(val)
+        if not rows:
+            return None
+        price = rows[-1]
+        prev = rows[-2] if len(rows) >= 2 else price
+        return format_item(cfg, price, prev)
+    except Exception as e:
+        print(f"[WARN] fred failed for {cfg['name']}: {e}")
+        return None
+
+
+def fetch_twelvedata(cfg: dict) -> dict | None:
+    if not TD_API_KEY:
+        print(f"[WARN] TWELVEDATA_API_KEY missing for {cfg['name']}")
+        return None
+    sym = urllib.parse.quote(cfg["symbol"])
+    url = f"https://api.twelvedata.com/quote?symbol={sym}&apikey={urllib.parse.quote(TD_API_KEY)}"
+    try:
+        data = json.loads(fetch_text(url))
+        if data.get("status") == "error" or data.get("code"):
+            print(f"[WARN] twelvedata error for {cfg['name']}: {data.get('message')}")
+            return None
+        price = to_float(data.get("close"))
+        prev = to_float(data.get("previous_close"))
+        if price is None:
+            return None
+        return format_item(cfg, price, prev if prev is not None else price)
+    except Exception as e:
+        print(f"[WARN] twelvedata failed for {cfg['name']}: {e}")
         return None
 
 
 def fetch_index(cfg: dict) -> dict | None:
-    item = fetch_stooq_index(cfg)
-    if item:
-        return item
-    time.sleep(0.8)
-    return fetch_yahoo_index(cfg)
+    src = cfg.get("source")
+    if src == "naver_index":
+        return fetch_naver_index(cfg)
+    if src == "naver_fx":
+        return fetch_naver_fx(cfg)
+    if src == "fred":
+        return fetch_fred(cfg)
+    if src == "twelvedata":
+        return fetch_twelvedata(cfg)
+    return None
 
 
 def strip_html(text: str) -> str:
@@ -160,7 +200,7 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
     url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
     items = []
     try:
-        raw = fetch_url(url, timeout=12, retries=2)
+        raw = fetch_text(url)
         root = ET.fromstring(raw)
         for entry in root.findall("./channel/item"):
             title_raw = entry.findtext("title", default="").strip()
@@ -259,7 +299,7 @@ def main():
         item = fetch_index(cfg) or prev_idx_map.get(cfg["name"])
         if item:
             indices.append(item)
-        time.sleep(0.4)
+        time.sleep(0.5)
 
     extra_indices = []
     prev_ext_map = {x["name"]: x for x in prev.get("extra_indices", [])}
@@ -267,12 +307,12 @@ def main():
         item = fetch_index(cfg) or prev_ext_map.get(cfg["name"])
         if item:
             extra_indices.append(item)
-        time.sleep(0.4)
+        time.sleep(0.5)
 
     news = []
     for tag, q in RSS_QUERIES:
         news.extend(fetch_rss_news(tag, q, limit=4))
-        time.sleep(0.8)
+        time.sleep(0.7)
 
     if not news and prev.get("rumors_and_notes"):
         news = prev["rumors_and_notes"]
