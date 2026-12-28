@@ -283,7 +283,7 @@ def build_summary_and_talk(indices: list[dict], news: list[dict]) -> tuple[list[
     if not lines:
         lines = ["지표 및 뉴스 데이터를 갱신 중입니다. 원문 및 공식 공시를 함께 확인하세요."]
 
-   rate_dir = idx_map.get("미채10Y", {}).get("direction", "flat")
+    rate_dir = idx_map.get("미채10Y", {}).get("direction", "flat")
     fx_dir = idx_map.get("USD/KRW", {}).get("direction", "flat")
     kospi_dir = idx_map.get("KOSPI", {}).get("direction", "flat")
 
