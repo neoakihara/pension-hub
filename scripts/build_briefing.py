@@ -184,21 +184,9 @@ def fetch_twelvedata(cfg: dict) -> dict | None:
 def fetch_index(cfg: dict) -> dict | None:
     src = cfg.get("source")
     if src == "naver_index":
-        def fetch_index(cfg: dict) -> dict | None:
-    src = cfg.get("source")
-    if src == "naver_index":
         return fetch_naver_index(cfg)
     if src == "naver_etf":
         return fetch_naver_etf(cfg)
-    if src == "naver_fx":
-        return fetch_naver_fx(cfg)
-    if src == "fred":
-        return fetch_fred(cfg)
-    if src == "twelvedata":
-        return fetch_twelvedata(cfg)
-    return None
-
-        return fetch_naver_index(cfg)
     if src == "naver_fx":
         return fetch_naver_fx(cfg)
     if src == "fred":
