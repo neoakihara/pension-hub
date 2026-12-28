@@ -283,13 +283,24 @@ def build_summary_and_talk(indices: list[dict], news: list[dict]) -> tuple[list[
     if not lines:
         lines = ["지표 및 뉴스 데이터를 갱신 중입니다. 원문 및 공식 공시를 함께 확인하세요."]
 
-    rate_dir = idx_map.get("미채10Y", {}).get("direction", "flat")
-    if rate_dir == "up":
-        talk = "“금리 상승 압력이 이어지는 구간입니다. 단기 수익률 추격보다 채권·안전자산 비중과 만기 구조를 함께 점검해 보세요.”"
-    elif rate_dir == "down":
-        talk = "“시장 금리 변동성이 완화되는 흐름입니다. 연금 계좌의 위험자산·안전자산 균형을 정기적으로 리밸런싱하기 좋은 시점입니다.”"
+   rate_dir = idx_map.get("미채10Y", {}).get("direction", "flat")
+    fx_dir = idx_map.get("USD/KRW", {}).get("direction", "flat")
+    kospi_dir = idx_map.get("KOSPI", {}).get("direction", "flat")
+
+    if rate_dir == "up" and fx_dir == "up":
+        talk = '"금리와 환율이 동반 상승하는 구간입니다. 변동성이 커지기 쉬운 만큼 단기 수익 추구보다 단기채·원리금보장형 등 방어 자산과 현금성 비중을 점검해 보세요."'
+    elif rate_dir == "up" and kospi_dir == "down":
+        talk = '"금리 부담으로 증시가 숨 고르기에 들어간 모습입니다. 무리한 저가 매수보다 분할 접근 원칙을 유지하며 포트폴리오 만기 구조를 함께 확인해 보세요."'
+    elif rate_dir == "up":
+        talk = '"금리 상승 압력이 이어지는 구간입니다. 채권 가격 변동성에 유의하며 안전자산 비중과 목표 만기 구조를 재점검해 보세요."'
+    elif rate_dir == "down" and kospi_dir == "up":
+        talk = '"금리 하락과 증시 반등이 맞물리는 우호적 흐름입니다. 과열 추격보다 기존 목표 비중에 맞춰 정기 리밸런싱을 이어가기에 좋은 시점입니다."'
+    elif rate_dir == "down" and kospi_dir == "down":
+        talk = '"금리가 내리는데도 증시가 약세를 보이는 경계 구간입니다. 경기·실적 둔화 가능성을 염두에 두고 배당성장·우량채 중심으로 방어력을 높여 보세요."'
+    elif fx_dir == "up":
+        talk = '"원/달러 환율이 오르는 구간입니다. 해외자산 환노출 비중과 환율 변동이 연금 계좌 수익률에 미치는 영향을 함께 짚어보시는 것이 유리합니다."'
     else:
-        talk = "“단기 지표 등락에 일희일비하기보다, 금리·환율 방향을 확인하며 연금 계좌의 장기 자산배분 기준을 지키는 것이 유리합니다.”"
+        talk = '"단기 지표 등락에 일희일비하기보다, 금리·환율 방향을 확인하며 연금 계좌의 장기 자산배분 기준을 지키는 것이 유리합니다."'
 
     return lines[:3], talk
 
