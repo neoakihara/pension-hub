@@ -306,7 +306,19 @@ def load_existing() -> dict:
 
 def main():
     prev = load_existing()
-    now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+     now_dt = datetime.now(KST)
+    now_kst = now_dt.strftime("%Y-%m-%d %H:%M")
+
+    hhmm = now_dt.strftime("%H:%M")
+    if "08:00" <= hhmm <= "09:30":
+        session_tag = "장전"
+    elif "11:30" <= hhmm <= "13:00":
+        session_tag = "장중"
+    elif "15:30" <= hhmm <= "17:00":
+        session_tag = "장마감"
+    else:
+        session_tag = "수시"
+    updated_label = f"{now_dt.strftime('%m/%d %H:%M')} 기준 ({session_tag})"
 
     indices = []
     prev_idx_map = {x["name"]: x for x in prev.get("indices", [])}
@@ -336,6 +348,8 @@ def main():
 
     payload = {
         "updated_at_kst": now_kst,
+        "updated_label": updated_label,
+
         "indices": indices,
         "extra_indices": extra_indices,
         "brief_summary": brief_summary,
