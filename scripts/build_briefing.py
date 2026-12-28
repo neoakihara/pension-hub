@@ -2,6 +2,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -10,22 +11,22 @@ from email.utils import parsedate_to_datetime
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = os.path.join("data", "briefing.json")
-UA = "Mozilla/5.0 (compatible; LogicAndViewHubBot/1.0)"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 
 MAIN_INDICES = [
-    {"name": "KOSPI", "symbol": "^KS11", "fmt": "{:,.2f}", "note": "코스피 지수"},
-    {"name": "KOSDAQ", "symbol": "^KQ11", "fmt": "{:,.2f}", "note": "코스닥 지수"},
-    {"name": "S&P500", "symbol": "^GSPC", "fmt": "{:,.2f}", "note": "S&P 500"},
-    {"name": "NASDAQ", "symbol": "^IXIC", "fmt": "{:,.2f}", "note": "나스닥 종합"},
-    {"name": "USD/KRW", "symbol": "KRW=X", "fmt": "{:,.2f}", "note": "원/달러 환율"},
-    {"name": "미채10Y", "symbol": "^TNX", "fmt": "{:.2f}%", "is_rate": True, "note": "미국채 10년물"},
+    {"name": "KOSPI", "stooq": "^kospi", "yahoo": "^KS11", "fmt": "{:,.2f}", "note": "코스피 지수"},
+    {"name": "KOSDAQ", "stooq": "^kosdaq", "yahoo": "^KQ11", "fmt": "{:,.2f}", "note": "코스닥 지수"},
+    {"name": "S&P500", "stooq": "^spx", "yahoo": "^GSPC", "fmt": "{:,.2f}", "note": "S&P 500"},
+    {"name": "NASDAQ", "stooq": "^ndq", "yahoo": "^IXIC", "fmt": "{:,.2f}", "note": "나스닥 종합"},
+    {"name": "USD/KRW", "stooq": "usdkrw", "yahoo": "KRW=X", "fmt": "{:,.2f}", "note": "원/달러 환율"},
+    {"name": "미채10Y", "stooq": "10yusy.b", "yahoo": "^TNX", "fmt": "{:.2f}%", "is_rate": True, "note": "미국채 10년물"},
 ]
 
 EXTRA_INDICES = [
-    {"name": "필라델피아반도체", "symbol": "^SOX", "fmt": "{:,.2f}"},
-    {"name": "니케이225", "symbol": "^N225", "fmt": "{:,.2f}"},
-    {"name": "WTI 유가", "symbol": "CL=F", "fmt": "{:,.2f}"},
-    {"name": "VIX", "symbol": "^VIX", "fmt": "{:.2f}"},
+    {"name": "필라델피아반도체", "stooq": "^sox", "yahoo": "^SOX", "fmt": "{:,.2f}"},
+    {"name": "니케이225", "stooq": "^nkx", "yahoo": "^N225", "fmt": "{:,.2f}"},
+    {"name": "WTI 유가", "stooq": "cl.f", "yahoo": "CL=F", "fmt": "{:,.2f}"},
+    {"name": "VIX", "stooq": "^vix", "yahoo": "^VIX", "fmt": "{:.2f}"},
 ]
 
 RSS_QUERIES = [
@@ -39,17 +40,76 @@ RSS_QUERIES = [
 OFFICIAL_KEYWORDS = ("한국은행", "금융위원회", "금융감독원", "기획재정부", "고용노동부", "한국거래소", "연합인포맥스", "KDI", "통계청")
 
 
-def fetch_url(url: str, timeout: int = 12) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+def fetch_url(url: str, timeout: int = 12, retries: int = 2) -> bytes:
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_err
+
+
+def build_index_item(cfg: dict, price: float, prev: float) -> dict:
+    if cfg.get("is_rate"):
+        diff = price - prev
+        change_pct = f"{diff:+.2f}%p"
+    else:
+        pct = ((price - prev) / prev * 100) if prev else 0.0
+        diff = pct
+        change_pct = f"{pct:+.2f}%"
+
+    if diff > 0.0001:
+        direction = "up"
+    elif diff < -0.0001:
+        direction = "down"
+    else:
+        direction = "flat"
+
+    item = {
+        "name": cfg["name"],
+        "value": cfg["fmt"].format(price),
+        "change_pct": change_pct,
+        "direction": direction,
+    }
+    if cfg.get("note"):
+        item["note"] = cfg["note"]
+    return item
+
+
+def fetch_stooq_index(cfg: dict) -> dict | None:
+    sym = cfg.get("stooq")
+    if not sym:
+        return None
+    url = f"https://stooq.com/q/l/?s={urllib.parse.quote(sym)}&f=sd2t2ohlcvn&h&e=csv"
+    try:
+        raw = fetch_url(url, timeout=10, retries=1).decode("utf-8", errors="replace").strip()
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        if len(lines) < 2:
+            return None
+        cols = lines[1].split(",")
+        if len(cols) < 7:
+            return None
+        open_v = float(cols[3])
+        close_v = float(cols[6])
+        if close_v <= 0:
+            return None
+        prev_v = open_v if open_v > 0 else close_v
+        return build_index_item(cfg, close_v, prev_v)
+    except Exception as e:
+        print(f"[WARN] stooq failed for {cfg['name']}: {e}")
+        return None
 
 
 def fetch_yahoo_index(cfg: dict) -> dict | None:
-    symbol = urllib.parse.quote(cfg["symbol"], safe="")
+    symbol = urllib.parse.quote(cfg["yahoo"], safe="")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=5d&interval=1d"
     try:
-        raw = fetch_url(url)
+        raw = fetch_url(url, timeout=10, retries=1)
         data = json.loads(raw.decode("utf-8"))
         result = data["chart"]["result"][0]
         meta = result.get("meta", {})
@@ -67,34 +127,18 @@ def fetch_yahoo_index(cfg: dict) -> dict | None:
 
         if price is None:
             return None
-
-        if cfg.get("is_rate"):
-            diff = price - prev
-            change_pct = f"{diff:+.2f}%p"
-        else:
-            pct = ((price - prev) / prev * 100) if prev else 0.0
-            diff = pct
-            change_pct = f"{pct:+.2f}%"
-
-        if diff > 0.0001:
-            direction = "up"
-        elif diff < -0.0001:
-            direction = "down"
-        else:
-            direction = "flat"
-
-        item = {
-            "name": cfg["name"],
-            "value": cfg["fmt"].format(price),
-            "change_pct": change_pct,
-            "direction": direction,
-        }
-        if cfg.get("note"):
-            item["note"] = cfg["note"]
-        return item
+        return build_index_item(cfg, float(price), float(prev))
     except Exception as e:
-        print(f"[WARN] index fetch failed for {cfg['name']}: {e}")
+        print(f"[WARN] yahoo failed for {cfg['name']}: {e}")
         return None
+
+
+def fetch_index(cfg: dict) -> dict | None:
+    item = fetch_stooq_index(cfg)
+    if item:
+        return item
+    time.sleep(0.8)
+    return fetch_yahoo_index(cfg)
 
 
 def strip_html(text: str) -> str:
@@ -116,7 +160,7 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
     url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
     items = []
     try:
-        raw = fetch_url(url)
+        raw = fetch_url(url, timeout=12, retries=2)
         root = ET.fromstring(raw)
         for entry in root.findall("./channel/item"):
             title_raw = entry.findtext("title", default="").strip()
@@ -127,7 +171,6 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
             source_el = entry.find("source")
             source = source_el.text.strip() if source_el is not None and source_el.text else "뉴스"
 
-            # Google News 제목 끝의 " - 언론사명" 제거
             title = title_raw
             if " - " in title_raw:
                 parts = title_raw.rsplit(" - ", 1)
@@ -136,7 +179,6 @@ def fetch_rss_news(tag: str, query: str, limit: int = 4) -> list[dict]:
                     source = parts[1].strip()
 
             summary = strip_html(desc_raw)
-            # Google News description이 제목과 거의 같으면 간결한 안내 문구로 정리
             if not summary or summary.startswith(title[:20]):
                 summary = f"{source} 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요."
             elif len(summary) > 140:
@@ -214,20 +256,23 @@ def main():
     indices = []
     prev_idx_map = {x["name"]: x for x in prev.get("indices", [])}
     for cfg in MAIN_INDICES:
-        item = fetch_yahoo_index(cfg) or prev_idx_map.get(cfg["name"])
+        item = fetch_index(cfg) or prev_idx_map.get(cfg["name"])
         if item:
             indices.append(item)
+        time.sleep(0.4)
 
     extra_indices = []
     prev_ext_map = {x["name"]: x for x in prev.get("extra_indices", [])}
     for cfg in EXTRA_INDICES:
-        item = fetch_yahoo_index(cfg) or prev_ext_map.get(cfg["name"])
+        item = fetch_index(cfg) or prev_ext_map.get(cfg["name"])
         if item:
             extra_indices.append(item)
+        time.sleep(0.4)
 
     news = []
     for tag, q in RSS_QUERIES:
         news.extend(fetch_rss_news(tag, q, limit=4))
+        time.sleep(0.8)
 
     if not news and prev.get("rumors_and_notes"):
         news = prev["rumors_and_notes"]
