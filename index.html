@@ -105,7 +105,7 @@
    .hero-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.84); }
 
    .wrap { max-width: 560px; margin: -14px auto 0; padding: 0 16px; width: 100%; }
-   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
    .card {
      min-width: 0; background: var(--card); border: 1px solid var(--border);
      border-top: 3px solid var(--hana-green); border-radius: 14px;
@@ -122,6 +122,59 @@
    .card .badge.live { color: var(--hana-red); background: rgba(200, 50, 50, 0.1); }
    .card .title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-top: 2px; }
    .card .desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+   /* 마켓 찌라시·브리핑 스트립 + 자동 롤링 티커 */
+   .brief-strip {
+     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+     padding: 13px 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+   }
+   .brief-top {
+     display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+   }
+   .brief-title {
+     display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--hana-dark);
+   }
+   .brief-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+   .brief-marquee {
+     position: relative; overflow: hidden; width: 100%;
+     padding-bottom: 4px; margin-bottom: 8px;
+     mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+   }
+   .brief-track {
+     display: flex; gap: 6px; width: max-content;
+     animation: briefTickerScroll 24s linear infinite;
+     will-change: transform;
+   }
+   .brief-marquee:hover .brief-track,
+   .brief-marquee:active .brief-track,
+   .brief-track.paused {
+     animation-play-state: paused;
+   }
+   @keyframes briefTickerScroll {
+     0% { transform: translateX(0); }
+     100% { transform: translateX(-50%); }
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .brief-track { animation: none; }
+   }
+   .brief-pill {
+     flex: 0 0 auto; background: #f8fafc; border: 1px solid var(--border);
+     border-radius: 9px; padding: 6px 9px; font-size: 11.5px; white-space: nowrap;
+     font-variant-numeric: tabular-nums;
+   }
+   .brief-pill strong { color: var(--text); font-weight: 700; margin-left: 2px; }
+   .brief-pill .chg.up { color: var(--up); font-weight: 700; }
+   .brief-pill .chg.down { color: var(--down); font-weight: 700; }
+   .brief-headline {
+     display: flex; justify-content: space-between; align-items: center; gap: 10px;
+     font-size: 12.5px; color: var(--hana-dark); text-decoration: none;
+     background: var(--hana-pale); border-radius: 10px; padding: 9px 11px; font-weight: 700;
+   }
+   .brief-headline-text {
+     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+   }
+   .brief-headline-cta { flex-shrink: 0; font-size: 12px; color: var(--hana-green); }
 
    .archive {
      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -324,6 +377,34 @@
        <span class="title">마켓레짐</span>
        <span class="desc">현재 시장국면 점검과 투자전략</span>
      </div>
+   </section>
+
+   <!-- 2x2 그리드 바로 아래 마켓 찌라시·브리핑 스트립 (자동 롤링) -->
+   <section class="brief-strip" aria-label="실시간 시황 브리핑">
+     <div class="brief-top">
+       <div class="brief-title"><span class="archive-dot"></span>마켓 찌라시·브리핑</div>
+       <span class="brief-meta" id="briefUpdated">샘플 롤링</span>
+     </div>
+     <div class="brief-marquee" id="briefMarquee">
+       <div class="brief-track" id="briefTrack">
+         <span class="brief-pill">KOSPI <strong>2,650.00</strong> <span class="chg up">+0.62%</span></span>
+         <span class="brief-pill">KOSDAQ <strong>745.20</strong> <span class="chg down">-0.34%</span></span>
+         <span class="brief-pill">S&amp;P500 <strong>5,980.10</strong> <span class="chg up">+0.74%</span></span>
+         <span class="brief-pill">NASDAQ <strong>19,420.50</strong> <span class="chg up">+1.10%</span></span>
+         <span class="brief-pill">USD/KRW <strong>1,385.00</strong> <span class="chg up">+0.18%</span></span>
+         <span class="brief-pill">미채10Y <strong>4.18%</strong> <span class="chg down">-0.04%p</span></span>
+         <span class="brief-pill">KOSPI <strong>2,650.00</strong> <span class="chg up">+0.62%</span></span>
+         <span class="brief-pill">KOSDAQ <strong>745.20</strong> <span class="chg down">-0.34%</span></span>
+         <span class="brief-pill">S&amp;P500 <strong>5,980.10</strong> <span class="chg up">+0.74%</span></span>
+         <span class="brief-pill">NASDAQ <strong>19,420.50</strong> <span class="chg up">+1.10%</span></span>
+         <span class="brief-pill">USD/KRW <strong>1,385.00</strong> <span class="chg up">+0.18%</span></span>
+         <span class="brief-pill">미채10Y <strong>4.18%</strong> <span class="chg down">-0.04%p</span></span>
+       </div>
+     </div>
+     <a class="brief-headline" href="./briefing.html" onclick="trackEvent('open_briefing_hub')">
+       <span class="brief-headline-text" id="briefHeadlineText">[샘플] 미 국채 금리 변동성 및 연말 수급 체크포인트</span>
+       <span class="brief-headline-cta">전체보기 →</span>
+     </a>
    </section>
 
    <section class="archive">
@@ -616,7 +697,22 @@
    const ADMIN_PIN = "1234";
    const REGIME_CACHE_KEY = "lv_hub_regime_v1";
    const REPORTS_CACHE_KEY = "lv_hub_reports_v1";
-const CARD_MAP_KEY = "lv_hub_card_map_v1";
+   const CARD_MAP_KEY = "lv_hub_card_map_v1";
+
+   const FALLBACK_BRIEFING = {
+     updated_at_kst: "2026-12-28 21:00",
+     indices: [
+       { name: "KOSPI", value: "2,650.00", change_pct: "+0.62%", direction: "up" },
+       { name: "KOSDAQ", value: "745.20", change_pct: "-0.34%", direction: "down" },
+       { name: "S&P500", value: "5,980.10", change_pct: "+0.74%", direction: "up" },
+       { name: "NASDAQ", value: "19,420.50", change_pct: "+1.10%", direction: "up" },
+       { name: "USD/KRW", value: "1,385.00", change_pct: "+0.18%", direction: "up" },
+       { name: "미채10Y", value: "4.18%", change_pct: "-0.04%p", direction: "down" }
+     ],
+     rumors_and_notes: [
+       { tag: "매크로·금리", title: "[샘플] 미 국채 금리 변동성 및 연말 수급 체크포인트" }
+     ]
+   };
 
    function cardFallbackKey(report) {
      return `${String(report?.type || "월간").trim()}|${String(formatPeriod(report?.period || "")).trim()}|${String(report?.title || "").trim()}`;
@@ -837,7 +933,7 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
    }
 
    function renderReportsUI(reports) {
-       currentReports = attachCachedCards(reports);
+     currentReports = attachCachedCards(reports);
      const select = document.getElementById("reportSelect");
      const openBtn = document.getElementById("openReportBtn");
 
@@ -965,6 +1061,50 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
      }
    }
 
+   function renderBriefingStripData(d, isFallback = false) {
+     const metaEl = document.getElementById("briefUpdated");
+     metaEl.textContent = isFallback
+       ? `샘플 롤링 · ${d.updated_at_kst || ""}`
+       : `${d.updated_at_kst || ""} KST`;
+
+     const items = (d.indices || []).slice(0, 6);
+     if (items.length) {
+       const pillsHtml = items.map(x => {
+         const cls = x.direction === "up" ? "up" : x.direction === "down" ? "down" : "";
+         return `<span class="brief-pill">${escapeHtml(x.name)} <strong>${escapeHtml(x.value || "")}</strong> <span class="chg ${cls}">${escapeHtml(x.change_pct || "")}</span></span>`;
+       }).join("");
+       const track = document.getElementById("briefTrack");
+       track.innerHTML = pillsHtml + pillsHtml;
+       const duration = Math.max(16, items.length * 4);
+       track.style.animationDuration = `${duration}s`;
+     }
+
+     const first = (d.rumors_and_notes || [])[0];
+     if (first?.title) {
+       document.getElementById("briefHeadlineText").textContent = `[${first.tag || "시황"}] ${first.title}`;
+     }
+   }
+
+   async function loadBriefingStrip() {
+     renderBriefingStripData(FALLBACK_BRIEFING, true);
+     try {
+       const res = await fetch(`./data/briefing.json?t=${Date.now()}`, { cache: "no-store" });
+       if (!res.ok) return;
+       const d = await res.json();
+       if (d && (d.indices?.length || d.rumors_and_notes?.length)) {
+         renderBriefingStripData(d, false);
+       }
+     } catch (e) {}
+   }
+
+   const briefMarquee = document.getElementById("briefMarquee");
+   const briefTrack = document.getElementById("briefTrack");
+   if (briefMarquee && briefTrack) {
+     briefMarquee.addEventListener("touchstart", () => briefTrack.classList.add("paused"), { passive: true });
+     briefMarquee.addEventListener("touchend", () => briefTrack.classList.remove("paused"));
+     briefMarquee.addEventListener("touchcancel", () => briefTrack.classList.remove("paused"));
+   }
+
    const regimeModal = document.getElementById("regimeModal");
    const reportModal = document.getElementById("reportModal");
    const lvCardModal = document.getElementById("lvCardModal");
@@ -1051,10 +1191,10 @@ const CARD_MAP_KEY = "lv_hub_card_map_v1";
      const r = currentReports.find(x => String(x.id) === String(id));
      if (!r) return;
      trackEvent("open_report_modal", { id: r.id });
-if (r.url && /\.html?(\?|#|$)/i.test(r.url)) {
-      window.open(r.url, "_blank", "noopener");
-      return;
-    }
+     if (r.url && /\.html?(\?|#|$)/i.test(r.url)) {
+       window.open(r.url, "_blank", "noopener");
+       return;
+     }
      if (r.cardData && typeof r.cardData === "object") {
        openReportCardViewer(r);
        return;
@@ -1213,7 +1353,7 @@ if (r.url && /\.html?(\?|#|$)/i.test(r.url)) {
        content: document.getElementById("rptContentInput").value.trim(),
        cardData: buildReportCardDataFromForm()
      };
-saveCardToMap(report);
+     saveCardToMap(report);
      const nextReports = [report, ...currentReports];
      localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
      renderReportsUI(nextReports);
@@ -1229,6 +1369,7 @@ saveCardToMap(report);
    });
 
    loadLogicArchive();
+   loadBriefingStrip();
    syncAllFromServer();
  </script>
 </body>
