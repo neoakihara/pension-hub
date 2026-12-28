@@ -2,9 +2,14 @@ name: Update Market Briefing
 
 on:
   schedule:
-    - cron: "30 23 * * 0-4" # 평일 08:30 KST
-    - cron: "0 3 * * 1-5"   # 평일 12:00 KST
-    - cron: "0 7 * * 1-5"   # 평일 16:00 KST
+    - cron: '30 21 * * 0-4'  # 평일 06:30 KST (미국 마감 직후)
+    - cron: '30 23 * * 0-4'  # 평일 08:30 KST (국내 장전)
+    - cron: '30 0 * * 1-5'   # 평일 09:30 KST (국내 장 초반)
+    - cron: '0 3 * * 1-5'    # 평일 12:00 KST (점심/장중)
+    - cron: '30 5 * * 1-5'   # 평일 14:30 KST (장 마감 1시간 전)
+    - cron: '30 6 * * 1-5'   # 평일 15:30 KST (국내 정규장 마감)
+    - cron: '0 8 * * 1-5'    # 평일 17:00 KST (시간외/마감 정리)
+    - cron: '0 13 * * 1-5'   # 평일 22:00 KST (야간/미국 장 전후)
   workflow_dispatch:
 
 permissions:
