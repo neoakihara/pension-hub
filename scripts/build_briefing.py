@@ -320,7 +320,7 @@ def main():
     now_dt = datetime.now(KST)
     now_kst = now_dt.strftime("%Y-%m-%d %H:%M")
 
-      hm = now_dt.hour * 100 + now_dt.minute
+    hm = now_dt.hour * 100 + now_dt.minute
 
     if 600 <= hm < 730:
         session_tag = "미장마감"
