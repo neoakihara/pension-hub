@@ -330,6 +330,56 @@
      border-left: 4px solid var(--hana-green); border-radius: 10px;
      color: var(--hana-dark); font-weight: 700; font-size: 13px; line-height: 1.55;
    }
+  /* ===== 마켓 뉴스·브리핑 리뉴얼 ===== */
+.brief-card {
+  background: #f0f7f4;
+  border: 1px solid #cce3d8;
+  box-shadow: 0 2px 8px rgba(0, 108, 78, 0.06);
+}
+
+.brief-head strong {
+  color: #006c4e;
+}
+
+.brief-dot {
+  background: #00916e;
+}
+
+.brief-pill {
+  background: #135d47;
+  border: 1px solid #0b3d2e;
+  color: #e9f5f0;
+  box-shadow: 0 1px 2px rgba(11, 61, 46, 0.18);
+}
+
+.brief-pill strong {
+  color: #ffffff;
+}
+
+.chg.up { color: #ff8a80; font-weight: 700; }
+.chg.down { color: #82b1ff; font-weight: 700; }
+.chg.flat { color: #cbd5e1; font-weight: 600; }
+
+.brief-headline {
+  background: #ffffff;
+  border: 1px solid #d7e8e0;
+  border-radius: 10px;
+}
+
+.brief-headline-text {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.brief-headline-text.fade-out {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.brief-headline-text.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
  </style>
 </head>
 <body>
@@ -1093,10 +1143,38 @@ function decodeEntities(str = "") {
        track.style.animationDuration = `${duration}s`;
      }
 
-     const first = (d.rumors_and_notes || [])[0];
-     if (first?.title) {
-       document.getElementById("briefHeadlineText").textContent = `[${first.tag || "시황"}] ${first.title}`;
-     }
+     const newsList = (d.rumors_and_notes || []).filter(n => n && n.title);
+  const headlineEl = document.getElementById("briefHeadlineText");
+  if (headlineEl && newsList.length > 0) {
+    if (window._briefNewsTimer) {
+      clearInterval(window._briefNewsTimer);
+      window._briefNewsTimer = null;
+    }
+
+    let newsIdx = 0;
+    const renderHeadline = () => {
+      const item = newsList[newsIdx];
+      headlineEl.textContent = `[${item.tag || "시황"}] ${item.title}`;
+    };
+
+    renderHeadline();
+    headlineEl.classList.remove("fade-out");
+    headlineEl.classList.add("fade-in");
+
+    if (newsList.length > 1) {
+      window._briefNewsTimer = setInterval(() => {
+        headlineEl.classList.remove("fade-in");
+        headlineEl.classList.add("fade-out");
+
+        setTimeout(() => {
+          newsIdx = (newsIdx + 1) % newsList.length;
+          renderHeadline();
+          headlineEl.classList.remove("fade-out");
+          headlineEl.classList.add("fade-in");
+        }, 350);
+      }, 4000);
+    }
+  }
    }
 
    async function loadBriefingStrip() {
