@@ -1078,7 +1078,11 @@ function decodeEntities(str = "") {
        ? `샘플 롤링 · ${d.updated_at_kst || ""}`
        : `${d.updated_at_kst || ""} KST`;
 
-     const items = (d.indices || []).slice(0, 6);
+     const mainItems = (d.indices || []).slice(0, 6);
+  const extraItems = (d.extra_indices || [])
+    .filter((x) => x && (x.name === "SOXX" || x.name === "VIX"))
+    .slice(0, 2);
+  const items = [...mainItems, ...extraItems].slice(0, 8);
      if (items.length) {
        const pillsHtml = items.map(x => {
          const cls = x.direction === "up" ? "up" : x.direction === "down" ? "down" : "";
@@ -1102,7 +1106,8 @@ function decodeEntities(str = "") {
        const res = await fetch(`./data/briefing.json?t=${Date.now()}`, { cache: "no-store" });
        if (!res.ok) return;
        const d = await res.json();
-       if (d && (d.indices?.length || d.rumors_and_notes?.length)) {
+       if (d && (d.indices?.length || d.extra_indices?.length || d.rumors_and_notes?.length)) {
+
          renderBriefingStripData(d, false);
        }
      } catch (e) {}
