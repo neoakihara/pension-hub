@@ -17,19 +17,17 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 TD_API_KEY = os.environ.get("TWELVEDATA_API_KEY", "").strip()
 
 MAIN_INDICES = [
-    {"name": "KOSPI", "source": "naver_index", "code": "KOSPI", "fmt": "{:,.2f}", "note": "코스피 지수"},
-    {"name": "KOSDAQ", "source": "naver_index", "code": "KOSDAQ", "fmt": "{:,.2f}", "note": "코스닥 지수"},
-    {"name": "S&P500", "source": "twelvedata", "symbol": "SPX", "fmt": "{:,.2f}", "note": "S&P 500"},
-    {"name": "NASDAQ", "source": "twelvedata", "symbol": "IXIC", "fmt": "{:,.2f}", "note": "나스닥 종합"},
-    {"name": "USD/KRW", "source": "naver_fx", "code": "FX_USDKRW", "fmt": "{:,.2f}", "note": "원/달러 환율"},
-    {"name": "미채10Y", "source": "fred", "series": "DGS10", "fmt": "{:.2f}%", "is_rate": True, "note": "미국채 10년물"},
+    {"name": "KODEX 200", "source": "naver_etf", "code": "069500", "fmt": "{:,.0f}", "note": "국내 대표 ETF"},
+    {"name": "코스닥150", "source": "naver_etf", "code": "229200", "fmt": "{:,.0f}", "note": "국내 성장 ETF"},
+    {"name": "SPY", "source": "twelvedata", "symbol": "SPY", "fmt": "{:,.2f}", "note": "미국 대형주"},
+    {"name": "QQQ", "source": "twelvedata", "symbol": "QQQ", "fmt": "{:,.2f}", "note": "미국 기술·성장"},
+    {"name": "SCHD", "source": "twelvedata", "symbol": "SCHD", "fmt": "{:,.2f}", "note": "미국 배당성장"},
+    {"name": "BND", "source": "twelvedata", "symbol": "BND", "fmt": "{:,.2f}", "note": "미국 종합채권"},
 ]
 
 EXTRA_INDICES = [
-    {"name": "필라델피아반도체", "source": "twelvedata", "symbol": "SOX", "fmt": "{:,.2f}"},
-    {"name": "니케이225", "source": "twelvedata", "symbol": "N225", "fmt": "{:,.2f}"},
-    {"name": "WTI 유가", "source": "twelvedata", "symbol": "WTI/USD", "fmt": "{:,.2f}"},
-    {"name": "VIX", "source": "fred", "series": "VIXCLS", "fmt": "{:.2f}"},
+    {"name": "SOXX", "source": "twelvedata", "symbol": "SOXX", "fmt": "{:,.2f}", "note": "반도체 체감"},
+    {"name": "VIX", "source": "fred", "series": "VIXCLS", "fmt": "{:.2f}", "note": "변동성 지수"},
 ]
 
 RSS_QUERIES = [
@@ -107,7 +105,20 @@ def fetch_naver_index(cfg: dict) -> dict | None:
     except Exception as e:
         print(f"[WARN] naver_index failed for {cfg['name']}: {e}")
         return None
-
+def fetch_naver_etf(cfg: dict) -> dict | None:
+    code = cfg["code"]
+    url = f"https://m.stock.naver.com/api/stock/{urllib.parse.quote(code)}/basic"
+    try:
+        data = json.loads(fetch_text(url))
+        price = to_float(data.get("closePrice"))
+        diff = to_float(data.get("compareToPreviousClosePrice"))
+        if price is None:
+            return None
+        prev = price - diff if diff is not None else price
+        return format_item(cfg, price, prev)
+    except Exception as e:
+        print(f"[WARN] naver_etf failed for {cfg['name']}: {e}")
+        return None
 
 def fetch_naver_fx(cfg: dict) -> dict | None:
     code = cfg["code"]
@@ -172,6 +183,10 @@ def fetch_index(cfg: dict) -> dict | None:
     src = cfg.get("source")
     if src == "naver_index":
         return fetch_naver_index(cfg)
+
+    if src == "naver_etf":
+        return fetch_naver_etf(cfg)
+
     if src == "naver_fx":
         return fetch_naver_fx(cfg)
     if src == "fred":
