@@ -1,6 +1,6 @@
 {
-  "updated_at_kst": "2026-12-31 12:42",
-  "updated_label": "12/31 12:42 기준 (장중)",
+  "updated_at_kst": "2026-12-31 15:23",
+  "updated_label": "12/31 15:23 기준 (수시)",
   "indices": [
     {
       "name": "KODEX 200",
@@ -61,81 +61,108 @@
     }
   ],
   "brief_summary": [
-    "주요 체크 이슈: [기획특집] 2026 병오년, 가장 많이 클릭된 CEONEWS 올해의 뉴스 TOP 10"
+    "주요 체크 이슈: 환율에 갇힌 美 증시 수익률…타임폴리오, 종목 교체로 '돌파'"
   ],
   "talk_script": "\"단기 지표 등락에 일희일비하기보다, 금리·환율 방향을 확인하며 연금 계좌의 장기 자산배분 기준을 지키는 것이 유리합니다.\"",
   "rumors_and_notes": [
     {
       "tag": "매크로·금리",
       "trust": "press",
-      "time": "12/31 12:39 KST",
-      "title": "[기획특집] 2026 병오년, 가장 많이 클릭된 CEONEWS 올해의 뉴스 TOP 10",
-      "summary": "CEONEWS 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "CEONEWS",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9OWTE4SXljT05QUGtDelhHanhLNDMtNDN5cFhQaDRaSE1oMmxkUjFOQXRpWDZDU2VkT1JyaE5wLVVHOGgxYWs1QVV3SkhzQ2p3RXJjeHZ0T2o1RDFzS3Vz?oc=5"
+      "time": "12/31 15:10 KST",
+      "title": "환율에 갇힌 美 증시 수익률…타임폴리오, 종목 교체로 '돌파'",
+      "summary": "파이낸셜뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "파이낸셜뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOTGpkRVo2Wm9neXlYT0dwRkFEVC11NUxDQVNSREFvdjh3STVwVHlMaGFPdDFsNTdaR0c0N0xPcGczeEVKVkJyOXd2WE1kMjgzYTM0YTVWYWxBZw?oc=5"
     },
     {
       "tag": "매크로·금리",
       "trust": "press",
-      "time": "12/31 12:20 KST",
-      "title": "[돋보기] 美 나랏빚 이자, 국방비 넘었다…국채금리 5%대",
-      "summary": "자본시장뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "자본시장뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ibzZzUVdkT1IwMThXNVJBdlBzWG1Oam4tbFNIRnZwYWxkLUZ3RVphVEdQb3QwaW9vSjhyUm0wNEtYZzVjdDRLSng0am9NSjdxVDZDV29tcklWZUt5Tkh0bUplUnM2M0xa?oc=5"
+      "time": "12/31 13:36 KST",
+      "title": "대전 외국인 유학생은 EMS 할인·환율 우대···대전시·충청지방우정청 협약",
+      "summary": "경향신문 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "경향신문",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9PZ1hJdDNVMWtBcm9Db3lFWnl6MGUyYTFFRWJseWpiWUZMeklTZVFETFRjR1FvdjRRU25ZMDhGVnRTMC0tMGlnakRDbUdQeFZDSmtsQWVHWS1vTjdVXzdJ0gFfQVVfeXFMT09nWEl0M1Uxa0Fyb0NveUVaeXowZTJhMUVFYmx5amJZRkx6SVNlUURMVGNHUW92NFFTblkwOEZWdFMwLS0waWdqRENtR1B4VkNKa2xBZUdZLW9ON1VfN0k?oc=5"
     },
     {
       "tag": "매크로·금리",
       "trust": "press",
-      "time": "12/31 12:13 KST",
-      "title": "연준, AI·물가 고려 새해에도 미국 기준금리 인상 시사...'빅스텝' 언급도 나와",
-      "summary": "YTN 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "YTN",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5naTUzcmdjNE9BdUtBUENFSmRnTmpGdlRQVmhtR1M2eGpOX05fdktTcmVBMHV3aEFiYWQyc1UwRnk4WHhONkJTa0VidmFBTlUzU0pocjI1eHVMMTE3MXc?oc=5"
+      "time": "12/31 13:30 KST",
+      "title": "원-엔화 환율, 3원 이상 하락하면서 다시 820원 밑으로 떨어져…달러-엔화 환율은 연말을 맞이해 162엔 초반대 기록",
+      "summary": "산업일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "산업일보",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1TZFZIUVFQem9mZVJCUVlBSXZnMHJiVWNxaWRyd3Ztd2ZLZ2gtM0VmQ3l2cVNtYWJ5ZWtIUUNGbmhFOU9Y?oc=5"
     },
     {
       "tag": "매크로·금리",
       "trust": "press",
-      "time": "12/31 12:10 KST",
-      "title": "美 10년물 국채 금리, 25년만에 5% 위에서 마감?…주식보다 채권 시대 열리나",
-      "summary": "머니투데이 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "머니투데이",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vNUtGUlFHUWxhS0wwT1haeDFSUlFGaVVsUWd1UHRRSlNtRWRMdTBldjFJWDM0aURmb2ZMMDc3WndHNjJEbDBhMEVySjlsUFZQejI4cW1WTDd6c3RpbVE1YkFvSFdaOWNS0gFuQVVfeXFMTWpkeEFmNTFNNXljclJ0YVNHNDB4T1h3TnlyZXJMOWVzTFNVSVVQNW9LTExnNFltRkp2VE44WE5YSXo0QlpzYUhkRDZoRlY3ckN2eDFRUlphanA4Q3dCYnFYZ2FYTDk2NENmZ1pzcFE?oc=5"
+      "time": "12/31 13:00 KST",
+      "title": "강력한 대출규제에 기준금리 인상까지…내 집 마련 공식 달라졌다",
+      "summary": "매일일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "매일일보",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE56MFF2dVJqYWRZdlpQRFRpSjVWTTNDWEVrR1l1cV9RWlBRaG42QnlxeHEwTUhQZUZqWW1OLUZ2RzhQT2NmdnUtdTVHcWlpUUxVNG1sbWN1Ymo5SFN3X1diblB4aFo?oc=5"
     },
     {
       "tag": "국내증시",
       "trust": "press",
-      "time": "12/31 12:11 KST",
-      "title": "코스피 가온전선·코스닥 대한광통신…올해 상승률 1위",
-      "summary": "이데일리 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "이데일리",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQS25yWkpXMXhjTWlYOUV0SHNRYll4WTdTVVVKNW1FdzEwYmRNME1oeDhNWjk4YUwzNUdwTFVkeHc4RmlqUjI1V1VEOXYxVVNmcDZjM0VtS2RROHNOVy00bm9JZWw4NXBWRHlPNzg3cXdTaE9jRjdVcTBZbTJCRWctTA?oc=5"
+      "time": "12/31 15:07 KST",
+      "title": "[2026 코스피] 삼성전기 시총 35위→8위 '껑충'…조선·방산·원전주는 10위권 밖으로",
+      "summary": "스마트투데이 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "스마트투데이",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93VGRtY2x6V2dtTWZ0QTJBTEQ4U2daQ2NDc25HWElzaVBhcTlMY3V2MlFlRFNkREpYMF9QdEwxalJNUTB2YnRpLWhVaGlxVy1NWjhPU0ZYY2NtWUcyS0o4?oc=5"
     },
     {
       "tag": "국내증시",
       "trust": "press",
-      "time": "12/31 12:03 KST",
-      "title": "2027년 주식시장 大변혁…거래시간 확대·코스닥 승강제·주주환원 강화",
-      "summary": "인포스탁데일리 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "인포스탁데일리",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxbGtpamd1SkkxRnhPWEZ3ZnA4VjdIRlJQVkNrcEZkRVBiM1FRaHA3WjNFeHdrOHRXd085dmJPcTcxVEljYlBKYU5JMzVJWUtibi1KcjlCS3VIRlZGSHQteFo5Nm96VkFVZm1XaHJDRDFrbHhhR3c?oc=5"
+      "time": "12/31 15:03 KST",
+      "title": "삼전닉스·ETF 거래 폭증에…코스피, 사상 최초 거래대금 ‘1경’ 기록했다",
+      "summary": "한국경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ETnc0T1pCRmMwSU95bTFFNV8zYzNUY1VoYUh3cncycWRGdW41M3QxeHVKb2dSdG9MaWREWlVRWWFUanNaWlowWlFZX3YydG9wTWg1X0RueVloUQ?oc=5"
     },
     {
       "tag": "국내증시",
       "trust": "press",
-      "time": "12/31 12:00 KST",
-      "title": "[자본시장 10대 뉴스] 코스피 9000 돌파 뒤 급락",
-      "summary": "자본시장뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "자본시장뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9fTE8tZ0duUE5TdWdWd1N5ZnBOQnRncWxmcEcwYWp5U0h6aVVERnR6MXZFUTBvNzBpRUd5eWNOTDluWjU3X3lvdndDb0RqdVpVR3FwWkhOOGpXMHZYTTNKREdiYll1S3ct?oc=5"
+      "time": "12/31 14:55 KST",
+      "title": "“4000까지 밀려” “다시 9000 간다”…새해 코스피 전망 극과 극",
+      "summary": "중앙일보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "중앙일보",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9hZVU2WmNfbWRrcndFY3dpMXkyNVpleHdTQUlpV3R6V2ZIcWZxUUlHZUJLMFh6RmRpb0tfeTJFVTRrUjJMQUNnOGtDcjdJaGtYNk5iaGd3?oc=5"
     },
     {
       "tag": "국내증시",
       "trust": "press",
-      "time": "12/31 11:35 KST",
-      "title": "코스닥 체질 개선·토큰증권법 시행…새해 자본시장 정책 어디로",
-      "summary": "뉴시스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "뉴시스",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1yNndtYkRKMk93YnlRRmtBVEVuQjJ1WGp0c2NFbllKQm1SVm52Q0NIMUZQSDVOMDJ5Yl9ESlI4bjdsT24xT0hxQ3piRng5R3o4V0ZsX2NyX0kyUjk2Qmw5dtIBeEFVX3lxTE1ic0F2VzdvZUF5N0VkUjl2WmpTaFlnZ2JLVWZIVEhsMllmS0dLUzBzNlRkZi0yNFdCS2ZiM0ZXdjJmcUg4NFlTeDU5X2dNZk5tVkgtTGFqYS15UkJPVHV3eTdUM25HTVVBYlJYR0VacDlGd3lPZk54Mg?oc=5"
+      "time": "12/31 14:50 KST",
+      "title": "한국장 브리핑(12/30): 배당락일에도 코스피·코스닥이 반등했지만, 야간선물 약세 속 올해 마지막 거래일의 지지선 유지가 관건입니다",
+      "summary": "네이버 프리미엄콘텐츠 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "네이버 프리미엄콘텐츠",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQWZteDNwaVpqdW04MDZ5VlV6UlpDNHh4UE90ZEdxTHl2MmRKbmpWUERvMVQzZmczNC05TF82RmhZNDNET3pxVGFMZ0JMcTFVNEo2STJBNXVKZHctWmJvYWExT0Y2WmEtQ09xRldHbjRwb1hVajBQYm11NmlUWDF0TEZpWTl6Z0xzelljeTR2RU5NcklxZGlBd1J5bw?oc=5"
+    },
+    {
+      "tag": "해외증시",
+      "trust": "press",
+      "time": "12/31 14:04 KST",
+      "title": "미 빅테크 5개사, 2027년 투자 1600조원 전망...나머지 S&P500 기업 합계 추월",
+      "summary": "AI타임스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "AI타임스",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9EalhtaTItc1lSakRDZ3dOZXRyb1M4MDlEdXp1R1pnQ2w3dWN4NTFxX2g1d2ZNU2RheW9wLXNaakVZaGhZWG5HcU8tOXdDckN1eXhZNnI3Szh4dTRyOUNGU3l4VUdYbWxxNmc?oc=5"
+    },
+    {
+      "tag": "해외증시",
+      "trust": "press",
+      "time": "12/31 14:03 KST",
+      "title": "타임스퀘어에 뜬 'WON ETF'…우리운용, 美 기술주 투자시장 공략",
+      "summary": "한국경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGTG0tZkY4YzF2WGlSdnhWVDJjQk9oTGRYN0hOMm9SRElXQzZicmRIbzd1TUNiNElDczUzVGdkRjluZVV2QzhPYWtyY0ljM0xvdkhFMzFZSGRXdw?oc=5"
+    },
+    {
+      "tag": "해외증시",
+      "trust": "press",
+      "time": "12/31 13:15 KST",
+      "title": "[서학개미 레이더] 연준 ‘추가 인상’ 의사록에 나스닥 0.83% 밀렸다",
+      "summary": "코인리더스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "코인리더스",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1rY29oMnQzMkpzWExUeUdUUzJzbVlRN21tZ2lfWENzOTNKbGktQkNnWGlyR3VZMnY3QmE3dm90WlN4cXJ2bFFHakpR?oc=5"
     },
     {
       "tag": "해외증시",
@@ -147,67 +174,67 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9fRXEzWE01QnlmWVNIR2JVQzBMQkdJb0ZrcEt1UU5UT1REX21DZVlLa19lZXR2SzVkWnVQVHVqQkZFWmlJVFRvT1cyR1Q5dUNqLXRZTkxRd3J1cjY4WkRVRtIBeEFVX3lxTE1RUGluenQ5eWdZdWxuWS1KcUI2NGxpTmUyWTc0MGpjSGQxN0VIR3hsQ0ljMmFBQ3dSUEVsdWJzV3pDNWFHUmJ4Mmhhay1PR0dzMDNFS09Belc0WWMtT3V3QmR3TV9nN1BwanBqZkVuT1RzSGc1NF94Ng?oc=5"
     },
     {
-      "tag": "해외증시",
+      "tag": "퇴직연금·ETF",
       "trust": "press",
-      "time": "12/31 11:29 KST",
-      "title": "산타 랠리 대신 찾아온 긴축 공포…뉴욕증시, 3거래일째 하락",
-      "summary": "더퍼블릭 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "더퍼블릭",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9wVFRhcl8xZUw1QTVRQmpGT2s5VFhOanc4NlM5TTJEbXEwZnVfYkZHYTJVOGh1Nmp6Y1d1RkZNX0RRbWZyX3o3Q2xZVUVfYjVHakVuelNlTlFJQXI4aWtyMjdwTE5tTlNCSXBj0gFvQVVfeXFMTzdXaXBCelVTaEM2Umg4UzBCRWEtRjZfaS1ZWXY2d1M2Y0laUUt6dkVxanBWcW9SZzJGRlo4X3ViNG5kWVFXMTZqYkVZVmVqa3Jpa0thbnRUb2ppYWRSMXc1LTdzaF91dlhpSGg2ZjhV?oc=5"
-    },
-    {
-      "tag": "해외증시",
-      "trust": "press",
-      "time": "12/31 11:26 KST",
-      "title": "나스닥 상장사 GITS, 팬잉 공식 팬클럽 구독 서비스 출시 : 네이버 블로그",
-      "summary": "Naver Blog 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "Naver Blog",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdDFFYkxJU19uZC02Tk9yRFlCMFhXMUtxV3k3RU4yTGpGanNqenBGU1I3NXBQc2F6UTZQbWVyZkF0VmtXTlBOWHRoNmZKV3JCMjhsYWU5NV9NdGpYa0lseFA5T3piQWl5ZmZsMVlsbnptN3haOFFFbjdXeWFXVkt1Yjh0cEVTMUc1MU9WSkdTSQ?oc=5"
-    },
-    {
-      "tag": "해외증시",
-      "trust": "press",
-      "time": "12/31 11:22 KST",
-      "title": "뉴욕증시 사흘 연속 하락…다우 0.98% 내려 5만선 깨져",
-      "summary": "공감신문 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "공감신문",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TcFlheW96b216LXE5MGxKbmQwakxxVXBUaENUeWJvN0NsYk1mYWFPOWRGTTB3X3M3QjZVNS1LX2NIbDB3eUw0T3dHT09NVlluN2U0Z01LWHBsR2V0dXdnaG5NTGZuV1dL?oc=5"
+      "time": "12/31 15:03 KST",
+      "title": "삼전닉스·ETF 거래 폭증에…코스피, 사상 최초 거래대금 ‘1경’ 기록했다",
+      "summary": "한국경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "한국경제",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ETnc0T1pCRmMwSU95bTFFNV8zYzNUY1VoYUh3cncycWRGdW41M3QxeHVKb2dSdG9MaWREWlVRWWFUanNaWlowWlFZX3YydG9wTWg1X0RueVloUQ?oc=5"
     },
     {
       "tag": "퇴직연금·ETF",
       "trust": "press",
-      "time": "12/31 11:40 KST",
-      "title": "퇴직연금사업자 ‘전체 순위’ 공개한다… 정량평가 75%로 대폭 확대",
-      "summary": "안전정보 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "안전정보",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1jQ3F2TmgzTXRraVllSzVvaFRmMmZac2hvbmhSanJmeHdZblpnVXRyb3k3dEtDaXNLRkZ0bG9oanNRWDhwQngyZUxMY2J3MXBCQ1BXVXN3aTFPV2lCSzNZZEsyWWQxVmhJZEZUbg?oc=5"
+      "time": "12/31 14:51 KST",
+      "title": "[마켓H] ETF 400조 시대 열었지만…평균 수익률 0.34% 그쳐",
+      "summary": "한스경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "한스경제",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6dHNhZnItN0lFbzJwa1R3MG1wX2pyekRDaVNfd0EzdEg2cGlyaC1vRDNHekl2b2N0M3l1NHhmOVpWN2tvdlItWmpzME03SXV1UXNpaE9lUDh3eklfOTBpTTRTMkE1ODZmVzhN0gFvQVVfeXFMTUVBVEdNYUVQdWM0eEtITWNqalVCbEJKMF9hd0RMdnl3NVVEU0FDV0k5SVoteThYMGpIQUF2b25lRDZDcmRQSXpBQjJZSVJMYXZXMTJFc090aFZINzFiUkpnN3J1Rk1HV1NMWnRpRlRJ?oc=5"
     },
     {
       "tag": "퇴직연금·ETF",
       "trust": "press",
-      "time": "12/31 11:29 KST",
-      "title": "“AI 사이버보안, 생산적 금융, 퇴직연금 경쟁력”…금융권 신년사",
-      "summary": "한겨레 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "한겨레",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8zVmdlaHFFTG5jVXVYZXhHMzFRTGZhSHN3a1poeDFGMG1wa0VCaUJod3NjQzN6RVVra0NrZk4wTG9aUTlmUFdkbjFBOGNDMExadDYxcnNpMXdiekpMakN1X2tvd2JwU28?oc=5"
+      "time": "12/31 14:31 KST",
+      "title": "[ETF 플로우] 비트코인(BTC) ETF 707억 순유입 전환…이더리움(ETH) 3일 만에 유입",
+      "summary": "코인리더스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "코인리더스",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9jaUFPWGZOTEgwUGpmWU1ZU1c2Mk5TdHprdmctVjdlQWtsYjlIQTNuZkpTYmZNeGZKenNTY3dWMWlySkJMci0tcTdB?oc=5"
     },
     {
       "tag": "퇴직연금·ETF",
       "trust": "press",
-      "time": "12/31 11:28 KST",
-      "title": "\"타임폴리오 美지수 액티브 ETF, 4년 연속 비교지수 수익률 상회\"",
+      "time": "12/31 14:30 KST",
+      "title": "타임폴리오자산운용, 미국 ETF 2종 4년 연속 비교지수 수익률 상회",
+      "summary": "핀포인트뉴스 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "핀포인트뉴스",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KRWVvMlpVWEJMYjNzUzE2aFdIbHBHMHdrc0JWd2hwa2lFRDNXZTNEQm5Nd2JOZWlwcl9TU1BVVHpxLTludWhDam1GQmVreUtnRGMwWGlseUNIcXVtUS1BV3U4NFVERjJRdGVkaDYyaFcxcEU?oc=5"
+    },
+    {
+      "tag": "수급·체크",
+      "trust": "check",
+      "time": "12/31 14:42 KST",
+      "title": "개인 '삼전닉스' 사고 ‘셀트리온’ 팔고…외국인과 정반대 행보",
+      "summary": "이데일리 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVGhjanhUbUtaZWtnb1JyUkwyajVoNEpWcjhCY011ZC1SbjhuQTRYS0VPWFk5YTJBNURSaVJtRFRGVjluUnpuclpxa1ZCNV9tQlNJYS16VXRJYlVUZGloSGo3Vkk2M1F5bV9NSGFFeUl5Snh1YjJDT0s0UmpoSVF0Yw?oc=5"
+    },
+    {
+      "tag": "수급·체크",
+      "trust": "check",
+      "time": "12/31 13:48 KST",
+      "title": "8개월 연속 코스피 순매도한 외국인, LIG D&A·HMM은 꾸준히 담았다",
+      "summary": "시사저널e 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
+      "source": "시사저널e",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE01bDBLbXJ1NndwbTlkaURlRW5NRGJvYmlUMkV6WTJWRHZuNEhTbkNyaTB6RkdKTlhpYlFtVkI2V1Y1WUFzSVJHNkxtQ3FqT2t0eERLVkxUc1VFa1dsYWFMUzZlR09lNUV0dUtVcGFtaVdnQdIBdkFVX3lxTE9rY1JsN1ZNV3Q3QWpGNi1ZQjlZZHMxVE10LUhGSF85QkJ2M19lUUZPdEFIT1VxVnhNLVBRSXNJZ21ydlI3VXQ2SnRBbXZQS0wyN0pSYmRxQTljd2tnZV9xbHcyU3ZTc1lpWmthOGk5eXZFekdEUFE?oc=5"
+    },
+    {
+      "tag": "수급·체크",
+      "trust": "check",
+      "time": "12/31 13:13 KST",
+      "title": "“올해 232조 넘게 팔았다”…국장 떠난 외국인, 그래도 ‘이것’은 샀네",
       "summary": "매일경제 마켓 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "매일경제 마켓",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5SVkJyV0NPdnZhZExSNjVveTdPUVdwRmlFTks2VU8zcWdoNUF1RzI3UUdvSHBwUkdSWVN3bkh4TGxzSm9OcUdzX2lQWUhXNWNYX3c?oc=5"
-    },
-    {
-      "tag": "퇴직연금·ETF",
-      "trust": "press",
-      "time": "12/31 11:27 KST",
-      "title": "올해 가장 많이 오른 ETF는 '이것'…하락률 1위는 '곱버스'",
-      "summary": "SBS Biz 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "SBS Biz",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5TWGNIb1kteDRPNTVBaXk3R2FjVkUtTnZzY192WjA4WDJUak5NNm42clV2VjFMc0h4WVF1bmRTOWthcFVVTWlpOF83VFUzN3lCLU9J0gFYQVVfeXFMUHNZUWRMQ1BHb19PNVZBNWtuZFBhRzRXdUM3enBidm9WaDhGT2NTLWk4Z1hmQXp5TXhUUnRmRzktMEMtVHI2VFFBaXFhVTBfNEUxQ1JfZjVXZQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44Mklscnc3RERHSUZXY1BHVnJtdTBPWndyUGZWNjM4MWExT29KS0E3MWpKQ3B6a3FlbGpJN0RKMU05cnJ1alZhT2J1SWdxT1JyOGc?oc=5"
     },
     {
       "tag": "수급·체크",
@@ -217,33 +244,6 @@
       "summary": "헤럴드경제 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
       "source": "헤럴드경제",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5MZlgzbVp6SElIR2QtcFpwUXYyV09aVGlNblhoaWExM1p3T3RQVEExR180Z3BZRGxIU1lOZnNRbEUtYmtMU0hMOVd2NTFpYzBrVks2YkY3RQ?oc=5"
-    },
-    {
-      "tag": "수급·체크",
-      "trust": "check",
-      "time": "12/31 09:45 KST",
-      "title": "올해 마지막 거래일 국고채 금리 대체로 하락, 외인 선물 순매수 주도",
-      "summary": "내외뉴스통신 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "내외뉴스통신",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5rQmtFM3JCV1ZoSnRIRHB0SXJveGJmdTRRdExRNVQ4Q2FyT240UFRoeXBzNjJiN2MtdGNRUWVQSzVUWUdCclVzSUFwdXRhckxYOExUbVdBeTNvbTNxMVN0WG0tcGQ1Y3JLdVFkeNIBcEFVX3lxTE9aamdRMkhpd04yTTZxT3BsOVIweHg1OEJGdENJRTNIdS1Md2J5c2pzSDNUWVpEaVRRSWRTWlU2WkhNVnhiUlFUT2ViQzhvWWlmYzNhUWZHR0NFeDV6aGFDSjFqMWpidURuaFpDTWdGUE0?oc=5"
-    },
-    {
-      "tag": "수급·체크",
-      "trust": "check",
-      "time": "12/31 04:24 KST",
-      "title": "코스피 마지막 거래일 1.16% 하락…개인 1조원 순매수에도 반도체주 약세",
-      "summary": "https://www.diarypoint.com/ 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "https://www.diarypoint.com/",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90TmxzazZuYkpCcWVadEg1MlVkMFMxNUp4V291dGhudVZpQlh2cVJuZnFwZGpTZS0yOF9rVDBYX2lYOGpBNVF4VXBxTUsxODZGMEFIR1ZaQlo5eVRLSHpkMUg2MHdJZlFLNEg4?oc=5"
-    },
-    {
-      "tag": "수급·체크",
-      "trust": "check",
-      "time": "12/30 23:30 KST",
-      "title": "2026년 외국인 순매수 9,290억 루피아 유입으로 마감",
-      "summary": "IDNFinancials 보도 기준 주요 이슈입니다. 세부 내용과 수치는 원문 기사에서 확인하세요.",
-      "source": "IDNFinancials",
-      "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxQYVUtUUhUdWc2MDRXWDlfMWpfZUhrZG1qdHRjLTFhUHdwUlB0cUU2Um1SeHBhYjZUMUpTOWJvY1lZQlVZaG9QZk5YMU9xYzlIQ2dfakNBYmdiRUU4dngyT3FEaW94VllteFVVWHhTT0N4b082MzJlY2NHWE9CekJEZjVBMkVJdTVSTklBOEtuTlZoUmZRWnRvOE5UbFFlU3ZVc2dtbzMwTDVWeGtWLWNrWlZ4dVBadU16dGJzSlc0T1NneUhuc0hQRDI2YkFNZkk1aDJpZEpSaldidm96WUdxelVfYTFNazhXbFMtQnZuUk56WVFvZlE3alItUEY3RjYxSTMxUGx2MGFDUUlLQURuOEZDSHR6TlJxbmhqSElPc2dpY0dubExUVWlBWlVkZWxxbVp6Q2g1aw?oc=5"
     }
   ]
 }
