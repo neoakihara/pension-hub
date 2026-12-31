@@ -485,6 +485,16 @@
 }
 
  </style>
+ <!-- OneSignal 푸시 연동 -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "324f16e7-ebe5-4e22-b4f6-cdf5b616c74e",
+    });
+  });
+</script>
 </head>
 <body>
  <header class="hero">
