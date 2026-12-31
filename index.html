@@ -510,6 +510,8 @@
        </div>
        <div class="hero-right">
          <span class="today-pill" id="todayLabel"></span>
+        <button class="admin-chip" type="button" id="pushOptInBtn">알림 받기</button>
+
          <button class="admin-chip" type="button" id="openAdminBtn">관리자</button>
        </div>
      </div>
@@ -1634,6 +1636,39 @@ function decodeEntities(str = "") {
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeGuideModal();
+  });
+</script>
+ <script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    const btn = document.getElementById("pushOptInBtn");
+    if (!btn) return;
+
+    function updatePushBtn() {
+      const subscribed = OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn;
+      if (subscribed) {
+        btn.textContent = "알림 켜짐";
+        btn.style.opacity = "0.75";
+      } else {
+        btn.textContent = "알림 받기";
+        btn.style.opacity = "1";
+      }
+    }
+
+    updatePushBtn();
+
+    if (OneSignal.User && OneSignal.User.PushSubscription) {
+      OneSignal.User.PushSubscription.addEventListener("change", updatePushBtn);
+    }
+
+    btn.addEventListener("click", async () => {
+      try {
+        await OneSignal.Notifications.requestPermission();
+        updatePushBtn();
+      } catch (e) {
+        alert("알림 설정 중 오류가 발생했습니다. 브라우저 설정에서 알림 권한을 확인해 주세요.");
+      }
+    });
   });
 </script>
 </body>
