@@ -382,6 +382,107 @@
   opacity: 1;
   transform: translateY(0);
 }
+/* ========== Logic & View 활용안내 모달 ========== */
+.lv-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  backdrop-filter: blur(2px);
+}
+.lv-modal-backdrop.open {
+  display: flex;
+  animation: lvFadeIn 0.18s ease;
+}
+.lv-modal-box {
+  background: #ffffff;
+  color: #1f2937;
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  animation: lvSlideUp 0.2s ease;
+}
+.lv-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.lv-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0b4f3a;
+}
+.lv-modal-close {
+  border: none;
+  background: #f3f4f6;
+  color: #4b5563;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lv-modal-intro {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #374151;
+  margin-bottom: 12px;
+}
+.lv-modal-intro p { margin: 0 0 8px; }
+.lv-modal-intro p:last-child { margin-bottom: 0; }
+.lv-guide-item {
+  background: #f2f7f5;
+  border-left: 3px solid #007a5c;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+}
+.lv-guide-item strong {
+  display: block;
+  color: #0b4f3a;
+  margin-bottom: 3px;
+  font-size: 13.5px;
+}
+.lv-modal-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #007a5c;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@keyframes lvFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lvSlideUp {
+  from { transform: translateY(12px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
 
  </style>
 </head>
@@ -487,7 +588,7 @@
 
   
 
-   <section class="intro-dark" aria-label="Logic & View 소개">
+   <section class="intro-dark" aria-label="Logic & View 소개" role="button" tabindex="0" onclick="openGuideModal()" style="cursor:pointer;">
      <div class="intro-head">
        <span class="intro-tag">Logic & View 소개</span>
        <strong>감이 아닌 Logic & View, 손님 앞에 당당해지는 기준</strong>
@@ -1468,5 +1569,59 @@ function decodeEntities(str = "") {
    loadBriefingStrip();
    syncAllFromServer();
  </script>
+ <div id="lvGuideModal" class="lv-modal-backdrop" onclick="closeGuideModal(event)" aria-hidden="true">
+  <div class="lv-modal-box" onclick="event.stopPropagation()">
+    <div class="lv-modal-head">
+      <h3 class="lv-modal-title">Logic &amp; View Hub 활용안내</h3>
+      <button type="button" class="lv-modal-close" onclick="closeGuideModal()" aria-label="닫기">&times;</button>
+    </div>
+
+    <div class="lv-modal-intro">
+      <p>상담 현장에서 누구나 같은 기준과 논리로 설명할 수 있도록 구성한 모바일 허브입니다.</p>
+      <p>현장 직원 누구나 30분 내외로 일관된 고품질 상담을 완결할 수 있도록 <strong>‘문진-진단-처방-사후관리’</strong> 4단계 상담 프로세스를 표준화하는 것을 돕습니다.</p>
+    </div>
+
+    <div class="lv-guide-item">
+      <strong>1. 문진 (로직앤뷰 스킬업)</strong>
+      손님 응대 시 손님 설득의 근거가 되는 나만의 logic을 향상시키는 공간입니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>2. 진단-처방 (자산배분 시뮬레이터)</strong>
+      Logic &amp; View 기반 원인을 분석하고 손님께 맞춤형 포트폴리오를 제시합니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>3. 사후관리 (사후관리 매뉴얼)</strong>
+      일회성 상담을 넘어 장기 자산관리 루틴을 정착하는 데 도움을 주는 Tool입니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>4. Logic &amp; View</strong>
+      현장 및 손님관리 채널의 컨트롤타워 역할로 시장·국면별 자산관리 전략과 손님관리 처방을 통해 일관된 상담 체계를 확립합니다.
+    </div>
+
+    <button type="button" class="lv-modal-btn" onclick="closeGuideModal()">확인</button>
+  </div>
+</div>
+
+<script>
+  function openGuideModal() {
+    const modal = document.getElementById('lvGuideModal');
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGuideModal(e) {
+    const modal = document.getElementById('lvGuideModal');
+    if (!modal) return;
+    if (!e || e.target === modal || e.currentTarget.classList.contains('lv-modal-close') || e.currentTarget.classList.contains('lv-modal-btn')) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeGuideModal();
+  });
+</script>
 </body>
 </html>
