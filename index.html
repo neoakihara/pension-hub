@@ -1639,6 +1639,10 @@ function decodeEntities(str = "") {
   });
 </script>
  <script>
+  const goTarget = new URLSearchParams(window.location.search).get("go");
+  if (goTarget) {
+    window.location.replace("./" + goTarget);
+  }
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
    // 알림 클릭 시 지정된 Launch URL로 강제 이동
