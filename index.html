@@ -1410,9 +1410,7 @@ function decodeEntities(str = "") {
        window.open(r.url, "_blank", "noopener");
        return;
      }
-    if (!r.content && !r.cardData && r.url) {
-  window.open(r.url, "_blank", "noopener");
-  return;
+    
 }
      if (r.cardData && typeof r.cardData === "object") {
        openReportCardViewer(r);
