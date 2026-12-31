@@ -1,5 +1,7 @@
-importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 self.addEventListener('notificationclick', function(event) {
+  event.stopImmediatePropagation(); // OneSignal 기본 클릭 처리 차단
+  event.notification.close();
+
   const data = event.notification && event.notification.data;
   const targetUrl =
     (data && (data.launchURL || data.url)) ||
@@ -7,11 +9,9 @@ self.addEventListener('notificationclick', function(event) {
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
-      for (let i = 0; i < clientList.length; i++) {
-        const client = clientList[i];
+      for (const client of clientList) {
         if ('focus' in client) {
-          client.navigate(targetUrl);
-          return client.focus();
+          return client.navigate(targetUrl).then(() => client.focus());
         }
       }
       if (clients.openWindow) {
@@ -20,3 +20,5 @@ self.addEventListener('notificationclick', function(event) {
     })
   );
 });
+
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
