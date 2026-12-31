@@ -1641,6 +1641,13 @@ function decodeEntities(str = "") {
  <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
+   // 알림 클릭 시 지정된 Launch URL로 강제 이동
+    OneSignal.Notifications.addEventListener("click", (event) => {
+      const url = event.notification && event.notification.launchURL;
+      if (url && window.location.href !== url) {
+        window.location.href = url;
+      }
+    });
     const btn = document.getElementById("pushOptInBtn");
     if (!btn) return;
 
