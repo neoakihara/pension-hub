@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>최신 에피소드로 이동 중...</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f6f5;
+      color: #1b2421;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  최신 로직앤뷰 스킬 에피소드로 이동 중입니다...
+  <script>
+    (async () => {
+      try {
+        const res = await fetch(`./logic-view/index.json?t=${Date.now()}`);
+        const list = await res.json();
+        // 배열 첫 번째 항목이 최신이든 마지막이든 대응 (파일명/날짜 기준 최신)
+        const latest = Array.isArray(list) ? list[0] : (list.items ? list.items[0] : null);
+        const path = typeof latest === "string"
+          ? latest
+          : (latest?.url || latest?.file || latest?.path);
+
+        if (path) {
+          const target = path.startsWith("http") || path.startsWith("./") || path.startsWith("/")
+            ? path
+            : `./logic-view/${path}`;
+          location.replace(target);
+        } else {
+          location.replace("./index.html");
+        }
+      } catch (e) {
+        location.replace("./index.html");
+      }
+    })();
+  </script>
+</body>
+</html>
