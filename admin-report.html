@@ -55,6 +55,8 @@
       background: #d5e8e2;
     }
     .btn-primary { background: #10b981; color: #052e24; }
+    .btn-hub-sync { background: #f59e0b; color: #2a1800; }
+    .btn-hub-sync:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-light { background: #fff; color: var(--dark); }
     .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
 
@@ -103,6 +105,17 @@
     }
     .mp-box b { display: block; font-size: 12.5px; margin-bottom: 6px; color: var(--dark); }
     .status { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 6px; }
+    .status.error { color: #b91c1c; }
+    .hint-box {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #f0f7f4;
+      border: 1px solid #cce3da;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
     .preview-frame {
       width: 100%;
       height: 760px;
@@ -115,15 +128,16 @@
 <body>
   <header class="topbar">
     <div>
-      <h1>Logic &amp; View 관리자 간이 입력기 (2단계 반자동)</h1>
-      <div style="font-size:11.5px;opacity:.85;">값 입력 → 미리보기 확인 → HTML/JSON 다운로드 후 GitHub 반영</div>
+      <h1>Logic &amp; View 관리자 간이 입력기 (허브 DB 자동 연동)</h1>
+      <div style="font-size:11.5px;opacity:.85;">값 입력 → 완성 HTML 다운로드(GitHub 업로드) → 허브 DB에 자동 등록</div>
     </div>
     <div class="actions">
       <a href="./index.html" class="hub-home-btn" aria-label="Hub 홈으로 이동">← Hub 홈</a>
+      <button type="button" class="btn-hub-sync" id="registerHubBtn">허브 DB에 자동 등록</button>
       <button type="button" class="btn-primary" id="dlHtmlBtn">완성 HTML 다운로드</button>
       <button type="button" class="btn-light" id="dlJsonBtn">JSON 다운로드</button>
       <button type="button" class="btn-outline" id="copyHtmlBtn">HTML 복사</button>
-      <button type="button" class="btn-outline" id="resetBtn">2026-12 기본값 복원</button>
+      <button type="button" class="btn-outline" id="resetBtn">기본값 복원</button>
     </div>
   </header>
 
@@ -131,9 +145,21 @@
     <div>
       <section class="panel">
         <h2>1. 기본 정보 · VIEW</h2>
+        <div class="hint-box" id="urlPreview">
+          등록될 리포트 URL: -
+        </div>
         <div class="grid2">
-          <div><label>호수 (파일명 기준)</label><input id="issue" /></div>
+          <div><label>호수 (파일명 기준, 예: 27-1호 또는 2027-01)</label><input id="issue" /></div>
           <div><label>기준일</label><input id="asOf" /></div>
+        </div>
+        <div class="grid2">
+          <div><label>구분 (월간 / 분기)</label>
+            <select id="reportType">
+              <option value="월간">월간</option>
+              <option value="분기">분기</option>
+            </select>
+          </div>
+          <div><label>허브 표시 제목 (비우면 자동 생성)</label><input id="reportTitle" placeholder="예: 월간 로직앤뷰 리포트_27-1호" /></div>
         </div>
         <div class="grid2">
           <div><label>하우스뷰 국면</label><input id="regime" /></div>
@@ -144,7 +170,7 @@
           <div><label>전월 대비</label><input id="cliDelta" /></div>
           <div><label>구분 배지</label><input id="classification" /></div>
         </div>
-        <label>이달의 한 줄 결론</label>
+        <label>이달의 한 줄 결론 (허브 요약으로 등록됨)</label>
         <textarea id="headline"></textarea>
         <label>핵심 3줄 (줄바꿈 구분)</label>
         <textarea id="viewBullets"></textarea>
@@ -201,10 +227,15 @@
   </main>
 
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxEoiQgWM7jfbgHoBZSS0gsuNiD3kVP5V4hspZD6PdIcCeyVtFmaHbA7BvLB_FggfgD3w/exec';
+    const REPORTS_BASE_URL = 'https://neoakihara.github.io/pension-hub/reports/';
     const STORAGE_KEY = 'lv_admin_builder_v1';
+
     const DEFAULT_DATA = {
       issue: '2026-12',
       asOf: '2026.12.01',
+      reportType: '월간',
+      reportTitle: '',
       regime: '정점통과 · 위축대비',
       signal: '노랑 · 중립/주의',
       cli: '100.4',
@@ -239,7 +270,9 @@
     const fields = Object.keys(DEFAULT_DATA);
     const els = Object.fromEntries(fields.map(k => [k, document.getElementById(k)]));
     const statusMsg = document.getElementById('statusMsg');
+    const urlPreview = document.getElementById('urlPreview');
     const previewFrame = document.getElementById('previewFrame');
+    const registerHubBtn = document.getElementById('registerHubBtn');
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -257,6 +290,25 @@
     }
     function writeForm(d) {
       fields.forEach(k => els[k].value = d[k] ?? DEFAULT_DATA[k]);
+    }
+    function getReportUrl(issue) {
+      const safeIssue = String(issue || '').trim();
+      return `${REPORTS_BASE_URL}${safeIssue}.html`;
+    }
+    function buildReportPayload(d) {
+      const issue = String(d.issue || '').trim();
+      const type = d.reportType || '월간';
+      const title = String(d.reportTitle || '').trim() || `${type} 로직앤뷰 리포트_${issue}`;
+      return {
+        id: `RPT_${Date.now()}`,
+        period: issue,
+        type,
+        title,
+        summary: String(d.headline || '').trim(),
+        url: getReportUrl(issue),
+        content: String(d.viewBullets || '').trim(),
+        createdAt: new Date().toISOString()
+      };
     }
 
     function buildReportHtml(d) {
@@ -334,11 +386,17 @@ document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>
 <\/script></body></html>`;
     }
 
+    function setStatus(msg, isError = false) {
+      statusMsg.textContent = msg;
+      statusMsg.className = isError ? 'status error' : 'status';
+    }
+
     function refresh() {
       const d = readForm();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
       previewFrame.srcdoc = buildReportHtml(d);
-      statusMsg.textContent = `자동 저장됨 · ${d.issue} 기준`;
+      urlPreview.textContent = `등록될 리포트 URL: ${getReportUrl(d.issue)}`;
+      setStatus(`자동 저장됨 · ${d.issue} 기준`);
     }
 
     function downloadFile(filename, content, mime) {
@@ -352,6 +410,46 @@ document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>
 
     fields.forEach(k => els[k].addEventListener('input', refresh));
 
+    registerHubBtn.addEventListener('click', async () => {
+      const d = readForm();
+      if (!String(d.issue || '').trim()) {
+        setStatus('호수(예: 27-1호)를 먼저 입력해 주세요.', true);
+        els.issue.focus();
+        return;
+      }
+
+      const report = buildReportPayload(d);
+      const ok = confirm(
+        `아래 내용으로 허브 DB(reports 탭)에 자동 등록할까요?\n\n` +
+        `• 제목: ${report.title}\n` +
+        `• 구분/호수: ${report.type} / ${report.period}\n` +
+        `• URL: ${report.url}\n\n` +
+        `※ GitHub reports 폴더에 '${d.issue}.html'도 업로드되어 있어야 열립니다.`
+      );
+      if (!ok) return;
+
+      registerHubBtn.disabled = true;
+      setStatus('허브 DB(reports 탭)에 등록 중...');
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addReport', report })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          setStatus(`등록 완료! '${report.title}'이(가) 허브 DB에 추가되었습니다. Hub 홈에서 새로고침하세요.`);
+        } else {
+          setStatus(`등록 실패: ${(data && data.error) || 'Apps Script 응답 확인 필요'}`, true);
+        }
+      } catch (err) {
+        setStatus(`전송 오류: ${err.message || err}`, true);
+      } finally {
+        registerHubBtn.disabled = false;
+      }
+    });
+
     document.getElementById('dlHtmlBtn').addEventListener('click', () => {
       const d = readForm();
       downloadFile(`${d.issue}.html`, buildReportHtml(d), 'text/html;charset=utf-8');
@@ -362,7 +460,7 @@ document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>
     });
     document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
       await navigator.clipboard.writeText(buildReportHtml(readForm()));
-      statusMsg.textContent = '완성 HTML 코드를 클립보드에 복사했습니다.';
+      setStatus('완성 HTML 코드를 클립보드에 복사했습니다.');
     });
     document.getElementById('resetBtn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
