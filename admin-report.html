@@ -174,6 +174,8 @@
         <textarea id="headline"></textarea>
         <label>핵심 3줄 (줄바꿈 구분)</label>
         <textarea id="viewBullets"></textarea>
+        <label>이달의 액션 (형식: 항목|설명, 줄바꿈 구분)</label>
+        <textarea id="actionLines"></textarea>
         <label>드라이브 원본 PDF URL</label>
         <input id="pdfUrl" />
       </section>
@@ -248,6 +250,11 @@
         '기울기: 여름 정점(100.9)을 지나 완만하게 식어가는 구간입니다.',
         '의미: 지표에 체력이 있을 때 쏠림을 덜어내고 방어선을 한 칸 올릴 때입니다.'
       ].join('\n'),
+      actionLines: [
+        '주식·성장자산|덜어내고 선별 (배당·퀄리티·글로벌 대형주 중심)',
+        '채권|완충재 채우기 (우량 국공채·달러단기채·채권혼합)',
+        '원리금보장·현금|만기 분산·지키기 (3년 GIC·MMF/RP)'
+      ].join('\n'),
       pdfUrl: 'https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk',
       rm1m: '+0.38%', rm3m: '-1.03%', rm1y: '-0.20%',
       rmAlloc: 'GIC 3년 4.5%(50) · 미국10년국채(15) · 달러단기채(15) · MMF/RP(10) · TDF(10)',
@@ -320,14 +327,19 @@
     }
 
     function buildReportHtml(d) {
-      const bullets = d.viewBullets.split('\n').map(s => s.trim()).filter(Boolean)
+      const bullets = (d.viewBullets || '').split('\n').map(s => s.trim()).filter(Boolean)
         .map(line => `<li>${esc(line)}</li>`).join('');
-      const calHtml = d.calendarLines.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      const actionHtml = (d.actionLines || '').split('\n').map(s => s.trim()).filter(Boolean)
+        .map(line => {
+          const [label, desc] = line.split('|');
+          return `<li><b>${esc(label || '')}:</b> ${esc(desc || '')}</li>`;
+        }).join('');
+      const calHtml = (d.calendarLines || '').split('\n').map(s => s.trim()).filter(Boolean).map(line => {
         const [dt, title, desc] = line.split('|');
         const hot = (title || '').includes('FOMC') || (title || '').includes('CPI');
         return `<div class="cal-item"><div class="cal-date">${esc(dt)}</div><div><b>${esc(title)}</b>${hot ? '<span class="cal-tag">핵심</span>' : ''}${desc ? `<br/>${esc(desc)}` : ''}</div></div>`;
       }).join('');
-      const targetHtml = d.targets.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      const targetHtml = (d.targets || '').split('\n').map(s => s.trim()).filter(Boolean).map(line => {
         const [who, ment] = line.split('|');
         return `<div class="target-box"><b>${esc(who)}</b><p>${esc(ment)}</p></div>`;
       }).join('');
@@ -338,6 +350,8 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text)}
 .wrap{max-width:520px;margin:0 auto;padding:12px 12px 88px}
 .hero{background:linear-gradient(155deg,var(--d),var(--p));color:#fff;border-radius:16px;padding:16px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hub-link{background:rgba(255,255,255,.18);color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid rgba(255,255,255,.28)}
 .hero h1{margin:6px 0;font-size:19px}.hero p{margin:0;font-size:13px;line-height:1.5}
 .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .kpi{background:rgba(255,255,255,.14);border-radius:10px;padding:8px;text-align:center}
@@ -347,6 +361,7 @@
 .tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
 .panel{display:none}.panel.active{display:block}
 .card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--p);border-radius:14px;padding:14px;margin-bottom:10px}
+.card-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--p);background:#e7f3ef;padding:2px 7px;border-radius:6px;margin-bottom:6px}
 .mp-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fafcfb}
 .mp-nums{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700}
 .mp-nums span{background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:7px}
@@ -359,7 +374,10 @@
 .btn{background:var(--p);color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}
 </style></head><body><main class="wrap">
 <section class="hero">
-  <div style="font-size:11px;opacity:.9;">${esc(d.issue)} · ${esc(d.asOf)} · ${esc(d.signal)} · ${esc(d.classification)}</div>
+  <div class="hero-top">
+    <div style="font-size:11px;opacity:.9;">${esc(d.issue)} · ${esc(d.asOf)} · ${esc(d.signal)} · ${esc(d.classification)}</div>
+    <a class="hub-link" href="../index.html">← Hub 홈</a>
+  </div>
   <h1>${esc(d.regime)}</h1>
   <p>${esc(d.headline)}</p>
   <div class="kpi-row">
@@ -374,7 +392,16 @@
   <button class="tab-btn" data-t="w">일정</button>
   <button class="tab-btn" data-t="a">화법</button>
 </nav>
-<section class="panel active" id="v"><div class="card"><ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.6;">${bullets}</ul></div></section>
+<section class="panel active" id="v">
+  <div class="card">
+    <div class="card-tag">VIEW · 전월 대비 핵심 3줄</div>
+    <ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.6;">${bullets}</ul>
+  </div>
+  <div class="card">
+    <div class="card-tag">GUIDE · 이달의 액션</div>
+    <ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.6;">${actionHtml}</ul>
+  </div>
+</section>
 <section class="panel" id="m"><div class="card">
   <div class="mp-item"><b>★ ${esc(d.regime)} MP</b><div class="mp-nums"><span class="${rateClass(d.rm1m)}">1M ${esc(d.rm1m)}</span><span class="${rateClass(d.rm3m)}">3M ${esc(d.rm3m)}</span><span class="${rateClass(d.rm1y)}">1Y ${esc(d.rm1y)}</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:5px;">${esc(d.rmAlloc)}</div></div>
   <div class="mp-item"><b>하나 MP 공격투자형 (3M ${esc(d.ha3m)})</b><div class="mp-nums"><span>1M ${esc(d.ha1m)}</span><span>1Y ${esc(d.ha1y)}</span></div></div>
