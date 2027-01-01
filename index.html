@@ -807,6 +807,33 @@
            <div id="adminReportList"></div>
          </div>
        </div>
+     <div id="commentAdminPanel" style="display:none;">
+         <form id="commentForm">
+           <div class="field">
+             <label for="cmtAsOfInput">기준일 / 갱신 시각</label>
+             <input type="text" id="cmtAsOfInput" placeholder="2027-01-01 종가 기준" />
+           </div>
+           <div class="field">
+             <label for="cmtLine1Input">1줄 · 시장 핵심</label>
+             <input type="text" id="cmtLine1Input" required placeholder="예: 미국 증시 혼조, 반도체 변동성 확대" />
+           </div>
+           <div class="field">
+             <label for="cmtLine2Input">2줄 · 심리·이슈</label>
+             <input type="text" id="cmtLine2Input" required placeholder="예: 금리·환율 경계감 속 방어주 선호" />
+           </div>
+           <div class="field">
+             <label for="cmtLine3Input">3줄 · 응대·액션</label>
+             <input type="text" id="cmtLine3Input" required placeholder="예: DC·IRP 분할매수 원칙 유지 안내" />
+           </div>
+           <div class="btn-row">
+             <button class="btn-pri" type="submit" id="copyCommentJsonBtn">JSON 생성 및 복사</button>
+           </div>
+           <div class="field" style="margin-top:10px;">
+             <label for="commentJsonPreview">data/market-comment.json 미리보기</label>
+             <textarea id="commentJsonPreview" readonly style="min-height:110px;font-family:monospace;font-size:12px;"></textarea>
+           </div>
+         </form>
+       </div>
      </div>
    </div>
  </div>
