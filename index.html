@@ -800,74 +800,7 @@
        <!-- 탭 B: 월/분기 리포트 -->
        <div id="reportAdminPanel" style="display:none;">
         <a href="./admin-report.html" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px;padding:10px;border-radius:10px;background:#0e3a33;color:#fff;font-size:13px;font-weight:700;text-decoration:none;">모바일 카드 리포트 간이 입력기 열기 →</a>
-         <form id="reportForm">
-           <div class="field">
-             <label for="rptTypeSelect">구분</label>
-             <select id="rptTypeSelect">
-               <option value="월간">월간</option>
-               <option value="분기">분기</option>
-             </select>
-           </div>
-           <div class="field">
-             <label for="rptPeriodInput">기준 기간 (예: 2026-12, 2026-Q4)</label>
-             <input type="text" id="rptPeriodInput" required placeholder="2026-12" />
-           </div>
-           <div class="field">
-             <label for="rptTitleInput">리포트 제목</label>
-             <input type="text" id="rptTitleInput" required placeholder="2026년 12월 Logic & View 하우스뷰 리포트" />
-           </div>
-           <div class="field">
-             <label for="rptSummaryInput">핵심 요약</label>
-             <textarea id="rptSummaryInput" placeholder="상담 포인트 2~3줄 요약"></textarea>
-           </div>
-           <div class="field">
-             <label for="rptUrlInput">원본 문서 링크 (Google Drive PDF / 웹 링크, 선택)</label>
-             <input type="url" id="rptUrlInput" placeholder="https://..." />
-           </div>
-           <div class="field">
-             <label for="rptContentInput">본문 (직접 열람용 텍스트, 선택)</label>
-             <textarea id="rptContentInput" style="min-height:110px;"></textarea>
-           </div>
-           <details id="lvCardBuilder" style="margin:12px 0;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fafcfb;">
-             <summary style="cursor:pointer;font-weight:700;color:#034d3b;">모바일 카드 뷰 상세 입력 (선택)</summary>
-             <div style="margin-top:10px;display:grid;gap:8px;">
-               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                 <input type="text" id="lv_regime" placeholder="국면 (예: 정점통과 · 위축대비)" />
-                 <input type="text" id="lv_signal" placeholder="신호등 (예: 노랑 · 중립/주의)" />
-               </div>
-               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-                 <input type="text" id="lv_cli" placeholder="CLI (100.4)" />
-                 <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
-                 <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
-               </div>
-
-               <textarea id="lv_viewBullets" rows="3" placeholder="핵심 3줄 (줄바꿈으로 구분)"></textarea>
-
-               <div style="font-size:12px;font-weight:700;color:#034d3b;">시황국면 MP (1M / 3M / 1Y)</div>
-               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-                 <input type="text" id="lv_rm1m" placeholder="1M (+0.38%)" />
-                 <input type="text" id="lv_rm3m" placeholder="3M (-1.03%)" />
-                 <input type="text" id="lv_rm1y" placeholder="1Y (-0.20%)" />
-               </div>
-               <input type="text" id="lv_rmAlloc" placeholder="자산배분 요약 (예: GIC 3년 50 · 미국10년 15 ...)" />
-
-               <div style="font-size:12px;font-weight:700;color:#034d3b;">참고 비교 (3M 기준)</div>
-               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                 <input type="text" id="lv_ha3m" placeholder="하나 MP 공격 3M (-17.81%)" />
-                 <input type="text" id="lv_da3m" placeholder="디폴트 적극 3M (-12.52%)" />
-               </div>
-
-               <textarea id="lv_calendar" rows="3" placeholder="일정 (형식: 날짜|제목|설명, 줄바꿈 구분)"></textarea>
-               <textarea id="lv_quote" rows="2" placeholder="대표 한 줄 화법"></textarea>
-               <textarea id="lv_targets" rows="3" placeholder="우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)"></textarea>
-             </div>
-           </details>
-
-           <div class="btn-row">
-             <button class="btn-pri" type="submit" id="addReportBtn">리포트 등록 및 공유</button>
-           </div>
-         </form>
-
+       
          <div style="margin-top:16px;">
            <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">등록된 리포트 목록</div>
            <div id="adminReportList"></div>
