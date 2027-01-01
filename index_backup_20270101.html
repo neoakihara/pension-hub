@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+ <meta name="theme-color" content="#f3f6f5" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-title" content="Logic & View Hub" />
+ <link rel="manifest" href="./manifest.json" />
+ <title>Logic &amp; View Hub | 하나은행 퇴직연금관리부</title>
+ <link rel="apple-touch-icon" href="./icon.PNG" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+ <!-- Google Analytics 4 (익명 집계용: G-XXXXXXXXXX 교체) -->
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+ <script>
+   window.dataLayer = window.dataLayer || [];
+   function gtag(){dataLayer.push(arguments);}
+   gtag('js', new Date());
+   gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+ </script>
+
+ <style>
+   :root {
+     --hana-green: #008568;
+     --hana-dark: #0e3a33;
+     --hana-deep: #092622;
+     --hana-pale: #e8f2ef;
+     --hana-gold: #8b7a4e;
+     --hana-red: #c83232;
+     --bg: #f3f6f5;
+     --card: #ffffff;
+     --text: #0f172a;
+     --muted: #64748b;
+     --border: #dfe7e5;
+     --green: #00b06b;
+     --green-bg: #e6f7f0;
+     --yellow: #f59e0b;
+     --yellow-bg: #fef3c7;
+     --red: #ef4444;
+     --red-bg: #fee2e2;
+     --up: #d64545;
+     --up-bg: #fdecec;
+     --down: #1f6feb;
+     --down-bg: #eaf2ff;
+     --flat-bg: #eef1f4;
+   }
+   * { box-sizing: border-box; }
+   html, body {
+     margin: 0;
+     width: 100%;
+     max-width: 100%;
+     overflow-x: hidden;
+     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+     background: var(--bg);
+     color: var(--text);
+     padding-bottom: calc(32px + env(safe-area-inset-bottom));
+   }
+   body::before {
+     content: "";
+     position: fixed;
+     top: 0; left: 0; right: 0;
+     height: env(safe-area-inset-top);
+     background: var(--bg);
+     z-index: 9999;
+     pointer-events: none;
+   }
+
+   .hero {
+     position: relative;
+     background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 58%, var(--hana-green) 100%);
+     color: #ffffff;
+     padding: calc(18px + env(safe-area-inset-top)) 18px 26px;
+     border-bottom-left-radius: 22px;
+     border-bottom-right-radius: 22px;
+     box-shadow: 0 8px 24px rgba(14, 58, 51, 0.18);
+   }
+   .hero-inner { max-width: 560px; margin: 0 auto; }
+   .brand-row {
+     display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
+   }
+   .ci-group {
+     display: flex; align-items: center; gap: 8px; min-width: 0;
+     font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
+   }
+   .ci-badge {
+     display: inline-flex; align-items: center; justify-content: center;
+     width: 26px; height: 26px; flex-shrink: 0; border-radius: 7px;
+     background: #ffffff; padding: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+   }
+   .ci-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+   .ci-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+   .ci-divider { opacity: 0.45; margin: 0 3px; }
+   .hero-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+   .today-pill {
+     font-size: 11px; font-weight: 500; background: rgba(255, 255, 255, 0.14);
+     padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+   }
+   .admin-chip {
+     font-size: 11px; font-weight: 700; color: #ffffff;
+     background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+     padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+   }
+   .hero h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+   .hero-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.84); }
+
+   .wrap { max-width: 560px; margin: -14px auto 0; padding: 0 16px; width: 100%; }
+   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+   .card {
+     min-width: 0; background: var(--card); border: 1px solid var(--border);
+     border-top: 3px solid var(--hana-green); border-radius: 14px;
+     padding: 16px 14px 15px; display: flex; flex-direction: column; gap: 6px;
+     text-decoration: none; color: inherit; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+     cursor: pointer; transition: transform 0.12s ease;
+   }
+   .card:active { transform: scale(0.98); }
+   .card .badge {
+     font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+     color: var(--hana-dark); background: var(--hana-pale);
+     padding: 3px 8px; border-radius: 6px; width: fit-content;
+   }
+   .card .badge.live { color: var(--hana-red); background: rgba(200, 50, 50, 0.1); }
+   .card .title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-top: 2px; }
+   .card .desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+   /* 마켓 뉴스·브리핑 스트립 + 자동 롤링 티커 */
+   .brief-strip {
+     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+     padding: 13px 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+   }
+   .brief-top {
+     display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+   }
+   .brief-title {
+     display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--hana-dark);
+   }
+   .brief-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+   .brief-marquee {
+     position: relative; overflow: hidden; width: 100%;
+     padding-bottom: 4px; margin-bottom: 8px;
+     mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+   }
+   .brief-track {
+     display: flex; gap: 6px; width: max-content;
+     animation: briefTickerScroll 24s linear infinite;
+     will-change: transform;
+   }
+   .brief-marquee:hover .brief-track,
+   .brief-marquee:active .brief-track,
+   .brief-track.paused {
+     animation-play-state: paused;
+   }
+   @keyframes briefTickerScroll {
+     0% { transform: translateX(0); }
+     100% { transform: translateX(-50%); }
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .brief-track { animation: none; }
+   }
+   .brief-pill {
+     flex: 0 0 auto; background: #f8fafc; border: 1px solid var(--border);
+     border-radius: 9px; padding: 6px 9px; font-size: 11.5px; white-space: nowrap;
+     font-variant-numeric: tabular-nums;
+   }
+   .brief-pill strong { color: var(--text); font-weight: 700; margin-left: 2px; }
+   .brief-pill .chg.up { color: var(--up); font-weight: 700; }
+   .brief-pill .chg.down { color: var(--down); font-weight: 700; }
+   .brief-headline {
+     display: flex; justify-content: space-between; align-items: center; gap: 10px;
+     font-size: 12.5px; color: var(--hana-dark); text-decoration: none;
+     background: var(--hana-pale); border-radius: 10px; padding: 9px 11px; font-weight: 700;
+   }
+   .brief-headline-text {
+     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+   }
+   .brief-headline-cta { flex-shrink: 0; font-size: 12px; color: var(--hana-green); }
+
+   .archive {
+     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+     padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+     overflow: hidden;
+   }
+   .archive-head {
+     display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px;
+   }
+   .archive-head-left { display: flex; align-items: center; gap: 6px; }
+   .archive-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--hana-green); }
+   .archive-head strong { font-size: 13.5px; font-weight: 700; color: var(--text); }
+   .archive-controls { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+   select {
+     flex: 1 1 auto; min-width: 0; width: 100%; padding: 10px 11px;
+     border-radius: 10px; border: 1px solid var(--border); font-size: 13px;
+     background: #f8fafc; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+   }
+   button.open-btn {
+     flex: 0 0 auto; padding: 10px 14px; border: none; border-radius: 10px;
+     background: var(--hana-green); color: #fff; font-size: 13px; font-weight: 600;
+     cursor: pointer; white-space: nowrap;
+   }
+   button.open-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+   button.open-btn:active:not(:disabled) { background: var(--hana-dark); }
+
+   .intro-dark {
+     background: linear-gradient(135deg, var(--hana-deep) 0%, var(--hana-dark) 100%);
+     color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
+     padding: 16px; margin-top: 4px; box-shadow: 0 8px 20px rgba(9, 38, 34, 0.16);
+   }
+   .intro-dark .intro-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+   .intro-dark .intro-tag {
+     font-size: 10.5px; font-weight: 800; color: #f3e8c8;
+     background: rgba(139, 122, 78, 0.28); border: 1px solid rgba(214, 193, 138, 0.55);
+     padding: 2.5px 9px; border-radius: 999px;
+   }
+   .intro-dark strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+   .intro-dark .intro-copy { margin: 0; font-size: 12px; line-height: 1.58; color: rgba(255, 255, 255, 0.86); word-break: keep-all; }
+   .intro-dark .intro-copy strong { font-size: 12px; color: #9be7d4; }
+
+   .footer { text-align: center; margin-top: 18px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+   .footer strong { color: var(--hana-gold); }
+
+   /* 모달 공통 */
+   .modal-backdrop {
+     display: none; position: fixed; inset: 0; background: rgba(9, 38, 34, 0.55);
+     align-items: center; justify-content: center; padding: 14px; z-index: 10000;
+   }
+   .modal-backdrop.open { display: flex; }
+   .modal {
+     width: 100%; max-width: 680px; background: var(--card); border-radius: 18px;
+     padding: 18px; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto;
+     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+   }
+   .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+   .modal-title { font-size: 17px; font-weight: 800; color: var(--hana-dark); }
+   .close-x {
+     border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+     border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+   }
+   .home-back-chip {
+     border: 1px solid rgba(0, 133, 104, 0.35); background: var(--hana-pale); color: var(--hana-dark);
+     border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+   }
+
+   /* 내장 마켓레짐 스타일 */
+   .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+   .badge-sig { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+   .badge-sig.green { background: var(--green-bg); color: var(--green); }
+   .badge-sig.yellow { background: var(--yellow-bg); color: #b45309; }
+   .badge-sig.red { background: var(--red-bg); color: var(--red); }
+   .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+   @media (max-width: 520px) { .phase-bar { grid-template-columns: repeat(2, 1fr); } }
+   .phase-chip {
+     text-align: center; font-size: 11.5px; font-weight: 700; padding: 8px 6px;
+     border-radius: 10px; background: #e8eef0; color: var(--muted);
+   }
+   .phase-chip.active { background: var(--hana-green); color: #fff; }
+   .cli-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+   .cli-val { font-size: 22px; font-weight: 800; color: var(--hana-green); }
+   .cli-chg { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+   .cli-chg.up { color: var(--up); background: var(--up-bg); }
+   .cli-chg.down { color: var(--down); background: var(--down-bg); }
+   .cli-chg.flat { color: var(--muted); background: var(--flat-bg); }
+   .cycle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+   @media (max-width: 520px) { .cycle-grid { grid-template-columns: 1fr; } }
+   .cycle-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+   .cycle-item.current { border-color: var(--hana-green); background: var(--hana-pale); }
+   .pos-highlight {
+     font-size: 13px;
+     font-weight: 700;
+     line-height: 1.6;
+     color: var(--hana-dark);
+     background: var(--hana-pale);
+     border: 1.5px solid var(--hana-green);
+     border-left: 4px solid var(--hana-green);
+     border-radius: 10px;
+     padding: 12px 13px;
+     box-shadow: 0 3px 10px rgba(0, 133, 104, 0.08);
+   }
+   .strategy-row { display: grid; grid-template-columns: 108px 1fr; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px; }
+   @media (max-width: 520px) { .strategy-row { grid-template-columns: 1fr; gap: 3px; } }
+   .cta-modal-btn {
+     display: block; width: 100%; text-align: center; text-decoration: none;
+     background: var(--hana-green); color: #fff; font-weight: 700; font-size: 14px;
+     padding: 13px; border-radius: 12px;
+   }
+   .home-back-btn {
+     display: block; width: 100%; margin-top: 8px; text-align: center;
+     border: 1px solid var(--border); background: #ffffff; color: var(--hana-dark);
+     font-weight: 700; font-size: 13.5px; padding: 12px; border-radius: 12px; cursor: pointer;
+   }
+
+   /* 관리자 탭 & 폼 */
+   .tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
+   .tab-btn {
+     flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+     background: #f8fafc; font-weight: 700; font-size: 12.5px; cursor: pointer;
+   }
+   .tab-btn.active { background: var(--hana-dark); color: #fff; border-color: var(--hana-dark); }
+   .field { margin-bottom: 10px; }
+   .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+   .field input, .field select, .field textarea {
+     width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; background: #fff;
+   }
+   .field textarea { min-height: 70px; resize: vertical; }
+   .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+   .btn-sec { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+   .btn-pri { flex: 1.5; padding: 10px; border-radius: 10px; border: none; background: var(--hana-green); color: #fff; font-weight: 700; cursor: pointer; }
+   .rpt-list-item {
+     display: flex; justify-content: space-between; align-items: center; gap: 8px;
+     background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px;
+   }
+   .btn-del { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+   .report-body {
+     white-space: pre-wrap; line-height: 1.65; font-size: 13.5px; background: #f8fafc;
+     border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: var(--text);
+   }
+
+   /* 모바일 카드 뷰어 탭 */
+   .lv-tabs { display: flex; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+   .lv-tab {
+     flex: 1 1 auto; padding: 7px 10px; border-radius: 9px;
+     border: 1px solid var(--border); background: #fff; color: var(--text);
+     font-size: 12.5px; font-weight: 700; cursor: pointer;
+   }
+   .lv-tab.active {
+     background: var(--hana-green); color: #fff; border-color: var(--hana-green);
+   }
+   .lv-quote-box {
+     margin: 0 0 10px; padding: 11px 12px; background: var(--hana-pale);
+     border-left: 4px solid var(--hana-green); border-radius: 10px;
+     color: var(--hana-dark); font-weight: 700; font-size: 13px; line-height: 1.55;
+   }
+  /* ===== 마켓 뉴스·브리핑 리뉴얼 ===== */
+.brief-card {
+  background: #f0f7f4;
+  border: 1px solid #cce3d8;
+  box-shadow: 0 2px 8px rgba(0, 108, 78, 0.06);
+}
+
+.brief-head strong {
+  color: #006c4e;
+}
+
+.brief-dot {
+  background: #00916e;
+}
+
+.brief-pill {
+  background: #135d47;
+  border: 1px solid #0b3d2e;
+  color: #e9f5f0;
+  box-shadow: 0 1px 2px rgba(11, 61, 46, 0.18);
+}
+
+.brief-pill strong {
+  color: #ffffff;
+}
+
+.brief-pill .chg.up { color: #ff8a80 !important; font-weight: 700; }
+.brief-pill .chg.down { color: #7dd3fc !important; font-weight: 700; }
+.brief-pill .chg.flat { color: #cbd5e1 !important; font-weight: 600; }
+
+
+
+
+.brief-headline {
+  background: #ffffff;
+  border: 1px solid #d7e8e0;
+  border-radius: 10px;
+}
+
+.brief-headline-text {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.brief-headline-text.fade-out {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.brief-headline-text.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ========== Logic & View 활용안내 모달 ========== */
+.lv-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  backdrop-filter: blur(2px);
+}
+.lv-modal-backdrop.open {
+  display: flex;
+  animation: lvFadeIn 0.18s ease;
+}
+.lv-modal-box {
+  background: #ffffff;
+  color: #1f2937;
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  animation: lvSlideUp 0.2s ease;
+}
+.lv-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.lv-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0b4f3a;
+}
+.lv-modal-close {
+  border: none;
+  background: #f3f4f6;
+  color: #4b5563;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lv-modal-intro {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #374151;
+  margin-bottom: 12px;
+}
+.lv-modal-intro p { margin: 0 0 8px; }
+.lv-modal-intro p:last-child { margin-bottom: 0; }
+.lv-guide-item {
+  background: #f2f7f5;
+  border-left: 3px solid #007a5c;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+}
+.lv-guide-item strong {
+  display: block;
+  color: #0b4f3a;
+  margin-bottom: 3px;
+  font-size: 13.5px;
+}
+.lv-modal-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #007a5c;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@keyframes lvFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lvSlideUp {
+  from { transform: translateY(12px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+ </style>
+ <!-- OneSignal 푸시 연동 -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+   await OneSignal.init({
+      appId: "324f16e7-ebe5-4e22-b4f6-cdf5b616c74e",
+      serviceWorkerParam: { scope: "/pension-hub/" },
+      serviceWorkerPath: "pension-hub/OneSignalSDKWorker.js",
+    });
+  });
+</script>
+</head>
+<body>
+ <header class="hero">
+   <div class="hero-inner">
+     <div class="brand-row">
+       <div class="ci-group">
+         <span class="ci-badge">
+           <img src="./hana-ci.PNG" alt="하나은행 CI" onerror="this.style.display='none'; this.parentElement.textContent='H';" />
+         </span>
+         <span class="ci-text">하나은행<span class="ci-divider">|</span>퇴직연금관리부</span>
+       </div>
+       <div class="hero-right">
+        
+        <button class="admin-chip" type="button" id="pushOptInBtn">알림 받기</button>
+
+         <button class="admin-chip" type="button" id="openAdminBtn">관리자</button>
+       </div>
+     </div>
+     <h1>Logic &amp; View Hub</h1>
+    <div class="hero-bottom">
+        <p class="hero-sub">현장 상담과 고객관리를 위한 출근길 통합 대시보드</p>
+        <span class="today-pill" id="todayLabel"></span>
+      </div>
+   </div>
+ </header>
+
+ <main class="wrap">
+   <section class="grid">
+     <div class="card" id="latestLogicBtn">
+       <span class="badge live">DAILY</span>
+       <span class="title">로직앤뷰 스킬업</span>
+       <span class="desc">오늘의 현장 상담 스킬을 연마하세요.</span>
+     </div>
+
+     <a class="card" id="simulatorCard" href="./simulator.html" onclick="trackEvent('click_simulator')">
+       <span class="badge">TOOL</span>
+       <span class="title">자산배분 시뮬레이터</span>
+       <span class="desc">DC·IRP 포트폴리오 시나리오 실행</span>
+     </a>
+
+     <a class="card" href="./manual.html" onclick="trackEvent('click_manual')">
+       <span class="badge">GUIDE</span>
+       <span class="title">사후관리 매뉴얼</span>
+       <span class="desc">리밸런싱·상담 체크리스트</span>
+     </a>
+
+     <div class="card" id="openRegimeCard">
+       <span class="badge">MARKET</span>
+       <span class="title">마켓레짐</span>
+       <span class="desc">현재 시장국면 점검과 투자전략</span>
+     </div>
+   </section>
+
+   <!-- 2x2 그리드 바로 아래 마켓 뉴스·브리핑 스트립 (자동 롤링) -->
+   <section class="brief-strip" aria-label="실시간 시황 브리핑" onclick="location.href='./market.html'" style="cursor:pointer;">
+     <div class="brief-top">
+       <div class="brief-title"><span class="archive-dot"></span>마켓 뉴스·티커</div>
+       <span class="brief-meta" id="briefUpdated">샘플 롤링</span>
+     </div>
+     <div class="brief-marquee" id="briefMarquee">
+       <div class="brief-track" id="briefTrack">
+         <span class="brief-pill">KOSPI <strong>2,650.00</strong> <span class="chg up">+0.62%</span></span>
+         <span class="brief-pill">KOSDAQ <strong>745.20</strong> <span class="chg down">-0.34%</span></span>
+         <span class="brief-pill">S&amp;P500 <strong>5,980.10</strong> <span class="chg up">+0.74%</span></span>
+         <span class="brief-pill">NASDAQ <strong>19,420.50</strong> <span class="chg up">+1.10%</span></span>
+         <span class="brief-pill">USD/KRW <strong>1,385.00</strong> <span class="chg up">+0.18%</span></span>
+         <span class="brief-pill">미채10Y <strong>4.18%</strong> <span class="chg down">-0.04%p</span></span>
+         <span class="brief-pill">KOSPI <strong>2,650.00</strong> <span class="chg up">+0.62%</span></span>
+         <span class="brief-pill">KOSDAQ <strong>745.20</strong> <span class="chg down">-0.34%</span></span>
+         <span class="brief-pill">S&amp;P500 <strong>5,980.10</strong> <span class="chg up">+0.74%</span></span>
+         <span class="brief-pill">NASDAQ <strong>19,420.50</strong> <span class="chg up">+1.10%</span></span>
+         <span class="brief-pill">USD/KRW <strong>1,385.00</strong> <span class="chg up">+0.18%</span></span>
+         <span class="brief-pill">미채10Y <strong>4.18%</strong> <span class="chg down">-0.04%p</span></span>
+       </div>
+     </div>
+     <div class="brief-headline">
+  <span class="brief-headline-text" id="briefHeadlineText">[샘플] 미 국채 금리 변동성 및 연말 수급 체크포인트</span>
+</div>
+   </section>
+  
+ <section class="archive">
+     <div class="archive-head">
+       <div class="archive-head-left">
+         <span class="archive-dot"></span>
+         <strong>Logic & View 월/분기 리포트</strong>
+       </div>
+     </div>
+     <div class="archive-controls">
+       <select id="reportSelect"><option>등록된 리포트 불러오는 중...</option></select>
+       <button class="open-btn" id="openReportBtn" disabled>열기</button>
+     </div>
+   </section>
+  
+   <section class="archive">
+     <div class="archive-head">
+       <div class="archive-head-left">
+         <span class="archive-dot"></span>
+         <strong>로직앤뷰 스킬 날짜별 아카이브</strong>
+       </div>
+     </div>
+     <div class="archive-controls">
+       <select id="logicSelect"><option>목록 불러오는 중...</option></select>
+       <button class="open-btn" id="openLogicBtn">열기</button>
+     </div>
+   </section>
+
+  
+
+   <section class="intro-dark" aria-label="Logic & View 소개" role="button" tabindex="0" onclick="openGuideModal()" style="cursor:pointer;">
+     <div class="intro-head">
+       <span class="intro-tag">Logic & View 소개</span>
+       <strong>감이 아닌 Logic & View, 손님 앞에 당당해지는 기준</strong>
+     </div>
+     <p class="intro-copy">
+       누가 상담해도 같은 기준과 논리로. 필요할 때 꺼내 쓰는 <strong>Logic &amp; View</strong>가 상담 현장의 설득력과 신뢰를 높입니다.
+     </p>
+    <div style="margin-top:10px; font-size:12px; color:#8ee0c2; text-align:right;">활용안내 보기 ›</div>
+   </section>
+
+   <footer class="footer">
+     <strong>하나은행 퇴직연금관리부</strong> · Logic &amp; View Hub<br />
+     브라우저 메뉴 → '홈 화면에 추가' 시 앱처럼 바로 실행됩니다.
+   </footer>
+ </main>
+
+ <!-- 1. 내장 마켓레짐 모달 -->
+ <div class="modal-backdrop" id="regimeModal" aria-hidden="true">
+   <div class="modal">
+     <div class="modal-top">
+       <div class="modal-title">MARKET REGIME</div>
+       <button class="home-back-chip" type="button" id="closeRegimeModal">← Hub 홈</button>
+     </div>
+
+     <div class="box">
+       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+         <span style="font-size:12px;font-weight:700;color:var(--hana-green);">하우스뷰(House View)</span>
+         <span class="badge-sig yellow" id="mRegimeBadge">중립·주의</span>
+       </div>
+       <div style="font-size:20px;font-weight:800;margin-top:6px;" id="mRegimeTitle">정점통과·위축대비</div>
+       <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="mRegimeSub"></div>
+       <div class="phase-bar" id="mPhaseBar">
+         <div class="phase-chip" data-phase="경기확장기">경기확장기</div>
+         <div class="phase-chip" data-phase="정점통과·위축대비">정점통과·위축대비</div>
+         <div class="phase-chip" data-phase="금리인하·침체기">금리인하·침체기</div>
+         <div class="phase-chip" data-phase="경기회복 초입">경기회복 초입</div>
+       </div>
+       <div style="font-size:13px;line-height:1.55;color:#334155;" id="mRegimeDesc"></div>
+     </div>
+
+     <div class="box">
+       <div class="cli-head">
+         <div>
+           <div style="font-size:13.5px;font-weight:800;">OECD 한국 경기선행지수 (CLI)</div>
+           <div style="font-size:11px;color:var(--muted);">기준선 100.0 · 최근 12개월 추이</div>
+         </div>
+         <div style="display:flex;align-items:baseline;gap:8px;">
+           <span class="cli-val" id="mCliVal">100.4</span>
+           <span class="cli-chg down" id="mCliMom">전월비 -0.2pt</span>
+         </div>
+       </div>
+       <div id="mCliChart"></div>
+       <div style="font-size:11px;color:var(--muted);margin-top:6px;" id="mCliDate"></div>
+     </div>
+
+     <div class="box">
+       <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">경기사이클 4국면 &amp; 현재 위치</div>
+       <div class="cycle-grid" id="mCycleGrid"></div>
+       <div class="pos-highlight" id="mPosBox"></div>
+     </div>
+
+     <div class="box">
+       <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">국면별 퇴직연금(DC·IRP) 대응전략</div>
+       <div id="mStrategyBox"></div>
+     </div>
+
+     <a class="cta-modal-btn" id="mSimLink" href="./simulator.html">자산배분 시뮬레이터 열기 →</a>
+     <button class="home-back-btn" type="button" id="regimeBottomHomeBtn">← Hub 홈으로 돌아가기</button>
+   </div>
+ </div>
+
+ <!-- 2. 월/분기 리포트 뷰어 모달 (기존 폴백용) -->
+ <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+   <div class="modal">
+     <div class="modal-top">
+       <div class="modal-title" id="rptModalTitle">Logic &amp; View 리포트</div>
+       <button class="close-x" type="button" id="closeReportModal">닫기</button>
+     </div>
+     <div style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="rptModalMeta"></div>
+     <div class="box" style="font-size:13px;line-height:1.55;" id="rptModalSummary"></div>
+     <div class="report-body" id="rptModalBody"></div>
+     <div class="btn-row" id="rptExternalWrap" style="display:none;">
+       <a class="cta-modal-btn" id="rptExternalLink" href="#" target="_blank" rel="noopener">원본 리포트(PDF/문서) 열기 →</a>
+     </div>
+   </div>
+ </div>
+
+ <!-- 2-B. 모바일 카드 뷰어 모달 (cardData 보유 시) -->
+ <div class="modal-backdrop" id="lvCardModal" aria-hidden="true" style="z-index:10050;">
+   <div class="modal" style="max-width:540px;">
+     <div class="modal-top">
+       <div class="modal-title" id="lvCardTitle">Logic &amp; View 카드</div>
+       <button class="close-x" type="button" id="lvCardClose">닫기</button>
+     </div>
+     <div style="font-size:12px;color:var(--muted);margin-bottom:6px;" id="lvCardMeta"></div>
+     <div class="lv-tabs" id="lvCardTabs">
+       <button type="button" class="lv-tab active" data-tab="summary">요약</button>
+       <button type="button" class="lv-tab" data-tab="mp">MP</button>
+       <button type="button" class="lv-tab" data-tab="cal">일정</button>
+       <button type="button" class="lv-tab" data-tab="talk">화법</button>
+     </div>
+     <div class="box" id="lvCardBody" style="font-size:13.5px;line-height:1.6;"></div>
+     <div id="lvCardPdfWrap"></div>
+   </div>
+ </div>
+
+ <!-- 3. 관리자 모달 (PIN 1234: 마켓레짐 수정 + 월/분기 리포트 등록/삭제) -->
+ <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+   <div class="modal">
+     <div class="modal-top">
+       <div class="modal-title">관리자 · 전 직원 동기화 관리</div>
+       <button class="close-x" type="button" id="closeAdminModal">닫기</button>
+     </div>
+
+     <div id="pinStep">
+       <div class="field">
+         <label for="pinInput">관리자 PIN</label>
+         <input type="password" id="pinInput" placeholder="PIN 입력" />
+       </div>
+       <div class="btn-row">
+         <button class="btn-sec" type="button" id="cancelPinBtn">취소</button>
+         <button class="btn-pri" type="button" id="verifyPinBtn">확인</button>
+       </div>
+     </div>
+
+     <div id="adminPanel" style="display:none;">
+       <div class="tab-row">
+         <button class="tab-btn active" type="button" data-tab="regime">마켓레짐 수정</button>
+         <button class="tab-btn" type="button" data-tab="report">월/분기 리포트 등록</button>
+       </div>
+
+       <!-- 탭 A: 마켓레짐 -->
+       <form id="regimeForm">
+         <div class="field">
+           <label for="asOfInput">기준일</label>
+           <input type="date" id="asOfInput" required />
+         </div>
+         <div class="field">
+           <label for="hvPhaseSelect">L&amp;V 4국면</label>
+           <select id="hvPhaseSelect">
+             <option value="경기확장기">경기확장기</option>
+             <option value="정점통과·위축대비">정점통과·위축대비</option>
+             <option value="금리인하·침체기">금리인하·침체기</option>
+             <option value="경기회복 초입">경기회복 초입</option>
+           </select>
+         </div>
+         <div class="field">
+           <label for="hvSignalSelect">신호등</label>
+           <select id="hvSignalSelect">
+             <option value="green">green (양호·긍정)</option>
+             <option value="yellow">yellow (중립·주의)</option>
+             <option value="red">red (경계·위험)</option>
+           </select>
+         </div>
+         <div class="field">
+           <label for="hvSubInput">국면 변화 요약</label>
+           <input type="text" id="hvSubInput" />
+         </div>
+         <div class="field">
+           <label for="hvDescInput">현재 국면 설명</label>
+           <textarea id="hvDescInput"></textarea>
+         </div>
+         <div class="field">
+           <label for="posNoteInput">현재 위치 해석</label>
+           <textarea id="posNoteInput"></textarea>
+         </div>
+         <div class="field">
+           <label for="cliSeriesInput">OECD 한국 CLI 최근 12개월 (쉼표 구분)</label>
+           <input type="text" id="cliSeriesInput" />
+         </div>
+         <div class="field">
+           <label for="cliLabelsInput">월 라벨 12개 (쉼표 구분)</label>
+           <input type="text" id="cliLabelsInput" />
+         </div>
+         <div class="btn-row">
+           <button class="btn-pri" type="submit" id="saveRegimeBtn">마켓레짐 반영 저장</button>
+         </div>
+       </form>
+
+       <!-- 탭 B: 월/분기 리포트 -->
+       <div id="reportAdminPanel" style="display:none;">
+        <a href="./admin-report.html" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px;padding:10px;border-radius:10px;background:#0e3a33;color:#fff;font-size:13px;font-weight:700;text-decoration:none;">모바일 카드 리포트 간이 입력기 열기 →</a>
+         <form id="reportForm">
+           <div class="field">
+             <label for="rptTypeSelect">구분</label>
+             <select id="rptTypeSelect">
+               <option value="월간">월간</option>
+               <option value="분기">분기</option>
+             </select>
+           </div>
+           <div class="field">
+             <label for="rptPeriodInput">기준 기간 (예: 2026-12, 2026-Q4)</label>
+             <input type="text" id="rptPeriodInput" required placeholder="2026-12" />
+           </div>
+           <div class="field">
+             <label for="rptTitleInput">리포트 제목</label>
+             <input type="text" id="rptTitleInput" required placeholder="2026년 12월 Logic & View 하우스뷰 리포트" />
+           </div>
+           <div class="field">
+             <label for="rptSummaryInput">핵심 요약</label>
+             <textarea id="rptSummaryInput" placeholder="상담 포인트 2~3줄 요약"></textarea>
+           </div>
+           <div class="field">
+             <label for="rptUrlInput">원본 문서 링크 (Google Drive PDF / 웹 링크, 선택)</label>
+             <input type="url" id="rptUrlInput" placeholder="https://..." />
+           </div>
+           <div class="field">
+             <label for="rptContentInput">본문 (직접 열람용 텍스트, 선택)</label>
+             <textarea id="rptContentInput" style="min-height:110px;"></textarea>
+           </div>
+           <details id="lvCardBuilder" style="margin:12px 0;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fafcfb;">
+             <summary style="cursor:pointer;font-weight:700;color:#034d3b;">모바일 카드 뷰 상세 입력 (선택)</summary>
+             <div style="margin-top:10px;display:grid;gap:8px;">
+               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_regime" placeholder="국면 (예: 정점통과 · 위축대비)" />
+                 <input type="text" id="lv_signal" placeholder="신호등 (예: 노랑 · 중립/주의)" />
+               </div>
+               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_cli" placeholder="CLI (100.4)" />
+                 <input type="text" id="lv_cliDelta" placeholder="전월비 (-0.2pt)" />
+                 <input type="text" id="lv_asOf" placeholder="기준일 (2026.12.01)" />
+               </div>
+
+               <textarea id="lv_viewBullets" rows="3" placeholder="핵심 3줄 (줄바꿈으로 구분)"></textarea>
+
+               <div style="font-size:12px;font-weight:700;color:#034d3b;">시황국면 MP (1M / 3M / 1Y)</div>
+               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_rm1m" placeholder="1M (+0.38%)" />
+                 <input type="text" id="lv_rm3m" placeholder="3M (-1.03%)" />
+                 <input type="text" id="lv_rm1y" placeholder="1Y (-0.20%)" />
+               </div>
+               <input type="text" id="lv_rmAlloc" placeholder="자산배분 요약 (예: GIC 3년 50 · 미국10년 15 ...)" />
+
+               <div style="font-size:12px;font-weight:700;color:#034d3b;">참고 비교 (3M 기준)</div>
+               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                 <input type="text" id="lv_ha3m" placeholder="하나 MP 공격 3M (-17.81%)" />
+                 <input type="text" id="lv_da3m" placeholder="디폴트 적극 3M (-12.52%)" />
+               </div>
+
+               <textarea id="lv_calendar" rows="3" placeholder="일정 (형식: 날짜|제목|설명, 줄바꿈 구분)"></textarea>
+               <textarea id="lv_quote" rows="2" placeholder="대표 한 줄 화법"></textarea>
+               <textarea id="lv_targets" rows="3" placeholder="우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)"></textarea>
+             </div>
+           </details>
+
+           <div class="btn-row">
+             <button class="btn-pri" type="submit" id="addReportBtn">리포트 등록 및 공유</button>
+           </div>
+         </form>
+
+         <div style="margin-top:16px;">
+           <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">등록된 리포트 목록</div>
+           <div id="adminReportList"></div>
+         </div>
+       </div>
+     </div>
+   </div>
+ </div>
+
+ <script>
+   const API_URL = "https://script.google.com/macros/s/AKfycbxEoiQgWM7jfbgHoBZSS0gsuNiD3kVP5V4hspZD6PdIcCeyVtFmaHbA7BvLB_FggfgD3w/exec";
+   const ADMIN_PIN = "1234";
+   const REGIME_CACHE_KEY = "lv_hub_regime_v1";
+   const REPORTS_CACHE_KEY = "lv_hub_reports_v1";
+   const CARD_MAP_KEY = "lv_hub_card_map_v1";
+
+   const FALLBACK_BRIEFING = {
+     updated_at_kst: "2026-12-28 21:00",
+     indices: [
+       { name: "KOSPI", value: "2,650.00", change_pct: "+0.62%", direction: "up" },
+       { name: "KOSDAQ", value: "745.20", change_pct: "-0.34%", direction: "down" },
+       { name: "S&P500", value: "5,980.10", change_pct: "+0.74%", direction: "up" },
+       { name: "NASDAQ", value: "19,420.50", change_pct: "+1.10%", direction: "up" },
+       { name: "USD/KRW", value: "1,385.00", change_pct: "+0.18%", direction: "up" },
+       { name: "미채10Y", value: "4.18%", change_pct: "-0.04%p", direction: "down" }
+     ],
+     rumors_and_notes: [
+       { tag: "매크로·금리", title: "[샘플] 미 국채 금리 변동성 및 연말 수급 체크포인트" }
+     ]
+   };
+
+   function cardFallbackKey(report) {
+     return `${String(report?.type || "월간").trim()}|${String(formatPeriod(report?.period || "")).trim()}|${String(report?.title || "").trim()}`;
+   }
+
+   function loadCardMap() {
+     try { return JSON.parse(localStorage.getItem(CARD_MAP_KEY) || "{}"); }
+     catch (e) { return {}; }
+   }
+
+   function saveCardToMap(report) {
+     if (!report || !report.cardData) return;
+     const map = loadCardMap();
+     if (report.id) map[`id:${String(report.id)}`] = report.cardData;
+     const fk = cardFallbackKey(report);
+     if (fk !== "||") map[`key:${fk}`] = report.cardData;
+     localStorage.setItem(CARD_MAP_KEY, JSON.stringify(map));
+   }
+
+   function attachCachedCards(reports) {
+     const map = loadCardMap();
+     return (Array.isArray(reports) ? reports : []).map(r => {
+       if (r && r.cardData && typeof r.cardData === "object") {
+         saveCardToMap(r);
+         return r;
+       }
+       const byId = r && r.id ? map[`id:${String(r.id)}`] : null;
+       const byKey = r ? map[`key:${cardFallbackKey(r)}`] : null;
+       const cached = byId || byKey;
+       return cached ? { ...r, cardData: cached } : r;
+     });
+   }
+
+   const PHASES = ["경기확장기", "정점통과·위축대비", "금리인하·침체기", "경기회복 초입"];
+   const SIG_LABELS = { green: "양호·긍정", yellow: "중립·주의", red: "경계·위험" };
+
+   const PHASE_PRESETS = {
+     "경기확장기": {
+       signal: "green",
+       desc: "성장 모멘텀이 살아있는 국면으로 핵심 성장자산 비중을 유지하며 원리금보장·현금성으로 균형을 맞춥니다.",
+       feel: "실적·수주가 좋고 체감 온도가 따뜻한 구간",
+       body: "기업 이익과 소비가 확장세를 이어가는 구간입니다. 쏠림만 피하면 추세를 따라갈 수 있습니다.",
+       position: "100선 위에서 확장 흐름을 이어가다 속도가 둔화되는지 확인하는 단계입니다.",
+       strategy: {
+         equity: "핵심 성장·우량 글로벌/국내 주식 비중 유지 (과열 섹터는 분할 차익실현)",
+         bond: "중립 유지 · 크레딧 편중보다 우량채 중심",
+         safe: "정기예금·MMF 등 원리금보장/현금성은 리밸런싱 재원 수준으로 유지",
+         talk: "“지금은 수익을 좇기보다 계좌의 쏠림을 점검하고 적립식 루틴을 지키는 구간입니다.”"
+       }
+     },
+     "정점통과·위축대비": {
+       signal: "yellow",
+       desc: "변동성 확대에 대비해 고변동 편중을 줄이고 채권·원리금보장·현금성 방어력을 높이는 국면입니다.",
+       feel: "고점 통과 후 변동성·피로감이 커지는 구간",
+       body: "숫자는 아직 나쁘지 않지만 상승 기울기가 꺾이며 작은 뉴스에도 출렁이기 시작합니다.",
+       position: "CLI 고점 통과 이후 완만한 둔화가 나타나는 구간입니다. 계좌의 하방 쿠션을 미리 두껍게 하는 때입니다.",
+       strategy: {
+         equity: "고변동·테마 편중 축소, 배당·퀄리티·대형주 중심으로 질적 개선",
+         bond: "우량 국공채·혼합형 비중 확대 (듀레이션 과도한 장기 베팅은 절제)",
+         safe: "원리금보장·현금성 방어력 상향으로 은퇴/인출 근접 손님 심리 안정",
+         talk: "“떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 체력이 있을 때 방어선을 한 칸 올려두는 게 유리합니다.”"
+       }
+     },
+     "금리인하·침체기": {
+       signal: "red",
+       desc: "경기 둔화와 금리 인하 환경에 맞춰 우량 채권과 원리금보장·현금성 방어 비중을 확대하는 국면입니다.",
+       feel: "경기 둔화·금리 인하 압력이 뚜렷한 구간",
+       body: "체감 경기가 식으며 손님들이 불안해하지만, 다음 회복을 준비하는 바닥 다지기가 시작됩니다.",
+       position: "선행지수 둔화·하회 국면에서는 계좌 방어가 최우선입니다.",
+       strategy: {
+         equity: "보수적 하단 유지 · 우량 핵심 자산 위주, 단기 급락 시 분할매수 체크리스트 준비",
+         bond: "금리 인하 수혜가 기대되는 우량 채권·채권혼합 비중 중심",
+         safe: "원리금보장·현금성 비중 높게 유지 (단, 만기 재투자 금리 하락 리스크 안내)",
+         talk: "“지금은 계좌를 지키는 게 최우선이되, 다음 회복 국면에서 다시 올라탈 기준선을 미리 정해두겠습니다.”"
+       }
+     },
+     "경기회복 초입": {
+       signal: "green",
+       desc: "바닥 다지기 이후 회복 초입으로 핵심 우량자산 비중을 복원하면서 원리금보장·현금성을 병행하는 국면입니다.",
+       feel: "비관 끝자락에서 반등 신호가 고개 드는 구간",
+       body: "아직 뉴스는 조심스럽지만 선행지표가 바닥을 찍고 돌아서며 다음 사이클이 열립니다.",
+       position: "하락 추세 진정 후 반등 초입을 확인하는 구간입니다.",
+       strategy: {
+         equity: "원리금보장·대기성 자금 일부를 핵심 우량 주식·ETF로 단계적 복원",
+         bond: "과도한 방어 일변도에서 벗어나 균형형 채권·인컴 자산으로 조정",
+         safe: "원리금보장·현금성은 분할 편입 재원 및 단기 유동성 역할로 병행",
+         talk: "“시장이 완전히 안심된 뒤에는 이미 늦는 경우가 많습니다. 지금부터 나누어 비중을 되돌려 보겠습니다.”"
+       }
+     }
+   };
+
+   const DEFAULT_REGIME = {
+     asOfDate: "2026-12-20",
+     houseView: {
+       phase: "정점통과·위축대비",
+       signal: "yellow",
+       sub: "전월 대비: 진입 · 3개월 전: 경기확장기 → 정점통과·위축대비",
+       desc: PHASE_PRESETS["정점통과·위축대비"].desc,
+       positionNote: PHASE_PRESETS["정점통과·위축대비"].position
+     },
+     cli: {
+       labels: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+       values: [99.6, 99.8, 100.0, 100.2, 100.5, 100.7, 100.9, 100.9, 100.8, 100.7, 100.6, 100.4]
+     }
+   };
+
+   let currentRegime = structuredClone(DEFAULT_REGIME);
+   let currentReports = [];
+   let currentPin = "";
+
+   function escapeHtml(str) {
+     return String(str ?? "")
+       .replace(/&/g, "&amp;")
+       .replace(/</g, "&lt;")
+       .replace(/>/g, "&gt;")
+       .replace(/"/g, "&quot;")
+       .replace(/'/g, "&#39;");
+   }
+
+   function formatPeriod(val) {
+     const s = String(val || "").trim();
+     if (!s) return "";
+     if (/^\d{4}-\d{2}$/.test(s) || /^\d{4}-Q[1-4]$/i.test(s)) return s;
+     const d = new Date(s);
+     if (!isNaN(d.getTime())) {
+       const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+       return kst.toISOString().slice(0, 7);
+     }
+     return s;
+   }
+
+   function trackEvent(name, params = {}) {
+     if (typeof gtag === "function") gtag("event", name, params);
+   }
+
+   const now = new Date();
+   document.getElementById("todayLabel").textContent =
+     now.toLocaleDateString("ko-KR", { month: "numeric", day: "numeric", weekday: "short" });
+
+   function mergeRegime(base, incoming) {
+     if (!incoming || typeof incoming !== "object") return base;
+     return {
+       ...base,
+       ...incoming,
+       houseView: { ...base.houseView, ...(incoming.houseView || {}) },
+       cli: incoming.cli?.values?.length ? incoming.cli : base.cli
+     };
+   }
+
+   function renderCLIChart(targetId, labels, values) {
+     const wrap = document.getElementById(targetId);
+     if (!wrap || !values || values.length < 2) return;
+     const latest = values[values.length - 1];
+     const prev = values[values.length - 2];
+     const diff = latest - prev;
+
+     document.getElementById("mCliVal").textContent = latest.toFixed(1);
+     const momEl = document.getElementById("mCliMom");
+     momEl.textContent = `전월비 ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}pt`;
+     momEl.className = `cli-chg ${diff > 0 ? "up" : diff < 0 ? "down" : "flat"}`;
+
+     const W = 620, H = 155, padL = 36, padR = 14, padT = 14, padB = 26;
+     const minV = Math.min(...values, 100) - 0.3;
+     const maxV = Math.max(...values, 100) + 0.3;
+     const xStep = (W - padL - padR) / (values.length - 1);
+     const yPos = v => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+     const pts = values.map((v, i) => [padL + i * xStep, yPos(v)]);
+     const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+     const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${(H - padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(H - padB).toFixed(1)} Z`;
+     const y100 = yPos(100);
+     const xLabels = labels.map((lb, i) => (values.length > 8 && i % 2 === 1 && i !== values.length - 1) ? "" : `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#64748b">${escapeHtml(lb)}</text>`).join("");
+     const dots = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.5}" fill="${i === pts.length - 1 ? "#008568" : "#5aa996"}" stroke="#fff" stroke-width="1.5" />`).join("");
+
+     wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="auto"><defs><linearGradient id="hubCliGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#008568" stop-opacity="0.24"/><stop offset="100%" stop-color="#008568" stop-opacity="0.01"/></linearGradient></defs><line x1="${padL}" y1="${y100.toFixed(1)}" x2="${W - padR}" y2="${y100.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/><text x="${padL - 5}" y="${(y100 + 4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">100</text><path d="${areaPath}" fill="url(#hubCliGrad)"/><path d="${linePath}" fill="none" stroke="#008568" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xLabels}</svg>`;
+   }
+
+   function renderRegimeUI(state) {
+     currentRegime = state;
+     const hv = state.houseView || DEFAULT_REGIME.houseView;
+     const phase = PHASES.includes(hv.phase) ? hv.phase : "정점통과·위축대비";
+     const sig = ["green", "yellow", "red"].includes(hv.signal) ? hv.signal : "yellow";
+     const preset = PHASE_PRESETS[phase];
+     const dateStr = state.asOfDate || "-";
+
+     document.getElementById("simulatorCard").href = `./simulator.html?regime=${encodeURIComponent(phase)}`;
+     document.getElementById("mSimLink").href = `./simulator.html?regime=${encodeURIComponent(phase)}`;
+
+     document.getElementById("mRegimeTitle").textContent = phase;
+     document.getElementById("mRegimeSub").textContent = hv.sub || "";
+     document.getElementById("mRegimeDesc").textContent = hv.desc || preset.desc;
+     const badge = document.getElementById("mRegimeBadge");
+     badge.className = `badge-sig ${sig}`;
+     badge.textContent = SIG_LABELS[sig];
+
+     document.querySelectorAll("#mPhaseBar .phase-chip").forEach(el => {
+       el.classList.toggle("active", el.dataset.phase === phase);
+     });
+
+     renderCLIChart("mCliChart", state.cli?.labels || [], state.cli?.values || []);
+     document.getElementById("mCliDate").textContent = `기준일 ${dateStr}`;
+
+     document.getElementById("mCycleGrid").innerHTML = PHASES.map(p => {
+       const item = PHASE_PRESETS[p];
+       const cur = p === phase;
+       return `<div class="cycle-item ${cur ? "current" : ""}"><div style="font-size:12.5px;font-weight:800;">${escapeHtml(p)}${cur ? " · 현재" : ""}</div><div style="font-size:11px;color:var(--muted);margin:3px 0;">${escapeHtml(item.feel)}</div><div style="font-size:12px;line-height:1.45;">${escapeHtml(item.body)}</div></div>`;
+     }).join("");
+
+     const note = (hv.positionNote || "").trim() || preset.position;
+     document.getElementById("mPosBox").innerHTML = `<strong>지금 우리 위치 해석:</strong> ${escapeHtml(note)}`;
+
+     const s = preset.strategy;
+     document.getElementById("mStrategyBox").innerHTML = `
+       <div class="strategy-row"><strong>주식·성장</strong><div>${escapeHtml(s.equity)}</div></div>
+       <div class="strategy-row"><strong>채권·듀레이션</strong><div>${escapeHtml(s.bond)}</div></div>
+       <div class="strategy-row"><strong>원리금보장·현금</strong><div>${escapeHtml(s.safe)}</div></div>
+       <div class="strategy-row"><strong>상담 한 줄</strong><div>${escapeHtml(s.talk)}</div></div>
+     `;
+   }
+
+   function renderReportsUI(reports) {
+     currentReports = attachCachedCards(reports);
+     const select = document.getElementById("reportSelect");
+     const openBtn = document.getElementById("openReportBtn");
+
+     if (!currentReports.length) {
+       select.innerHTML = '<option value="">등록된 월/분기 리포트가 없습니다</option>';
+       openBtn.disabled = true;
+     } else {
+       select.innerHTML = currentReports.map(r =>
+         `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.type || "월간")}] ${escapeHtml(formatPeriod(r.period))} · ${escapeHtml(r.title || "")}</option>`
+       ).join("");
+       openBtn.disabled = false;
+     }
+
+     const adminList = document.getElementById("adminReportList");
+     if (!currentReports.length) {
+       adminList.innerHTML = '<div style="font-size:12px;color:var(--muted);">등록된 리포트가 없습니다.</div>';
+     } else {
+       adminList.innerHTML = currentReports.map(r =>
+         `<div class="rpt-list-item"><div><strong>[${escapeHtml(r.type || "월간")}] ${escapeHtml(formatPeriod(r.period))}</strong> ${escapeHtml(r.title || "")}</div><button class="btn-del" type="button" data-del-id="${escapeHtml(r.id)}">삭제</button></div>`
+       ).join("");
+       adminList.querySelectorAll("[data-del-id]").forEach(btn => {
+         btn.addEventListener("click", async () => {
+           if (!confirm("이 리포트를 삭제할까요?")) return;
+           const targetId = String(btn.dataset.delId);
+           const prevReports = [...currentReports];
+           const nextReports = currentReports.filter(r => String(r.id) !== targetId);
+
+           localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
+           renderReportsUI(nextReports);
+
+           try {
+             await postApi({ pin: currentPin, action: "deleteReport", id: targetId });
+           } catch (err) {
+             currentReports = prevReports;
+             localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(prevReports));
+             renderReportsUI(prevReports);
+             alert(`삭제 동기화 실패 (${err.message})`);
+           }
+         });
+       });
+     }
+   }
+
+   async function postApi(payload) {
+     if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+       throw new Error("API_URL 미설정");
+     }
+     await fetch(API_URL, {
+       method: "POST",
+       mode: "no-cors",
+       headers: { "Content-Type": "text/plain;charset=utf-8" },
+       body: JSON.stringify(payload)
+     });
+     await new Promise(r => setTimeout(r, 800));
+     if (typeof syncAllFromServer === "function") {
+       await syncAllFromServer();
+     }
+     return { ok: true, mode: "no-cors" };
+   }
+
+   async function syncAllFromServer() {
+     let regime = structuredClone(DEFAULT_REGIME);
+     let reports = [];
+     try {
+       const cachedR = localStorage.getItem(REGIME_CACHE_KEY);
+       if (cachedR) regime = mergeRegime(regime, JSON.parse(cachedR));
+       const cachedP = localStorage.getItem(REPORTS_CACHE_KEY);
+       if (cachedP) reports = JSON.parse(cachedP);
+     } catch (e) {}
+
+     renderRegimeUI(regime);
+     renderReportsUI(reports);
+
+     if (!API_URL || API_URL.includes("YOUR_DEPLOY_ID")) {
+       return;
+     }
+
+     try {
+       const res = await fetch(`${API_URL}?action=all&t=${Date.now()}`, { cache: "no-store" });
+       const data = await res.json();
+       if (data && data.ok) {
+         if (data.regime && data.regime.houseView) {
+           regime = mergeRegime(DEFAULT_REGIME, data.regime);
+           localStorage.setItem(REGIME_CACHE_KEY, JSON.stringify(regime));
+           renderRegimeUI(regime);
+         }
+         if (Array.isArray(data.reports)) {
+           reports = data.reports;
+           reports = attachCachedCards(reports);
+           localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(reports));
+           renderReportsUI(reports);
+         }
+       }
+     } catch (e) {}
+   }
+function decodeEntities(str = "") {
+  const txt = document.createElement("textarea");
+  txt.innerHTML = String(str);
+  return txt.value;
+}
+   async function loadLogicArchive() {
+     const select = document.getElementById("logicSelect");
+     const openBtn = document.getElementById("openLogicBtn");
+     const latestCard = document.getElementById("latestLogicBtn");
+     try {
+       const res = await fetch("./logic-view/index.json", { cache: "no-store" });
+       if (!res.ok) throw new Error("index.json 없음");
+       const list = await res.json();
+       if (!Array.isArray(list) || list.length === 0) {
+         select.innerHTML = '<option value="">등록된 자료 없음</option>';
+         openBtn.disabled = true;
+         return;
+       }
+      select.innerHTML = list.map(item => {
+  const cleanTitle = escapeHtml(decodeEntities(item.title || ""));
+  const cleanDate = escapeHtml(decodeEntities(item.date || ""));
+  const cleanFile = escapeHtml(item.file || "");
+  return `<option value="./logic-view/${cleanFile}">${cleanDate} · ${cleanTitle}</option>`;
+}).join("");
+       openBtn.onclick = () => {
+         if (!select.value) return;
+         trackEvent("open_logic_view_archive", { file: select.value });
+         location.href = select.value;
+       };
+       latestCard.onclick = () => {
+         const target = `./logic-view/${list[0].file}`;
+         trackEvent("open_logic_view_latest", { file: target });
+         location.href = target;
+       };
+     } catch (e) {
+       select.innerHTML = '<option value="">아직 등록된 자료가 없습니다</option>';
+       openBtn.disabled = true;
+       latestCard.onclick = () => alert("로직앤뷰 스킬업 첫 HTML 파일이 등록되면 자동으로 열립니다.");
+     }
+   }
+
+   function renderBriefingStripData(d, isFallback = false) {
+     const metaEl = document.getElementById("briefUpdated");
+     metaEl.textContent = isFallback
+       ? `샘플 롤링 · ${d.updated_at_kst || ""}`
+       : `${d.updated_at_kst || ""} KST`;
+
+     const mainItems = (d.indices || []).slice(0, 6);
+  const extraItems = (d.extra_indices || [])
+    .filter((x) => x && (x.name === "SOXX" || x.name === "VIX"))
+    .slice(0, 2);
+  const items = [...mainItems, ...extraItems].slice(0, 8);
+     if (items.length) {
+       const pillsHtml = items.map(x => {
+         const cls = x.direction === "up" ? "up" : x.direction === "down" ? "down" : "";
+         return `<span class="brief-pill">${escapeHtml(x.name)} <strong>${escapeHtml(x.value || "")}</strong> <span class="chg ${cls}">${escapeHtml(x.change_pct || "")}</span></span>`;
+       }).join("");
+       const track = document.getElementById("briefTrack");
+       track.innerHTML = pillsHtml + pillsHtml;
+       const duration = Math.max(16, items.length * 4);
+       track.style.animationDuration = `${duration}s`;
+     }
+
+     const newsList = (d.rumors_and_notes || []).filter(n => n && n.title);
+  const headlineEl = document.getElementById("briefHeadlineText");
+  if (headlineEl && newsList.length > 0) {
+    if (window._briefNewsTimer) {
+      clearInterval(window._briefNewsTimer);
+      window._briefNewsTimer = null;
+    }
+
+    let newsIdx = 0;
+    const renderHeadline = () => {
+      const item = newsList[newsIdx];
+      headlineEl.textContent = `[${item.tag || "시황"}] ${item.title}`;
+    };
+
+    renderHeadline();
+    headlineEl.classList.remove("fade-out");
+    headlineEl.classList.add("fade-in");
+
+    if (newsList.length > 1) {
+      window._briefNewsTimer = setInterval(() => {
+        headlineEl.classList.remove("fade-in");
+        headlineEl.classList.add("fade-out");
+
+        setTimeout(() => {
+          newsIdx = (newsIdx + 1) % newsList.length;
+          renderHeadline();
+          headlineEl.classList.remove("fade-out");
+          headlineEl.classList.add("fade-in");
+        }, 350);
+      }, 4000);
+    }
+  }
+   }
+
+   async function loadBriefingStrip() {
+     renderBriefingStripData(FALLBACK_BRIEFING, true);
+     try {
+       const res = await fetch(`./data/briefing.json?t=${Date.now()}`, { cache: "no-store" });
+       if (!res.ok) return;
+       const d = await res.json();
+       if (d && (d.indices?.length || d.extra_indices?.length || d.rumors_and_notes?.length)) {
+
+         renderBriefingStripData(d, false);
+       }
+     } catch (e) {}
+   }
+
+   const briefMarquee = document.getElementById("briefMarquee");
+   const briefTrack = document.getElementById("briefTrack");
+   if (briefMarquee && briefTrack) {
+     briefMarquee.addEventListener("touchstart", () => briefTrack.classList.add("paused"), { passive: true });
+     briefMarquee.addEventListener("touchend", () => briefTrack.classList.remove("paused"));
+     briefMarquee.addEventListener("touchcancel", () => briefTrack.classList.remove("paused"));
+   }
+
+   const regimeModal = document.getElementById("regimeModal");
+   const reportModal = document.getElementById("reportModal");
+   const lvCardModal = document.getElementById("lvCardModal");
+   const adminModal = document.getElementById("adminModal");
+
+   function closeRegimeToHome() {
+     regimeModal.classList.remove("open");
+   }
+
+   document.getElementById("openRegimeCard").addEventListener("click", () => {
+     trackEvent("open_regime_modal");
+     regimeModal.classList.add("open");
+   });
+   document.getElementById("closeRegimeModal").addEventListener("click", closeRegimeToHome);
+   document.getElementById("regimeBottomHomeBtn").addEventListener("click", closeRegimeToHome);
+   regimeModal.addEventListener("click", (e) => {
+     if (e.target === regimeModal) closeRegimeToHome();
+   });
+
+   function openReportCardViewer(report) {
+     const cd = report && report.cardData;
+     const titleEl = document.getElementById("lvCardTitle");
+     const metaEl = document.getElementById("lvCardMeta");
+     const bodyEl = document.getElementById("lvCardBody");
+     const pdfWrap = document.getElementById("lvCardPdfWrap");
+
+     titleEl.textContent = report.title || `${formatPeriod(report.period)} 리포트`;
+     metaEl.textContent = `[${report.type || "월간"}] 기준: ${formatPeriod(report.period) || "-"} · 기준일 ${cd.asOf || "-"}`;
+
+     pdfWrap.innerHTML = report.url
+       ? `<a class="cta-modal-btn" href="${escapeHtml(report.url)}" target="_blank" rel="noopener">원본 리포트(PDF/문서) 열기 →</a>`
+       : "";
+
+     const renderTab = (tab) => {
+       document.querySelectorAll("#lvCardTabs .lv-tab").forEach((b) => {
+         b.classList.toggle("active", b.dataset.tab === tab);
+       });
+
+       if (tab === "summary") {
+         const bullets = (cd.viewBullets || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+         bodyEl.innerHTML = `
+           <div style="margin-bottom:6px;"><strong>국면:</strong> ${escapeHtml(cd.regime || "-")} · <strong>신호:</strong> ${escapeHtml(cd.signal || "-")}</div>
+           <div style="margin-bottom:8px;color:var(--muted);"><strong>CLI:</strong> ${escapeHtml(cd.cli || "-")} (${escapeHtml(cd.cliDelta || "")})</div>
+           ${bullets ? `<ul style="padding-left:18px;margin:0;">${bullets}</ul>` : `<div>${escapeHtml(report.summary || "요약 없음")}</div>`}
+         `;
+       } else if (tab === "mp") {
+         const rm = cd.mp?.regime || {};
+         bodyEl.innerHTML = `
+           <div style="margin-bottom:8px;"><strong>시황국면 MP</strong><br>1M ${escapeHtml(rm.m1 || "-")} · 3M ${escapeHtml(rm.m3 || "-")} · 1Y ${escapeHtml(rm.y1 || "-")}</div>
+           <div style="margin-bottom:8px;color:#334155;">${escapeHtml(rm.alloc || "자산배분 요약 미입력")}</div>
+           <div style="font-size:12.5px;color:var(--muted);">참고 비교(3M): 하나공격 ${escapeHtml(cd.mp?.hanaAgg?.m3 || "-")} / 디폴트적극 ${escapeHtml(cd.mp?.defaultAgg?.m3 || "-")}</div>
+         `;
+       } else if (tab === "cal") {
+         const rows = (cd.calendar || []).map((c) =>
+           `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${escapeHtml(c.date || "")}</strong> · <strong>${escapeHtml(c.title || "")}</strong><br><span style="color:var(--muted);font-size:12.5px;">${escapeHtml(c.desc || "")}</span></div>`
+         ).join("");
+         bodyEl.innerHTML = rows || "등록된 주요 일정이 없습니다.";
+       } else {
+         const tgts = (cd.targets || []).map((t) =>
+           `<div style="padding:6px 0;border-bottom:1px dashed var(--border);"><strong>${escapeHtml(t.who || "")}</strong><div style="color:#334155;font-size:12.5px;">${escapeHtml(t.ment || "")}</div></div>`
+         ).join("");
+         bodyEl.innerHTML = `
+           ${cd.quote ? `<blockquote class="lv-quote-box">${escapeHtml(cd.quote)}</blockquote>` : ""}
+           ${tgts || "등록된 우선 연락 대상이 없습니다."}
+         `;
+       }
+     };
+
+     document.querySelectorAll("#lvCardTabs .lv-tab").forEach((btn) => {
+       btn.onclick = () => renderTab(btn.dataset.tab);
+     });
+
+     renderTab("summary");
+     lvCardModal.classList.add("open");
+   }
+
+   document.getElementById("lvCardClose").addEventListener("click", () => lvCardModal.classList.remove("open"));
+   lvCardModal.addEventListener("click", (e) => {
+     if (e.target === lvCardModal) lvCardModal.classList.remove("open");
+   });
+
+   document.getElementById("openReportBtn").addEventListener("click", () => {
+     const id = document.getElementById("reportSelect").value;
+     const r = currentReports.find(x => String(x.id) === String(id));
+     if (!r) return;
+     trackEvent("open_report_modal", { id: r.id });
+     if (r.url && /\.html?(\?|#|$)/i.test(r.url)) {
+       window.open(r.url, "_blank", "noopener");
+       return;
+     }
+    
+     if (r.cardData && typeof r.cardData === "object") {
+       openReportCardViewer(r);
+       return;
+     }
+
+     document.getElementById("rptModalTitle").textContent = r.title || "Logic & View 리포트";
+     document.getElementById("rptModalMeta").textContent = `[${r.type || "월간"}] 기준: ${formatPeriod(r.period) || "-"}`;
+     document.getElementById("rptModalSummary").textContent = r.summary || "요약 없음";
+     document.getElementById("rptModalBody").textContent = r.content || "본문 텍스트가 없습니다. 아래 원본 링크를 확인해 주세요.";
+     const extWrap = document.getElementById("rptExternalWrap");
+     const extLink = document.getElementById("rptExternalLink");
+     if (r.url) {
+       extLink.href = r.url;
+       extWrap.style.display = "block";
+     } else {
+       extWrap.style.display = "none";
+     }
+     reportModal.classList.add("open");
+   });
+   document.getElementById("closeReportModal").addEventListener("click", () => reportModal.classList.remove("open"));
+   reportModal.addEventListener("click", (e) => {
+     if (e.target === reportModal) reportModal.classList.remove("open");
+   });
+
+   document.getElementById("openAdminBtn").addEventListener("click", () => {
+     document.getElementById("pinStep").style.display = "block";
+     document.getElementById("adminPanel").style.display = "none";
+     document.getElementById("pinInput").value = "";
+     adminModal.classList.add("open");
+   });
+   document.getElementById("cancelPinBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+   document.getElementById("closeAdminModal").addEventListener("click", () => adminModal.classList.remove("open"));
+
+   document.getElementById("verifyPinBtn").addEventListener("click", () => {
+     if (document.getElementById("pinInput").value !== ADMIN_PIN) {
+       alert("PIN이 일치하지 않습니다.");
+       return;
+     }
+     currentPin = ADMIN_PIN;
+     const hv = currentRegime.houseView || DEFAULT_REGIME.houseView;
+     document.getElementById("asOfInput").value = currentRegime.asOfDate || "";
+     document.getElementById("hvPhaseSelect").value = hv.phase;
+     document.getElementById("hvSignalSelect").value = hv.signal;
+     document.getElementById("hvSubInput").value = hv.sub || "";
+     document.getElementById("hvDescInput").value = hv.desc || "";
+     document.getElementById("posNoteInput").value = hv.positionNote || "";
+     document.getElementById("cliSeriesInput").value = (currentRegime.cli?.values || []).join(", ");
+     document.getElementById("cliLabelsInput").value = (currentRegime.cli?.labels || []).join(", ");
+
+     document.getElementById("pinStep").style.display = "none";
+     document.getElementById("adminPanel").style.display = "block";
+   });
+
+   document.querySelectorAll("#adminPanel .tab-btn").forEach(btn => {
+     btn.addEventListener("click", () => {
+       document.querySelectorAll("#adminPanel .tab-btn").forEach(b => b.classList.remove("active"));
+       btn.classList.add("active");
+       const isRegime = btn.dataset.tab === "regime";
+       document.getElementById("regimeForm").style.display = isRegime ? "block" : "none";
+       document.getElementById("reportAdminPanel").style.display = isRegime ? "none" : "block";
+     });
+   });
+
+   document.getElementById("regimeForm").addEventListener("submit", async (e) => {
+     e.preventDefault();
+     const rawVals = document.getElementById("cliSeriesInput").value.split(",").map(s => Number(s.trim())).filter(n => !Number.isNaN(n));
+     const rawLabs = document.getElementById("cliLabelsInput").value.split(",").map(s => s.trim()).filter(Boolean);
+     const nextRegime = {
+       asOfDate: document.getElementById("asOfInput").value,
+       houseView: {
+         phase: document.getElementById("hvPhaseSelect").value,
+         signal: document.getElementById("hvSignalSelect").value,
+         sub: document.getElementById("hvSubInput").value.trim(),
+         desc: document.getElementById("hvDescInput").value.trim(),
+         positionNote: document.getElementById("posNoteInput").value.trim()
+       },
+       cli: rawVals.length >= 2
+         ? { values: rawVals, labels: rawLabs.length === rawVals.length ? rawLabs : rawVals.map((_, i) => `${i + 1}월`) }
+         : currentRegime.cli
+     };
+
+     localStorage.setItem(REGIME_CACHE_KEY, JSON.stringify(nextRegime));
+     renderRegimeUI(nextRegime);
+
+     try {
+       await postApi({ pin: currentPin, action: "saveRegime", state: nextRegime });
+       alert("마켓레짐이 공용 시트에 반영되었습니다.");
+       adminModal.classList.remove("open");
+     } catch (err) {
+       alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
+     }
+   });
+
+   function buildReportCardDataFromForm() {
+     const val = (id) => (document.getElementById(id)?.value || "").trim();
+     const lines = (id) => val(id).split("\n").map((s) => s.trim()).filter(Boolean);
+
+     const regime = val("lv_regime");
+     const signal = val("lv_signal");
+     const cli = val("lv_cli");
+     const cliDelta = val("lv_cliDelta");
+     const asOf = val("lv_asOf");
+     const viewBullets = lines("lv_viewBullets");
+     const rm1m = val("lv_rm1m");
+     const rm3m = val("lv_rm3m");
+     const rm1y = val("lv_rm1y");
+     const rmAlloc = val("lv_rmAlloc");
+     const ha3m = val("lv_ha3m");
+     const da3m = val("lv_da3m");
+     const quote = val("lv_quote");
+
+     const calendar = lines("lv_calendar").map((row) => {
+       const [date, title, desc] = row.split("|").map((s) => (s || "").trim());
+       return { date, title, desc };
+     });
+
+     const targets = lines("lv_targets").map((row) => {
+       const [who, ment] = row.split("|").map((s) => (s || "").trim());
+       return { who, ment };
+     });
+
+     const hasAny =
+       regime || signal || cli || cliDelta || asOf || viewBullets.length ||
+       rm1m || rm3m || rm1y || rmAlloc || ha3m || da3m ||
+       calendar.length || quote || targets.length;
+
+     if (!hasAny) return null;
+
+     return {
+       asOf,
+       regime,
+       signal,
+       cli,
+       cliDelta,
+       viewBullets,
+       mp: {
+         regime: { m1: rm1m, m3: rm3m, y1: rm1y, alloc: rmAlloc },
+         hanaAgg: { m3: ha3m },
+         defaultAgg: { m3: da3m }
+       },
+       calendar,
+       quote,
+       targets
+     };
+   }
+
+   document.getElementById("reportForm").addEventListener("submit", async (e) => {
+     e.preventDefault();
+     const report = {
+       id: "RPT_" + Date.now(),
+       type: document.getElementById("rptTypeSelect").value,
+       period: document.getElementById("rptPeriodInput").value.trim(),
+       title: document.getElementById("rptTitleInput").value.trim(),
+       summary: document.getElementById("rptSummaryInput").value.trim(),
+       url: document.getElementById("rptUrlInput").value.trim(),
+       content: document.getElementById("rptContentInput").value.trim(),
+       cardData: buildReportCardDataFromForm()
+     };
+     saveCardToMap(report);
+     const nextReports = [report, ...currentReports];
+     localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
+     renderReportsUI(nextReports);
+
+     try {
+       await postApi({ pin: currentPin, action: "addReport", report });
+       document.getElementById("reportForm").reset();
+       await syncAllFromServer();
+       alert("월/분기 리포트가 등록되어 전 직원에게 공유됩니다.");
+     } catch (err) {
+       alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
+     }
+   });
+
+   loadLogicArchive();
+   loadBriefingStrip();
+   syncAllFromServer();
+ </script>
+ <div id="lvGuideModal" class="lv-modal-backdrop" onclick="closeGuideModal(event)" aria-hidden="true">
+  <div class="lv-modal-box" onclick="event.stopPropagation()">
+    <div class="lv-modal-head">
+      <h3 class="lv-modal-title">Logic &amp; View Hub 활용안내</h3>
+      <button type="button" class="lv-modal-close" onclick="closeGuideModal()" aria-label="닫기">&times;</button>
+    </div>
+
+    <div class="lv-modal-intro">
+      <p>상담 현장에서 누구나 같은 기준과 논리로 설명할 수 있도록 구성한 모바일 허브입니다.</p>
+      <p>현장 직원 누구나 30분 내외로 일관된 고품질 상담을 완결할 수 있도록 <strong>‘문진-진단-처방-사후관리’</strong> 4단계 상담 프로세스를 표준화하는 것을 돕습니다.</p>
+    </div>
+
+    <div class="lv-guide-item">
+      <strong>1. 문진 (로직앤뷰 스킬업)</strong>
+      손님 응대 시 손님 설득의 근거가 되는 나만의 logic을 향상시키는 공간입니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>2. 진단-처방 (자산배분 시뮬레이터)</strong>
+      Logic &amp; View 기반 원인을 분석하고 손님께 맞춤형 포트폴리오를 제시합니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>3. 사후관리 (사후관리 매뉴얼)</strong>
+      일회성 상담을 넘어 장기 자산관리 루틴을 정착하는 데 도움을 주는 Tool입니다.
+    </div>
+    <div class="lv-guide-item">
+      <strong>4. Logic &amp; View</strong>
+      현장 및 손님관리 채널의 컨트롤타워 역할로 시장·국면별 자산관리 전략과 손님관리 처방을 통해 일관된 상담 체계를 확립합니다.
+    </div>
+
+    <button type="button" class="lv-modal-btn" onclick="closeGuideModal()">확인</button>
+  </div>
+</div>
+
+<script>
+  function openGuideModal() {
+    const modal = document.getElementById('lvGuideModal');
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGuideModal(e) {
+    const modal = document.getElementById('lvGuideModal');
+    if (!modal) return;
+    if (!e || e.target === modal || e.currentTarget.classList.contains('lv-modal-close') || e.currentTarget.classList.contains('lv-modal-btn')) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeGuideModal();
+  });
+</script>
+ <script>
+  const goTarget = new URLSearchParams(window.location.search).get("go");
+  if (goTarget) {
+    window.location.replace("./" + goTarget);
+  }
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+   // 알림 클릭 시 지정된 Launch URL로 강제 이동
+    OneSignal.Notifications.addEventListener("click", (event) => {
+      const url = event.notification && event.notification.launchURL;
+      if (url && window.location.href !== url) {
+        window.location.href = url;
+      }
+    });
+    const btn = document.getElementById("pushOptInBtn");
+    if (!btn) return;
+
+    function updatePushBtn() {
+      const subscribed = OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn;
+      if (subscribed) {
+        btn.textContent = "알림 켜짐";
+        btn.style.opacity = "0.75";
+      } else {
+        btn.textContent = "알림 받기";
+        btn.style.opacity = "1";
+      }
+    }
+
+    updatePushBtn();
+
+    if (OneSignal.User && OneSignal.User.PushSubscription) {
+      OneSignal.User.PushSubscription.addEventListener("change", updatePushBtn);
+    }
+
+    btn.addEventListener("click", async () => {
+      try {
+        await OneSignal.Notifications.requestPermission();
+        updatePushBtn();
+      } catch (e) {
+        alert("알림 설정 중 오류가 발생했습니다. 브라우저 설정에서 알림 권한을 확인해 주세요.");
+      }
+    });
+  });
+</script>
+</body>
+</html>
