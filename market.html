@@ -340,7 +340,7 @@
     </p>
   </main>
 
-  <script>
+ <script>
     const FALLBACK_DATA = {
       updatedAt: "업데이트 확인 중",
       line1: "data/market-comment.json 파일을 불러오지 못했습니다.",
@@ -348,44 +348,43 @@
       line3: "추격 매도보다 자산배분 원칙과 적립식(DCA) 분할 매수를 유지하세요."
     };
 
-    async function loadMarketComment() {
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderSummaryCards(data) {
       const updatedEl = document.getElementById("updatedAt");
       const summaryStack = document.getElementById("summaryStack");
+      if (!updatedEl || !summaryStack) return;
 
+      updatedEl.textContent = data.updatedAt || FALLBACK_DATA.updatedAt;
+      const comments = [
+        { label: "1줄 · 시장 핵심", badgeClass: "", text: data.line1 },
+        { label: "2줄 · 심리·이슈", badgeClass: "issue", text: data.line2 },
+        { label: "3줄 · 응대·액션", badgeClass: "action", text: data.line3 }
+      ];
+
+      summaryStack.innerHTML = comments.map(c => `
+        <div class="summary-item">
+          <span class="summary-badge ${c.badgeClass}">${escapeHtml(c.label)}</span>
+          <p class="summary-text">${escapeHtml(c.text || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    async function loadMarketComment() {
       try {
-        const res = await fetch(`./data/market-comment.json?t=${Date.now()}`);
+        const res = await fetch(`./data/market-comment.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("JSON load failed");
         const data = await res.json();
-
-        updatedEl.textContent = data.updatedAt || FALLBACK_DATA.updatedAt;
-        const comments = [
-          { label: "1줄 · 시장 핵심", badgeClass: "", text: data.line1 },
-          { label: "2줄 · 심리·이슈", badgeClass: "issue", text: data.line2 },
-          { label: "3줄 · 응대·액션", badgeClass: "action", text: data.line3 }
-        ];
-
-        summaryStack.innerHTML = comments.map(c => `
-          <div class="summary-item">
-            <span class="summary-badge ${c.badgeClass}">${c.label}</span>
-            <p class="summary-text">${c.text}</p>
-          </div>
-        `).join("");
+        renderSummaryCards({ ...FALLBACK_DATA, ...data });
       } catch (e) {
-        updatedEl.textContent = FALLBACK_DATA.updatedAt;
-        summaryStack.innerHTML = `
-          <div class="summary-item">
-            <span class="summary-badge">1줄 · 시장 핵심</span>
-            <p class="summary-text">${FALLBACK_DATA.line1}</p>
-          </div>
-          <div class="summary-item">
-            <span class="summary-badge issue">2줄 · 심리·이슈</span>
-            <p class="summary-text">${FALLBACK_DATA.line2}</p>
-          </div>
-          <div class="summary-item">
-            <span class="summary-badge action">3줄 · 응대·액션</span>
-            <p class="summary-text">${FALLBACK_DATA.line3}</p>
-          </div>
-        `;
+        renderSummaryCards(FALLBACK_DATA);
       }
     }
 
