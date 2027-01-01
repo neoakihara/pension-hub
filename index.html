@@ -1658,6 +1658,85 @@ if (goTarget && /^[a-zA-Z0-9._/-]+\.html$/.test(goTarget) && !goTarget.includes(
       }
     });
   });
+  (() => {
+  const adminPanel = document.getElementById('adminPanel');
+  if (!adminPanel) return;
+
+  const tabButtons = Array.from(adminPanel.querySelectorAll('.tab-btn'));
+  const panels = {
+    regime: document.getElementById('regimeForm'),
+    report: document.getElementById('reportAdminPanel'),
+    comment: document.getElementById('commentAdminPanel')
+  };
+
+  function switchAdminTab(tabName) {
+    const validTab = panels[tabName] ? tabName : 'regime';
+
+    tabButtons.forEach((btn) => {
+      const isActive = btn.dataset.tab === validTab;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    Object.entries(panels).forEach(([key, el]) => {
+      if (!el) return;
+      el.style.display = key === validTab ? 'block' : 'none';
+    });
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchAdminTab(btn.dataset.tab);
+    });
+  });
+
+  const commentForm = document.getElementById('commentForm');
+  const previewEl = document.getElementById('commentJsonPreview');
+  const copyBtn = document.getElementById('copyCommentJsonBtn');
+
+  if (commentForm && previewEl) {
+    commentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        updatedAt: (document.getElementById('cmtAsOfInput')?.value || '').trim(),
+        line1: (document.getElementById('cmtLine1Input')?.value || '').trim(),
+        line2: (document.getElementById('cmtLine2Input')?.value || '').trim(),
+        line3: (document.getElementById('cmtLine3Input')?.value || '').trim()
+      };
+
+      const jsonText = JSON.stringify(payload, null, 2);
+      previewEl.value = jsonText;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonText);
+        } else {
+          previewEl.focus();
+          previewEl.select();
+          document.execCommand('copy');
+        }
+
+        if (copyBtn) {
+          const prevText = copyBtn.textContent;
+          copyBtn.textContent = '복사 완료 (market-comment.json)';
+          setTimeout(() => {
+            copyBtn.textContent = prevText;
+          }, 1800);
+        }
+      } catch (_) {
+        previewEl.focus();
+        previewEl.select();
+      }
+    });
+  }
+
+  // 기존 코드가 탭을 덮어쓰는 경우를 대비해 초기 1회만 기본 탭 고정
+  if (!adminPanel.dataset.tabInitialized) {
+    adminPanel.dataset.tabInitialized = '1';
+    switchAdminTab('regime');
+  }
+})();
 </script>
 </body>
 </html>
