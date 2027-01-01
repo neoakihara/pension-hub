@@ -45,7 +45,7 @@
      --down-bg: #eaf2ff;
      --flat-bg: #eef1f4;
    }
-   * { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
    html, body {
      margin: 0;
      width: 100%;
@@ -100,6 +100,28 @@
      font-size: 11px; font-weight: 700; color: #ffffff;
      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
      padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+   }
+  .admin-icon-btn {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     width: 28px;
+     height: 28px;
+     padding: 0;
+     color: #ffffff;
+     background: rgba(255, 255, 255, 0.16);
+     border: 1px solid rgba(255, 255, 255, 0.32);
+     border-radius: 999px;
+     cursor: pointer;
+     flex-shrink: 0;
+   }
+   .admin-icon-btn:active {
+     background: rgba(255, 255, 255, 0.28);
+   }
+   .admin-icon-btn svg {
+     width: 15px;
+     height: 15px;
+     display: block;
    }
    .hero h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
    .hero-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.84); }
