@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logic &amp; View 관리자 간이 입력기</title>
+  <style>
+    :root {
+      --primary: #007a5e;
+      --dark: #034d3b;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --line: #dce5e2;
+      --text: #14201c;
+      --muted: #5d6b66;
+      --badge-bg: #e7f3ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar h1 { margin: 0; font-size: 16px; }
+    .topbar .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: #10b981; color: #052e24; }
+    .btn-light { background: #fff; color: var(--dark); }
+    .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 14.5px; color: var(--dark); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fafcfb;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .mp-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+
+      background: #fafcfb;
+    }
+    .mp-box b { display: block; font-size: 12.5px; margin-bottom: 6px; color: var(--dark); }
+    .status { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 6px; }
+    .preview-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Logic &amp; View 관리자 간이 입력기 (2단계 반자동)</h1>
+      <div style="font-size:11.5px;opacity:.85;">값 입력 → 미리보기 확인 → HTML/JSON 다운로드 후 GitHub 반영</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="dlHtmlBtn">완성 HTML 다운로드</button>
+      <button type="button" class="btn-light" id="dlJsonBtn">JSON 다운로드</button>
+      <button type="button" class="btn-outline" id="copyHtmlBtn">HTML 복사</button>
+      <button type="button" class="btn-outline" id="resetBtn">2026-12 기본값 복원</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div>
+      <section class="panel">
+        <h2>1. 기본 정보 · VIEW</h2>
+        <div class="grid2">
+          <div><label>호수 (파일명 기준)</label><input id="issue" /></div>
+          <div><label>기준일</label><input id="asOf" /></div>
+        </div>
+        <div class="grid2">
+          <div><label>하우스뷰 국면</label><input id="regime" /></div>
+          <div><label>시장 신호등</label><input id="signal" /></div>
+        </div>
+        <div class="grid3">
+          <div><label>한국 CLI</label><input id="cli" /></div>
+          <div><label>전월 대비</label><input id="cliDelta" /></div>
+          <div><label>구분 배지</label><input id="classification" /></div>
+        </div>
+        <label>이달의 한 줄 결론</label>
+        <textarea id="headline"></textarea>
+        <label>핵심 3줄 (줄바꿈 구분)</label>
+        <textarea id="viewBullets"></textarea>
+        <label>드라이브 원본 PDF URL</label>
+        <input id="pdfUrl" />
+      </section>
+
+      <section class="panel">
+        <h2>2. MP 3종 성과 (1M / 3M / 1Y)</h2>
+        <div class="mp-box">
+          <b>★ 시황국면 MP (현 국면)</b>
+          <div class="grid3">
+            <input id="rm1m" placeholder="1M" />
+            <input id="rm3m" placeholder="3M" />
+            <input id="rm1y" placeholder="1Y" />
+          </div>
+          <input id="rmAlloc" placeholder="자산배분 요약" />
+          <input id="rmNote" placeholder="모델 주석" />
+        </div>
+        <div class="mp-box">
+          <b>하나 MP 공격투자형 (1)</b>
+          <div class="grid3">
+            <input id="ha1m" placeholder="1M" />
+            <input id="ha3m" placeholder="3M" />
+            <input id="ha1y" placeholder="1Y" />
+          </div>
+        </div>
+        <div class="mp-box">
+          <b>디폴트옵션 적극투자형</b>
+          <div class="grid3">
+            <input id="da1m" placeholder="1M" />
+            <input id="da3m" placeholder="3M" />
+            <input id="da1y" placeholder="1Y" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3. 일정(WATCH) · 화법(ACTION)</h2>
+        <label>핵심 일정 (형식: 날짜|제목|설명, 줄바꿈 구분)</label>
+        <textarea id="calendarLines"></textarea>
+        <label>대표 한 줄 화법</label>
+        <textarea id="quote"></textarea>
+        <label>우선 연락 TOP 3 (형식: 대상|멘트, 줄바꿈 구분)</label>
+        <textarea id="targets"></textarea>
+        <div class="status" id="statusMsg">자동 저장됨</div>
+      </section>
+    </div>
+
+    <div class="panel" style="position:sticky;top:14px;">
+      <h2>실시간 모바일 미리보기</h2>
+      <iframe class="preview-frame" id="previewFrame" title="미리보기"></iframe>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'lv_admin_builder_v1';
+    const DEFAULT_DATA = {
+      issue: '2026-12',
+      asOf: '2026.12.01',
+      regime: '정점통과 · 위축대비',
+      signal: '노랑 · 중립/주의',
+      cli: '100.4',
+      cliDelta: '전월비 -0.2pt',
+      classification: '행내한',
+      headline: '아직 경기 지표에 체력이 있을 때, 한곳에 쏠린 테마는 덜어내고 방어선을 한 칸 올려둘 시점입니다.',
+      viewBullets: [
+        '수준: 100.4로 장기추세선(100.0) 위에 있어 당장 침체 국면은 아닙니다.',
+        '기울기: 여름 정점(100.9)을 지나 완만하게 식어가는 구간입니다.',
+        '의미: 지표에 체력이 있을 때 쏠림을 덜어내고 방어선을 한 칸 올릴 때입니다.'
+      ].join('\n'),
+      pdfUrl: 'https://drive.google.com/file/d/120Dm8TEOY5RaZQiZmgp-GLvNXRJ-4aDE/view?usp=drivesdk',
+      rm1m: '+0.38%', rm3m: '-1.03%', rm1y: '-0.20%',
+      rmAlloc: 'GIC 3년 4.5%(50) · 미국10년국채(15) · 달러단기채(15) · MMF/RP(10) · TDF(10)',
+      rmNote: '기대수익 약 3.9% · 예상변동 약 2.3% (내부 모델 가정치, 분산계수 0.88)',
+      ha1m: '-0.12%', ha3m: '-17.81%', ha1y: '+43.00%',
+      da1m: '+1.25%', da3m: '-12.52%', da1y: '-2.80%',
+      calendarLines: [
+        '12.04(금)|미국 11월 비농업고용(NFP)|고용 둔화 폭 확인 → 연준 인하 속도 출발점',
+        '12.08~09|미국 12월 FOMC 정례회의|기준금리·점도표·파월 기자회견 톤 점검',
+        '12.10(목)|미국 11월 소비자물가(CPI)|근원 주거·서비스 둔화 여부 점검',
+        '12.15(화)|미국 11월 생산자물가(PPI)|CPI 선행 도매물가 추이 체크'
+      ].join('\n'),
+      quote: '떨어진 뒤에 막으려 하면 늦습니다. 지금처럼 지표에 체력이 있을 때 고변동 쏠림을 덜어내고 방어선을 한 칸 올려두는 것이 DC·IRP 계좌를 지키는 가장 유리한 타이밍입니다.',
+      targets: [
+        '① 고변동 테마 편중 손님|"상품 개수는 4~5개여도 결국 같은 방향으로 움직이는 테마라면 분산이 아닙니다. 채권과 확정금리로 균형을 맞추세요."',
+        '② 예금 만기 도래 손님|"1년짜리 예금은 내년 만기 때 금리가 내려가 있으면 아쉬움이 큽니다. 3년 등으로 나누어 고정해 보세요."',
+        '③ 변동성 불안 중립형 손님|"단기 흔들림마다 갈아타기보다 정해진 안전판 덕분에 끝까지 완주하는 게 핵심입니다."'
+      ].join('\n')
+    };
+
+    const fields = Object.keys(DEFAULT_DATA);
+    const els = Object.fromEntries(fields.map(k => [k, document.getElementById(k)]));
+    const statusMsg = document.getElementById('statusMsg');
+    const previewFrame = document.getElementById('previewFrame');
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function rateClass(v) {
+      if (!v) return '';
+      if (v.trim().startsWith('+')) return 'pos';
+      if (v.trim().startsWith('-')) return 'neg';
+      return '';
+    }
+    function readForm() {
+      const out = {};
+      fields.forEach(k => out[k] = els[k].value);
+      return out;
+    }
+    function writeForm(d) {
+      fields.forEach(k => els[k].value = d[k] ?? DEFAULT_DATA[k]);
+    }
+
+    function buildReportHtml(d) {
+      const bullets = d.viewBullets.split('\n').map(s => s.trim()).filter(Boolean)
+        .map(line => `<li>${esc(line)}</li>`).join('');
+      const calHtml = d.calendarLines.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+        const [dt, title, desc] = line.split('|');
+        const hot = (title || '').includes('FOMC') || (title || '').includes('CPI');
+        return `<div class="cal-item"><div class="cal-date">${esc(dt)}</div><div><b>${esc(title)}</b>${hot ? '<span class="cal-tag">핵심</span>' : ''}${desc ? `<br/>${esc(desc)}` : ''}</div></div>`;
+      }).join('');
+      const targetHtml = d.targets.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+        const [who, ment] = line.split('|');
+        return `<div class="target-box"><b>${esc(who)}</b><p>${esc(ment)}</p></div>`;
+      }).join('');
+
+      return `<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<style>
+:root{--p:#007a5e;--d:#034d3b;--bg:#f4f6f5;--card:#fff;--line:#e2e8e6;--text:#14201c;--muted:#5d6b66;--up:#d9383a;--down:#1d5fd6;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:520px;margin:0 auto;padding:12px 12px 88px}
+.hero{background:linear-gradient(155deg,var(--d),var(--p));color:#fff;border-radius:16px;padding:16px}
+.hero h1{margin:6px 0;font-size:19px}.hero p{margin:0;font-size:13px;line-height:1.5}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi{background:rgba(255,255,255,.14);border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:15px}.kpi span{font-size:10px;opacity:.9}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--p);border-radius:14px;padding:14px;margin-bottom:10px}
+.mp-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fafcfb}
+.mp-nums{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700}
+.mp-nums span{background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:7px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.cal-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.cal-date{min-width:64px;font-weight:800;color:var(--p)}.cal-tag{background:#fef3c7;color:#92400e;font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px}
+.quote{border-left:3px solid var(--p);background:#f0f8f5;padding:10px;border-radius:0 10px 10px 0;font-size:13px;font-weight:600}
+.target-box{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{background:var(--p);color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700}
+</style></head><body><main class="wrap">
+<section class="hero">
+  <div style="font-size:11px;opacity:.9;">${esc(d.issue)} · ${esc(d.asOf)} · ${esc(d.signal)} · ${esc(d.classification)}</div>
+  <h1>${esc(d.regime)}</h1>
+  <p>${esc(d.headline)}</p>
+  <div class="kpi-row">
+    <div class="kpi"><span>한국 CLI</span><b>${esc(d.cli)}</b><span>${esc(d.cliDelta)}</span></div>
+    <div class="kpi"><span>국면 MP 3M</span><b>${esc(d.rm3m)}</b><span>방어 우위</span></div>
+    <div class="kpi"><span>국면 MP 1M</span><b>${esc(d.rm1m)}</b><span>완만 반등</span></div>
+  </div>
+</section>
+<nav class="tabs">
+  <button class="tab-btn active" data-t="v">요약</button>
+  <button class="tab-btn" data-t="m">MP 성과</button>
+  <button class="tab-btn" data-t="w">일정</button>
+  <button class="tab-btn" data-t="a">화법</button>
+</nav>
+<section class="panel active" id="v"><div class="card"><ul style="margin:0;padding-left:16px;font-size:13px;line-height:1.6;">${bullets}</ul></div></section>
+<section class="panel" id="m"><div class="card">
+  <div class="mp-item"><b>★ ${esc(d.regime)} MP</b><div class="mp-nums"><span class="${rateClass(d.rm1m)}">1M ${esc(d.rm1m)}</span><span class="${rateClass(d.rm3m)}">3M ${esc(d.rm3m)}</span><span class="${rateClass(d.rm1y)}">1Y ${esc(d.rm1y)}</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:5px;">${esc(d.rmAlloc)}</div></div>
+  <div class="mp-item"><b>하나 MP 공격투자형 (3M ${esc(d.ha3m)})</b><div class="mp-nums"><span>1M ${esc(d.ha1m)}</span><span>1Y ${esc(d.ha1y)}</span></div></div>
+  <div class="mp-item"><b>디폴트 적극투자형 (3M ${esc(d.da3m)})</b><div class="mp-nums"><span>1M ${esc(d.da1m)}</span><span>1Y ${esc(d.da1y)}</span></div></div>
+  <div style="font-size:11px;color:var(--muted);">${esc(d.rmNote)}</div>
+</div></section>
+<section class="panel" id="w"><div class="card">${calHtml}</div></section>
+<section class="panel" id="a"><div class="card"><p class="quote">"${esc(d.quote)}"</p>${targetHtml}</div></section>
+</main>
+<div class="sticky"><span style="font-size:10.5px;color:var(--muted);">행내한 · 배포 금지 · 설명서 필수</span><a class="btn" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">원본 PDF</a></div>
+<script>
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');
+}));
+<\/script></body></html>`;
+    }
+
+    function refresh() {
+      const d = readForm();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+      previewFrame.srcdoc = buildReportHtml(d);
+      statusMsg.textContent = `자동 저장됨 · ${d.issue} 기준`;
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    fields.forEach(k => els[k].addEventListener('input', refresh));
+
+    document.getElementById('dlHtmlBtn').addEventListener('click', () => {
+      const d = readForm();
+      downloadFile(`${d.issue}.html`, buildReportHtml(d), 'text/html;charset=utf-8');
+    });
+    document.getElementById('dlJsonBtn').addEventListener('click', () => {
+      const d = readForm();
+      downloadFile(`${d.issue}.json`, JSON.stringify(d, null, 2), 'application/json;charset=utf-8');
+    });
+    document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(buildReportHtml(readForm()));
+      statusMsg.textContent = '완성 HTML 코드를 클립보드에 복사했습니다.';
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      writeForm(DEFAULT_DATA);
+      refresh();
+    });
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    writeForm(saved || DEFAULT_DATA);
+    refresh();
+  </script>
+</body>
+</html>
