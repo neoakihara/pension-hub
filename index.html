@@ -369,9 +369,6 @@
 .brief-pill .chg.down { color: #7dd3fc !important; font-weight: 700; }
 .brief-pill .chg.flat { color: #cbd5e1 !important; font-weight: 600; }
 
-
-
-
 .brief-headline {
   background: #ffffff;
   border: 1px solid #d7e8e0;
@@ -615,8 +612,6 @@
      </div>
    </section>
 
-  
-
    <section class="intro-dark" aria-label="Logic & View 소개" role="button" tabindex="0" onclick="openGuideModal()" style="cursor:pointer;">
      <div class="intro-head">
        <span class="intro-tag">Logic & View 소개</span>
@@ -724,7 +719,7 @@
    </div>
  </div>
 
- <!-- 3. 관리자 모달 (PIN 1234: 마켓레짐 수정 + 월/분기 리포트 등록/삭제) -->
+ <!-- 3. 관리자 모달 (PIN 1234: 마켓레짐 수정 + 월/분기 리포트 등록/삭제 + 3줄 브리핑) -->
  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
    <div class="modal">
      <div class="modal-top">
@@ -807,7 +802,9 @@
            <div id="adminReportList"></div>
          </div>
        </div>
-     <div id="commentAdminPanel" style="display:none;">
+
+       <!-- 탭 C: 3줄 브리핑 -->
+       <div id="commentAdminPanel" style="display:none;">
          <form id="commentForm">
            <div class="field">
              <label for="cmtAsOfInput">기준일 / 갱신 시각</label>
@@ -1437,28 +1434,24 @@ function decodeEntities(str = "") {
      document.getElementById("adminPanel").style.display = "block";
    });
 
-   document.querySelectorAll("#adminPanel .tab-btn").forEach(btn => {
-     btn.addEventListener("click", () => {
-       document.querySelectorAll("#adminPanel .tab-btn").forEach(b => b.classList.remove("active"));
-       btn.classList.add("active");
-       const isRegime = btn.dataset.tab === "regime";
-       document.getElementById("regimeForm").style.display = isRegime ? "block" : "none";
-       document.getElementById("reportAdminPanel").style.display = isRegime ? "none" : "block";
-     });
-   });
-
    document.getElementById("regimeForm").addEventListener("submit", async (e) => {
      e.preventDefault();
+     const prevHv = currentRegime.houseView || DEFAULT_REGIME.houseView;
      const rawVals = document.getElementById("cliSeriesInput").value.split(",").map(s => Number(s.trim())).filter(n => !Number.isNaN(n));
      const rawLabs = document.getElementById("cliLabelsInput").value.split(",").map(s => s.trim()).filter(Boolean);
+
+     const subVal = document.getElementById("hvSubInput").value.trim();
+     const descVal = document.getElementById("hvDescInput").value.trim();
+     const posVal = document.getElementById("posNoteInput").value.trim();
+
      const nextRegime = {
-       asOfDate: document.getElementById("asOfInput").value,
+       asOfDate: document.getElementById("asOfInput").value || currentRegime.asOfDate,
        houseView: {
-         phase: document.getElementById("hvPhaseSelect").value,
-         signal: document.getElementById("hvSignalSelect").value,
-         sub: document.getElementById("hvSubInput").value.trim(),
-         desc: document.getElementById("hvDescInput").value.trim(),
-         positionNote: document.getElementById("posNoteInput").value.trim()
+         phase: document.getElementById("hvPhaseSelect").value || prevHv.phase,
+         signal: document.getElementById("hvSignalSelect").value || prevHv.signal,
+         sub: subVal || prevHv.sub || "",
+         desc: descVal || prevHv.desc || "",
+         positionNote: posVal || prevHv.positionNote || ""
        },
        cli: rawVals.length >= 2
          ? { values: rawVals, labels: rawLabs.length === rawVals.length ? rawLabs : rawVals.map((_, i) => `${i + 1}월`) }
@@ -1472,86 +1465,6 @@ function decodeEntities(str = "") {
        await postApi({ pin: currentPin, action: "saveRegime", state: nextRegime });
        alert("마켓레짐이 공용 시트에 반영되었습니다.");
        adminModal.classList.remove("open");
-     } catch (err) {
-       alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
-     }
-   });
-
-   function buildReportCardDataFromForm() {
-     const val = (id) => (document.getElementById(id)?.value || "").trim();
-     const lines = (id) => val(id).split("\n").map((s) => s.trim()).filter(Boolean);
-
-     const regime = val("lv_regime");
-     const signal = val("lv_signal");
-     const cli = val("lv_cli");
-     const cliDelta = val("lv_cliDelta");
-     const asOf = val("lv_asOf");
-     const viewBullets = lines("lv_viewBullets");
-     const rm1m = val("lv_rm1m");
-     const rm3m = val("lv_rm3m");
-     const rm1y = val("lv_rm1y");
-     const rmAlloc = val("lv_rmAlloc");
-     const ha3m = val("lv_ha3m");
-     const da3m = val("lv_da3m");
-     const quote = val("lv_quote");
-
-     const calendar = lines("lv_calendar").map((row) => {
-       const [date, title, desc] = row.split("|").map((s) => (s || "").trim());
-       return { date, title, desc };
-     });
-
-     const targets = lines("lv_targets").map((row) => {
-       const [who, ment] = row.split("|").map((s) => (s || "").trim());
-       return { who, ment };
-     });
-
-     const hasAny =
-       regime || signal || cli || cliDelta || asOf || viewBullets.length ||
-       rm1m || rm3m || rm1y || rmAlloc || ha3m || da3m ||
-       calendar.length || quote || targets.length;
-
-     if (!hasAny) return null;
-
-     return {
-       asOf,
-       regime,
-       signal,
-       cli,
-       cliDelta,
-       viewBullets,
-       mp: {
-         regime: { m1: rm1m, m3: rm3m, y1: rm1y, alloc: rmAlloc },
-         hanaAgg: { m3: ha3m },
-         defaultAgg: { m3: da3m }
-       },
-       calendar,
-       quote,
-       targets
-     };
-   }
-
-   document.getElementById("reportForm").addEventListener("submit", async (e) => {
-     e.preventDefault();
-     const report = {
-       id: "RPT_" + Date.now(),
-       type: document.getElementById("rptTypeSelect").value,
-       period: document.getElementById("rptPeriodInput").value.trim(),
-       title: document.getElementById("rptTitleInput").value.trim(),
-       summary: document.getElementById("rptSummaryInput").value.trim(),
-       url: document.getElementById("rptUrlInput").value.trim(),
-       content: document.getElementById("rptContentInput").value.trim(),
-       cardData: buildReportCardDataFromForm()
-     };
-     saveCardToMap(report);
-     const nextReports = [report, ...currentReports];
-     localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(nextReports));
-     renderReportsUI(nextReports);
-
-     try {
-       await postApi({ pin: currentPin, action: "addReport", report });
-       document.getElementById("reportForm").reset();
-       await syncAllFromServer();
-       alert("월/분기 리포트가 등록되어 전 직원에게 공유됩니다.");
      } catch (err) {
        alert(`공용 저장 대기 (${err.message}). 이 기기 백업에는 저장되었습니다.`);
      }
